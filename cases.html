@@ -8,7 +8,8 @@
     <title>3D 打印工作流 · GeoPlatform</title>
     <link rel="icon" href="assets/brand/desktop-mark.png">
     <link rel="stylesheet" href="styles.css?v=vane-06">
-    <script src="script.js?v=vane-06" defer></script>
+    <link rel="stylesheet" href="motion.css?v=live-motion-1">
+    <script src="motion.js?v=live-motion-1" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -100,11 +101,13 @@
               <a class="inline-link" href="features.html#mechanism">查看切片在架构中的位置 →</a>
             </div>
             <div>
-              <figure class="clip">
-                <button type="button" class="clip-start" hidden aria-label="播放实机切片演示，17 秒"><img src="assets/media/vane-06/prepare-overview.jpg" alt="" width="1440" height="960" loading="lazy" decoding="async"><span class="clip-play"><span aria-hidden="true">▶</span> 播放切片演示 <small>0:17</small></span></button>
-                <video tabindex="0" controls playsinline preload="metadata" poster="assets/media/vane-06/prepare-overview.jpg" aria-label="GeoPlatform 实机切片演示" width="1260" height="840"><source src="assets/media/vane-06/slice-demo.mp4" type="video/mp4"><a href="assets/media/vane-06/slice-demo.mp4">打开实机短片</a></video>
-                <figcaption>实机窗口逐帧采集 · 约 17 秒 · <a class="inline-link" href="assets/media/vane-06/slice-demo.mp4">打开 MP4 ↗</a>
-                </figcaption>
+              <figure class="motion-player">
+                <div class="motion-frame">
+                  <video muted playsinline loop preload="none" poster="assets/motion/slice.jpg" data-src="assets/motion/slice.mp4" aria-label="切片当前盘"></video>
+                  <img class="motion-poster" src="assets/motion/slice.jpg" loading="lazy" decoding="async" alt="">
+                </div>
+                <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：切片当前盘">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link" href="assets/motion/slice.mp4">打开 MP4 ↗</a></div>
+                <figcaption class="motion-caption">实机录屏 · 压缩了切片等待，结果显示 76 层。</figcaption>
               </figure>
             </div>
           </section>

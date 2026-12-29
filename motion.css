@@ -1,0 +1,28 @@
+.motion-player{min-width:0;margin:0}
+.motion-frame{position:relative;overflow:hidden;border:1px solid #b9cfe0;border-radius:10px;background:#233648;aspect-ratio:var(--frame-ratio,3/2)}
+.motion-frame video,.motion-poster{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+.motion-poster{pointer-events:none}
+.motion-player.has-frame .motion-poster{visibility:hidden}
+.motion-toolbar{display:flex;flex-wrap:wrap;gap:7px 11px;align-items:center;padding-top:7px;color:#41617a;font-size:12px}
+.motion-toggle{appearance:none;background:#f0f7fd;border:1px solid #bbd2e5;color:#214f78;border-radius:6px;padding:4px 12px;min-height:35px;font-weight:680;cursor:pointer}
+.motion-toggle:hover{background:#deedf9}
+.motion-toolbar a{margin-left:auto;font-size:12px}
+.motion-caption{font-size:13px;color:var(--muted);margin-top:7px}
+.motion-tile .demo-frame{padding:10px 10px 9px;background:#e9f4fd}
+.motion-tile .demo-frame figcaption{position:static;margin-top:6px}
+.motion-unavailable{background:#edf6fd;display:grid;place-items:center;min-height:270px;padding:24px}
+.motion-unavailable p{max-width:35ch;color:#37556d;font-size:15px}
+.motion-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:16px}
+.motion-card{min-width:0;padding:12px;border:1px solid #c7dcec;border-radius:10px;background:#f5faff}
+.motion-card h3{font-size:19px;margin-bottom:9px}
+.real-inspect{display:grid;grid-template-columns:1.6fr .65fr;gap:16px;align-items:start}
+.native-values{display:grid;gap:8px;margin-top:12px}
+.native-values div{padding:9px 10px;background:#f1f7fc;border-radius:7px}
+.native-values strong{display:block;color:#244965}
+.native-values span{font:600 13px var(--mono);color:#315a7b}
+.motion-outline .tab[aria-current=true]{background:#245d8f;color:white}
+.motion-outline{display:flex;flex-direction:column;gap:7px}
+.motion-outline > .deep-link{position:absolute}
+.motion-outline .tab{flex:1;display:flex;align-items:center;justify-content:space-between}
+@media(max-width:800px){.motion-grid,.real-inspect{grid-template-columns:1fr}.motion-unavailable{min-height:190px}}
+@media(max-width:570px){.motion-toolbar{font-size:11px;gap:5px 8px}.motion-tile .demo-frame{padding:8px}.motion-toggle{min-height:38px}.demo-copy .label{font-size:11px}}

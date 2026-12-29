@@ -8,7 +8,8 @@
     <title>平台架构 · GeoPlatform</title>
     <link rel="icon" href="assets/brand/desktop-mark.png">
     <link rel="stylesheet" href="styles.css?v=vane-06">
-    <script src="script.js?v=vane-06" defer></script>
+    <link rel="stylesheet" href="motion.css?v=live-motion-1">
+    <script src="motion.js?v=live-motion-1" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -40,149 +41,35 @@
         </div>
       </section>
       <section class="section critical" id="isolation">
+        <span class="deep-link" id="state-start" aria-hidden="true"></span>
+        <span class="deep-link" id="state-start-tab" aria-hidden="true"></span>
         <div class="wrap">
           <div class="section-title">
-            <div class="eyebrow">平台架构 · 第一段演示</div>
+            <div class="eyebrow">平台架构 · 实机录屏</div>
             <h2>数据与渲染隔离</h2>
-            <p>观察视口画面，同时核对模型的位置和角度。用转镜头、移模型、撤销三个动作区分视口状态与文档状态。</p>
+            <p>用移动面板的世界坐标核对三个实际操作。画面中的视口和坐标来自同一帧窗口，裁切后并置。</p>
           </div>
-          <div class="compare-board" data-tabset>
-            <span class="label planned">待实拍诊断 · 网页示意</span>
-            <div class="tabs" role="tablist" aria-label="视口和文档对照步骤"><button class="tab" id="state-start-tab" type="button" role="tab" aria-controls="state-start" aria-selected="true">初始状态</button><button class="tab" id="state-view-tab" type="button" role="tab" aria-controls="state-view" aria-selected="false" tabindex="-1">调整视图</button><button class="tab" id="state-move-tab" type="button" role="tab" aria-controls="state-move" aria-selected="false" tabindex="-1">移动模型</button><button class="tab" id="state-undo-tab" type="button" role="tab" aria-controls="state-undo" aria-selected="false" tabindex="-1">撤销位移</button>
-            </div>
-            <div id="state-start" class="arch-pair" role="tabpanel" aria-labelledby="state-start-tab">
-              <article class="story-side">
-                <header>
-                  <h3>视口示意</h3>
-                  <span class="label">网页标注</span>
-                </header>
-                <div class="schematic" style="--orbit:0deg;--offset:0px" role="img" aria-label="标定初始视角与样件位置。">
-                  <div class="grid-plane">
-                  </div>
-                  <div class="demo-model">Vane 06</div>
-                  <span class="schematic-tag">初始视图</span>
-                </div>
-                <p>标定初始视角与样件位置。</p>
-              </article>
-              <article class="story-side">
-                <header>
-                  <h3>文档核对项</h3>
-                  <span class="label planned">预期读数</span>
-                </header>
-                <dl class="readouts">
-                  <div>
-                    <dt>相对初始位移 ΔX</dt>
-                    <dd>0 mm</dd>
-                  </div>
-                  <div>
-                    <dt>绕 Z 轴相对转角</dt>
-                    <dd>0°</dd>
-                  </div>
-                </dl>
-                <p>记录起始盘位与角度，作为接下来三步的对照基准。</p>
-              </article>
-            </div>
-            <div id="state-view" class="arch-pair" role="tabpanel" aria-labelledby="state-view-tab" hidden>
-              <article class="story-side">
-                <header>
-                  <h3>视口示意</h3>
-                  <span class="label">网页标注</span>
-                </header>
-                <div class="schematic" style="--orbit:-15deg;--offset:0px" role="img" aria-label="轨道观察；样件的相对位移与旋转角不变。">
-                  <div class="grid-plane">
-                  </div>
-                  <div class="demo-model">Vane 06</div>
-                  <span class="schematic-tag">调整视图</span>
-                </div>
-                <p>轨道观察；样件的相对位移与旋转角不变。</p>
-              </article>
-              <article class="story-side">
-                <header>
-                  <h3>文档核对项</h3>
-                  <span class="label planned">预期读数</span>
-                </header>
-                <dl class="readouts">
-                  <div>
-                    <dt>相对初始位移 ΔX</dt>
-                    <dd>0 mm</dd>
-                  </div>
-                  <div>
-                    <dt>绕 Z 轴相对转角</dt>
-                    <dd>0°</dd>
-                  </div>
-                </dl>
-                <p>镜头绕样件移动时，盘位和模型在视口内换了角度，文档数值仍是初始值。</p>
-              </article>
-            </div>
-            <div id="state-move" class="arch-pair" role="tabpanel" aria-labelledby="state-move-tab" hidden>
-              <article class="story-side">
-                <header>
-                  <h3>视口示意</h3>
-                  <span class="label">网页标注</span>
-                </header>
-                <div class="schematic" style="--orbit:-15deg;--offset:56px" role="img" aria-label="沿 X 方向移动样件，保持同一镜头。">
-                  <div class="grid-plane">
-                  </div>
-                  <div class="demo-model">Vane 06</div>
-                  <span class="schematic-tag">移动模型</span>
-                </div>
-                <p>沿 X 方向移动样件，保持同一镜头。</p>
-              </article>
-              <article class="story-side">
-                <header>
-                  <h3>文档核对项</h3>
-                  <span class="label planned">预期读数</span>
-                </header>
-                <dl class="readouts">
-                  <div>
-                    <dt>相对初始位移 ΔX</dt>
-                    <dd>+20 mm</dd>
-                  </div>
-                  <div>
-                    <dt>绕 Z 轴相对转角</dt>
-                    <dd>0°</dd>
-                  </div>
-                </dl>
-                <p>预期位移增加 20 mm，角度保持。此时记录文档编辑。</p>
-              </article>
-            </div>
-            <div id="state-undo" class="arch-pair" role="tabpanel" aria-labelledby="state-undo-tab" hidden>
-              <article class="story-side">
-                <header>
-                  <h3>视口示意</h3>
-                  <span class="label">网页标注</span>
-                </header>
-                <div class="schematic" style="--orbit:-15deg;--offset:0px" role="img" aria-label="执行撤销，保留当前观察镜头。">
-                  <div class="grid-plane">
-                  </div>
-                  <div class="demo-model">Vane 06</div>
-                  <span class="schematic-tag">撤销位移</span>
-                </div>
-                <p>执行撤销，保留当前观察镜头。</p>
-              </article>
-              <article class="story-side">
-                <header>
-                  <h3>文档核对项</h3>
-                  <span class="label planned">预期读数</span>
-                </header>
-                <dl class="readouts">
-                  <div>
-                    <dt>相对初始位移 ΔX</dt>
-                    <dd>0 mm</dd>
-                  </div>
-                  <div>
-                    <dt>绕 Z 轴相对转角</dt>
-                    <dd>0°</dd>
-                  </div>
-                </dl>
-                <p>预期样件恢复初始位置，角度和镜头保持。</p>
-              </article>
-            </div>
+          <div class="real-inspect">
+            <figure class="motion-player">
+              <div class="motion-frame">
+                <video muted playsinline loop preload="none" poster="assets/motion/document-view.jpg" data-src="assets/motion/document-view.mp4" aria-label="镜头与世界坐标对照"></video>
+                <img class="motion-poster" src="assets/motion/document-view.jpg" loading="lazy" decoding="async" alt="">
+              </div>
+              <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：镜头与世界坐标对照">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link" href="assets/motion/document-view.mp4">打开 MP4 ↗</a></div>
+              <figcaption class="motion-caption">实机同帧裁切并置。镜头变化后切回原角度看移动和撤销。</figcaption>
+            </figure>
+            <aside class="lesson-side">
+              <h3>应用读数</h3>
+              <div class="native-values">
+                <div id="state-view"><span class="deep-link" id="state-view-tab" aria-hidden="true"></span><strong>拖动镜头</strong><span>X 110 / Y 110 / Z 7.6 mm</span></div>
+                <div id="state-move"><span class="deep-link" id="state-move-tab" aria-hidden="true"></span><strong>沿 X 轴移动</strong><span>X 142.53 / Y 110 / Z 7.6 mm</span></div>
+                <div id="state-undo"><span class="deep-link" id="state-undo-tab" aria-hidden="true"></span><strong>撤销移动</strong><span>X 110 / Y 110 / Z 7.6 mm</span></div>
+              </div>
+              <p class="support-callout">本次并排核对的是世界位置。</p>
+            </aside>
           </div>
-          <p class="support-callout">实拍素材已记录样件导入后的撤销与重做。下节三帧可作为状态恢复的画面参考。</p>
           <details class="stage-map" id="threading">
-            <summary>早期多线程渲染演示</summary>
-            <p>这段早期材料展示渲染线程与交互线程分离的场景。</p>
+            <summary>早期多线程渲染资料</summary>
             <a class="inline-link" href="assets/media/multithreadrender.mp4">打开早期演示（MP4） →</a>
           </details>
         </div>
@@ -240,57 +127,32 @@
         </div>
       </section>
       <section class="section" id="journal">
-        <span class="deep-link" id="replay" aria-hidden="true"></span>
+        <span class="deep-link" id="replay"></span>
         <div class="wrap journal-grid">
           <div class="journal-facts">
             <div class="eyebrow">Journal</div>
-            <h2>把一次操作整理为可回放场景</h2>
-            <p>例如回归检查「导入样件后撤销与重做」。项目文档说明，Journal 场景可记录输入、操作和等待信号，并设置对象数据或画面的检查点。</p>
-            <ol class="journal-steps">
-              <li>导入相同样件</li>
-              <li>撤销与重做</li>
-              <li>核对前后状态</li>
-            </ol>
-            <a class="inline-link" href="tutorials.html#journal-story">查看录制与回放分镜 →</a>
+            <h2>把一次编辑带回另一个实例</h2>
+            <p>录制拖动，落盘保存，再按条目单步回放。实录中录制和回放的移动终点一致。</p>
+            <a class="inline-link" href="tutorials.html#journal-story">看双片与构建证据 →</a>
           </div>
-          <aside class="aside">
-            <h3>录制回放的核对内容</h3>
-            <p>打开干净工程，单步执行录制中的导入与旋转。记录同一件样件在两次操作结束后的位置和角度。</p>
-            <span class="label planned">录制与回放待实拍</span>
+          <aside class="lesson-side">
+            <h3>核对结果</h3>
+            <p class="support-callout">录制与回放的 X 坐标均为 <strong>142.53 mm</strong>。</p>
           </aside>
         </div>
       </section>
       <section class="section light ai-block" id="ai-example">
-        <span class="deep-link" id="ai-demo" aria-hidden="true"></span>
+        <span class="deep-link" id="ai-demo"></span>
         <div class="wrap">
           <div class="section-title">
-            <div class="eyebrow">动作示例</div>
-            <h2>用 AI 指令旋转 Vane 06</h2>
-            <p>待实拍的端到端分镜。镜头需要同时记录指令、可核对的角度和撤销结果。</p>
+            <div class="eyebrow">AI 操作</div>
+            <h2>执行实录待补</h2>
+            <p>AI 动作实录待补拍，届时将展示指令、实际角度结果及撤销后的状态。</p>
           </div>
-          <div class="ai-layout">
-            <ol aria-label="AI 操作分镜">
-              <li class="beat">
-                <span class="label planned">待拍 · 选中模型与指令</span>
-                <p><strong>「将选中的 Vane 06 绕 Z 轴旋转 30°。」</strong></p>
-                <p>先拍选中对象、初始角度和盘位，再拍提交指令。</p>
-              </li>
-              <li class="beat">
-                <span class="label planned">待拍 · 核对执行结果</span>
-                <p>保持观察机位，记录模型绕 Z 轴的转角变化。相对初始角度预期为 +30°，同时核对位置读数。</p>
-              </li>
-              <li class="beat">
-                <span class="label planned">待拍 · 撤销后复核</span>
-                <p>在编辑菜单执行撤销。同机位核对前后画面，确认角度恢复至初始值。</p>
-              </li>
-            </ol>
-            <figure>
-              <a class="app-image" href="assets/media/vane-06/prepare-overview.jpg" target="_blank" rel="noopener"><img src="assets/media/vane-06/prepare-overview.jpg" width="1440" height="960" alt="Vane 06 打印盘画面" loading="lazy" decoding="async"></a>
-              <figcaption class="caption"><span>参考实拍 · 演示用样件与盘位</span><a class="inline-link" href="assets/media/vane-06/prepare-overview.jpg" target="_blank" rel="noopener">查看截图 ↗</a>
-              </figcaption>
-            </figure>
-          </div>
-          <p class="support-callout"><a class="inline-link" href="#history">查看已实拍的撤销与重做 →</a></p>
+          <aside class="lesson-side">
+            <h3>下一次要核对的画面</h3>
+            <p>指令提交、应用内角度结果与撤销。</p>
+          </aside>
         </div>
       </section>
     </main>

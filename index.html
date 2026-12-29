@@ -8,7 +8,8 @@
     <title>首页 · GeoPlatform</title>
     <link rel="icon" href="assets/brand/desktop-mark.png">
     <link rel="stylesheet" href="styles.css?v=vane-06">
-    <script src="script.js?v=vane-06" defer></script>
+    <link rel="stylesheet" href="motion.css?v=live-motion-1">
+    <script src="motion.js?v=live-motion-1" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -50,88 +51,100 @@
               <p>以原创旋叶样件 Vane 06 为例。切当前盘后，GeoPlatform 打开预览，可按层检查外墙、填充等线型。</p>
               <a class="inline-link" href="cases.html">查看完整工作流 <span aria-hidden="true">→</span></a>
             </div>
-            <figure class="clip">
-              <button type="button" class="clip-start" hidden aria-label="播放实机切片演示，17 秒"><img src="assets/media/vane-06/prepare-overview.jpg" alt="" width="1440" height="960" loading="lazy" decoding="async"><span class="clip-play"><span aria-hidden="true">▶</span> 播放切片演示 <small>0:17</small></span></button>
-              <video tabindex="0" controls playsinline preload="metadata" poster="assets/media/vane-06/prepare-overview.jpg" aria-label="GeoPlatform 实机切片演示" width="1260" height="840"><source src="assets/media/vane-06/slice-demo.mp4" type="video/mp4"><a href="assets/media/vane-06/slice-demo.mp4">打开实机短片</a></video>
-              <figcaption>实机窗口逐帧采集 · 约 17 秒 · <a class="inline-link" href="assets/media/vane-06/slice-demo.mp4">打开 MP4 ↗</a>
-              </figcaption>
+            <figure class="motion-player">
+              <div class="motion-frame">
+                <video muted playsinline loop preload="none" poster="assets/motion/slice.jpg" data-src="assets/motion/slice.mp4" aria-label="切片当前盘"></video>
+                <img class="motion-poster" src="assets/motion/slice.jpg" loading="lazy" decoding="async" alt="">
+              </div>
+              <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：切片当前盘">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link" href="assets/motion/slice.mp4">打开 MP4 ↗</a></div>
+              <figcaption class="motion-caption">实机录屏 · 压缩了切片等待，结果显示 76 层。</figcaption>
             </figure>
           </div>
         </div>
       </section>
       <section class="showcase" id="showcase">
-        <span class="deep-link" id="ai-control" aria-hidden="true"></span><span class="deep-link" id="switch-matrix" aria-hidden="true"></span>
+        <span class="deep-link" id="ai-control"></span><span class="deep-link" id="switch-matrix"></span>
         <div class="wrap">
           <div class="showcase-head">
             <div>
-              <div class="eyebrow">同一件 Vane 06 样件</div>
+              <div class="eyebrow">GeoPlatform 0.0.7 实拍</div>
               <h2>选择一个演示</h2>
             </div>
-            <p>从分层检查延伸到操作回放、文档状态与 AI 指令。每项标明实拍和待拍镜头。</p>
+            <p>可见的视频静音起播。切换主题或离开画面时，上一条会暂停。</p>
           </div>
           <div data-tabset>
             <div class="tabs" role="tablist" aria-label="实机演示主题">
-              <button class="tab" id="demo-journal-tab" type="button" role="tab" aria-controls="demo-journal" aria-selected="true"><span class="tab-index" aria-hidden="true">01</span>录制与回放</button>
-              <button class="tab" id="demo-isolate-tab" type="button" role="tab" aria-controls="demo-isolate" aria-selected="false" tabindex="-1"><span class="tab-index" aria-hidden="true">02</span>数据与渲染隔离</button>
-              <button class="tab" id="demo-lesson-tab" type="button" role="tab" aria-controls="demo-lesson" aria-selected="false" tabindex="-1"><span class="tab-index" aria-hidden="true">03</span>教程演示</button>
-              <button class="tab" id="demo-ai-tab" type="button" role="tab" aria-controls="demo-ai" aria-selected="false" tabindex="-1"><span class="tab-index" aria-hidden="true">04</span>AI 操作</button>
-            </div>
-            <div id="demo-journal" class="demo-panel" role="tabpanel" aria-labelledby="demo-journal-tab">
-              <figure class="demo-frame">
-                <a href="assets/media/vane-06/redo-restored.jpg" target="_blank" rel="noopener" aria-label="查看目标参考 · 样件与盘位截图"><img src="assets/media/vane-06/redo-restored.jpg" alt="目标参考 · 样件与盘位，GeoPlatform 0.0.7 窗口" width="1440" height="960" loading="lazy" decoding="async"></a>
-                <figcaption class="demo-tag">目标参考 · 样件与盘位</figcaption>
-              </figure>
+<button class="tab" id="demo-journal-tab" type="button" role="tab" aria-controls="demo-journal" aria-selected="true">录制与回放</button>
+<button class="tab" id="demo-isolate-tab" type="button" role="tab" aria-controls="demo-isolate" aria-selected="false" tabindex="-1">数据与渲染隔离</button>
+<button class="tab" id="demo-lesson-tab" type="button" role="tab" aria-controls="demo-lesson" aria-selected="false" tabindex="-1">教程演示</button>
+<button class="tab" id="demo-ai-tab" type="button" role="tab" aria-controls="demo-ai" aria-selected="false" tabindex="-1">AI 操作</button>
+</div>
+            <div class="demo-panel motion-tile" role="tabpanel" id="demo-journal" aria-labelledby="demo-journal-tab">
+              <div class="demo-frame">
+                <figure class="motion-player">
+                  <div class="motion-frame">
+                    <video muted playsinline loop preload="none" poster="assets/motion/journal-record.jpg" data-src="assets/motion/journal-record.mp4" aria-label="Journal 录制移动"></video>
+                    <img class="motion-poster" src="assets/motion/journal-record.jpg" loading="lazy" decoding="async" alt="">
+                  </div>
+                  <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：Journal 录制移动">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link" href="assets/motion/journal-record.mp4">打开 MP4 ↗</a></div>
+                  <figcaption class="motion-caption">录制中的轴向拖动。右侧显示真实世界坐标。</figcaption>
+                </figure>
+              </div>
               <div class="demo-copy">
-                <span class="label planned">待实拍分镜</span>
-                <h3>把操作带回干净工程</h3>
-                <p>录制导入 Vane 06 和旋转动作，保存后在空工程中单步回放。</p>
-                <div class="capture-target"><strong>镜头要核对</strong>在回放结束时，比对同一样件的位置与角度。</div>
-                <a class="btn" href="tutorials.html#journal-story">查看录制与回放分镜 <span aria-hidden="true">→</span></a>
+                <span class="label">实机录屏</span>
+                <h3>Journal 记录轴向拖动</h3>
+                <p>在隔离应用中录制并保存。再从独立实例回放，核对位置。</p>
+                <a class="btn" href="tutorials.html#journal-story">看录制与回放对照 →</a>
               </div>
             </div>
-            <div id="demo-isolate" class="demo-panel" role="tabpanel" aria-labelledby="demo-isolate-tab" hidden>
-              <figure class="demo-frame">
-                <a href="assets/media/vane-06/prepare-presets.jpg" target="_blank" rel="noopener" aria-label="查看参考实拍 · 准备区截图"><img src="assets/media/vane-06/prepare-presets.jpg" alt="参考实拍 · 准备区，GeoPlatform 0.0.7 窗口" width="1440" height="960" loading="lazy" decoding="async"></a>
-                <figcaption class="demo-tag">参考实拍 · 准备区</figcaption>
-              </figure>
+            <div class="demo-panel motion-tile" role="tabpanel" id="demo-isolate" aria-labelledby="demo-isolate-tab" hidden>
+              <div class="demo-frame">
+                <figure class="motion-player">
+                  <div class="motion-frame">
+                    <video muted playsinline loop preload="none" poster="assets/motion/document-view.jpg" data-src="assets/motion/document-view.mp4" aria-label="镜头与世界坐标对照"></video>
+                    <img class="motion-poster" src="assets/motion/document-view.jpg" loading="lazy" decoding="async" alt="">
+                  </div>
+                  <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：镜头与世界坐标对照">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link" href="assets/motion/document-view.mp4">打开 MP4 ↗</a></div>
+                  <figcaption class="motion-caption">实机同帧裁切并置。镜头变化后切回原角度看移动和撤销。</figcaption>
+                </figure>
+              </div>
               <div class="demo-copy">
-                <span class="label planned">待实拍分镜</span>
-                <h3>转镜头，再移动模型</h3>
-                <p>转镜头时画面变化。移动模型后再撤销，分辨哪些变化进入文档历史。</p>
-                <div class="capture-target"><strong>镜头要核对</strong>同屏记录视口和位置、角度读数，核对每一步。</div>
-                <a class="btn" href="features.html#isolation">查看视口与文档对照 <span aria-hidden="true">→</span></a>
+                <span class="label">实机录屏</span>
+                <h3>镜头动了，模型坐标没动</h3>
+                <p>先比对真实坐标，再拖动样件并撤销。</p>
+                <a class="btn" href="features.html#isolation">看真实坐标与视口 →</a>
               </div>
             </div>
-            <div id="demo-lesson" class="demo-panel" role="tabpanel" aria-labelledby="demo-lesson-tab" hidden>
-              <figure class="demo-frame">
-                <a href="assets/media/vane-06/layer-40.jpg" target="_blank" rel="noopener" aria-label="查看已实拍 · 第 40 层截图"><img src="assets/media/vane-06/layer-40.jpg" alt="已实拍 · 第 40 层，GeoPlatform 0.0.7 窗口" width="1440" height="960" loading="lazy" decoding="async"></a>
-                <figcaption class="demo-tag">已实拍 · 第 40 层</figcaption>
-              </figure>
+            <div class="demo-panel motion-tile" role="tabpanel" id="demo-lesson" aria-labelledby="demo-lesson-tab" hidden>
+              <div class="demo-frame">
+                <figure class="motion-player">
+                  <div class="motion-frame">
+                    <video muted playsinline loop preload="none" poster="assets/motion/native-guide.jpg" data-src="assets/motion/native-guide.mp4" aria-label="程序内认识切片设置教程"></video>
+                    <img class="motion-poster" src="assets/motion/native-guide.jpg" loading="lazy" decoding="async" alt="">
+                  </div>
+                  <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：程序内认识切片设置教程">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link" href="assets/motion/native-guide.mp4">打开 MP4 ↗</a></div>
+                  <figcaption class="motion-caption">真实目录入口及内置演示运行，画面依次经过工艺参数、强度、支撑与高级开关。</figcaption>
+                </figure>
+              </div>
               <div class="demo-copy">
-                <span class="label">已实拍 · 网页教程</span>
-                <h3>切片后怎么看某一层</h3>
-                <p>切当前盘，拖动右侧两个层位滑块，再对照图例查看第 40 层。</p>
-                <div class="capture-target"><strong>画面所见</strong>第 40 层的轮廓与填充走线清楚可见。</div>
-                <a class="btn" href="tutorials.html#first-lesson">打开第一课 <span aria-hidden="true">→</span></a>
+                <span class="label">实机录屏</span>
+                <h3>从程序内打开演示</h3>
+                <p>点击使用向导的「播放演示」，跟随工艺参数的实际控件。</p>
+                <a class="btn" href="tutorials.html#native-guide">看原生教程和第一课 →</a>
               </div>
             </div>
-            <div id="demo-ai" class="demo-panel" role="tabpanel" aria-labelledby="demo-ai-tab" hidden>
-              <figure class="demo-frame">
-                <a href="assets/media/vane-06/prepare-overview.jpg" target="_blank" rel="noopener" aria-label="查看参考实拍 · 样件已上盘截图"><img src="assets/media/vane-06/prepare-overview.jpg" alt="参考实拍 · 样件已上盘，GeoPlatform 0.0.7 窗口" width="1440" height="960" loading="lazy" decoding="async"></a>
-                <figcaption class="demo-tag">参考实拍 · 样件已上盘</figcaption>
-              </figure>
+            <div class="demo-panel motion-tile" role="tabpanel" id="demo-ai" aria-labelledby="demo-ai-tab" hidden>
+              <div class="motion-unavailable">
+                <p>AI 指令执行视频待补拍。</p>
+              </div>
               <div class="demo-copy">
-                <span class="label planned">待实拍分镜</span>
-                <h3>用一句指令旋转样件</h3>
-                <p>选中 Vane 06，发出绕 Z 轴旋转 30° 的指令，检查后撤销。</p>
-                <div class="capture-target"><strong>镜头要核对</strong>同时拍到指令、角度结果和撤销后的状态。</div>
-                <a class="btn" href="features.html#ai-example">查看 AI 动作分镜 <span aria-hidden="true">→</span></a>
+                <span class="label planned">待补实拍</span>
+                <h3>AI 动作实录待补</h3>
+                <p>动作视频将展示指令执行、结果核对和撤销。</p>
+                <a class="btn" href="features.html#ai-example">查看实际验证状态 →</a>
               </div>
             </div>
           </div>
-          <noscript>
-            <div class="no-script-links">也可直接查看 <a href="tutorials.html#journal-story">录制与回放</a>、<a href="features.html#isolation">数据与渲染隔离</a>、<a href="tutorials.html#first-lesson">教程演示</a>、<a href="features.html#ai-example">AI 操作</a>。</div>
-          </noscript>
         </div>
       </section>
       <section class="section showcase-related" id="cases-entry">

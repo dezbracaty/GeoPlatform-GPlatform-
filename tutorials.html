@@ -8,7 +8,8 @@
     <title>教程与演示 · GeoPlatform</title>
     <link rel="icon" href="assets/brand/desktop-mark.png">
     <link rel="stylesheet" href="styles.css?v=vane-06">
-    <script src="script.js?v=vane-06" defer></script>
+    <link rel="stylesheet" href="motion.css?v=live-motion-1">
+    <script src="motion.js?v=live-motion-1" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -30,91 +31,91 @@
           <div class="eyebrow">教程与演示 · 第一课</div>
           <h1>切片后怎么看某一层</h1>
           <p class="lede">用 Vane 06 走一遍切片与层预览。最后留在第 40 层，看清轮廓和填充。</p>
-          <div class="actions"><a class="btn" href="#first-lesson">打开第一课 ↓</a><a class="btn secondary" href="assets/media/vane-06/Vane-06.stl" download>下载 STL ↓</a>
+          <div class="actions"><a class="btn" href="#first-lesson">打开第一课 ↓</a><a class="btn secondary" href="#native-guide">看程序内教程</a><a class="btn secondary" href="assets/media/vane-06/Vane-06.stl" download>下载 STL ↓</a>
           </div>
         </div>
       </section>
       <section class="section critical" id="first-lesson">
         <div class="wrap">
           <div class="section-title">
-            <h2>整段观看或按步骤查看</h2>
-            <p>整段约 28 秒。切片部分沿用实机短片，两段层位画面使用已实拍的截图。</p>
+            <h2>整段观看或按章节查看</h2>
+            <p>切片与两次滑块拖动均为连续实录。进入视野自动播放。</p>
           </div>
           <div class="lesson-layout">
             <div>
-              <video id="lesson-video" class="lesson-video" controls playsinline preload="metadata" poster="assets/media/vane-06/prepare-overview.jpg" aria-label="切片后怎么看某一层，整段示例" width="1260" height="840"><source src="assets/media/vane-06/lesson-layer-40.mp4" type="video/mp4"><a href="assets/media/vane-06/lesson-layer-40.mp4">打开教程 MP4</a></video>
-              <div class="lesson-sub" id="lesson-caption">第一章 · 点击切片当前盘，等待 76 层刀路生成。</div>
-              <div class="lesson-meta"><span class="label">实拍短片与静帧 · 网页字幕</span><a class="inline-link" href="assets/media/vane-06/lesson-layer-40.mp4">打开 MP4 ↗</a>
-              </div>
+              <figure class="motion-player" id="print-lesson-player">
+                <div class="motion-frame">
+                  <video id="lesson-video" muted playsinline preload="none" poster="assets/motion/layer-lesson.jpg" data-src="assets/motion/layer-lesson.mp4" aria-label="切片后怎么看某一层"></video>
+                  <img class="motion-poster" src="assets/motion/layer-lesson.jpg" loading="lazy" decoding="async" alt="">
+                </div>
+                <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：切片后怎么看某一层">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link" href="assets/motion/layer-lesson.mp4">打开 MP4 ↗</a></div>
+                <figcaption class="motion-caption">连续窗口实录剪接 · 上下滑块逐步收至第 40 层。</figcaption>
+              </figure>
+              <p class="lesson-sub" id="lesson-caption">点击切片，等待过程已剪短，直到 76 层结果。</p>
             </div>
-            <div class="lesson-side" data-tabset>
+            <aside class="lesson-side">
               <h3>按章节查看</h3>
-              <div class="tabs lesson-chapters" role="tablist" aria-label="第一课章节">
-                <button class="tab" id="chapter-slice-tab" type="button" role="tab" aria-controls="chapter-slice" aria-selected="true" data-seek="0">切当前盘<small>0:00</small></button><button class="tab" id="chapter-range-tab" type="button" role="tab" aria-controls="chapter-range" aria-selected="false" tabindex="-1" data-seek="17.4">拖动层位<small>0:17</small></button><button class="tab" id="chapter-layer-tab" type="button" role="tab" aria-controls="chapter-layer" aria-selected="false" tabindex="-1" data-seek="22.45">检查第 40 层<small>0:22</small></button>
-              </div>
-              <div id="chapter-slice" class="chapter-view" role="tabpanel" aria-labelledby="chapter-slice-tab">
-                <span class="label">已实拍截图</span>
-                <p>点击底栏「切片当前盘」，等待任务完成，当前盘生成 76 层刀路。</p>
-                <figure>
-                  <a class="app-image" href="assets/media/vane-06/prepare-overview.jpg" target="_blank" rel="noopener"><img src="assets/media/vane-06/prepare-overview.jpg" width="1440" height="960" alt="准备区样件已上盘" loading="lazy" decoding="async"></a>
-                  <figcaption class="caption"><span>准备区样件已上盘</span><a class="inline-link" href="assets/media/vane-06/prepare-overview.jpg" target="_blank" rel="noopener">查看截图 ↗</a>
-                  </figcaption>
-                </figure>
-              </div>
-              <div id="chapter-range" class="chapter-view" role="tabpanel" aria-labelledby="chapter-range-tab" hidden>
-                <span class="label">已实拍截图</span>
-                <p>拖动右侧上端滑块，把显示范围缩到第 1–40 层。</p>
-                <figure>
-                  <a class="app-image" href="assets/media/vane-06/layers-1-40.jpg" target="_blank" rel="noopener"><img src="assets/media/vane-06/layers-1-40.jpg" width="1440" height="960" alt="显示范围第 1–40 层" loading="lazy" decoding="async"></a>
-                  <figcaption class="caption"><span>显示范围第 1–40 层</span><a class="inline-link" href="assets/media/vane-06/layers-1-40.jpg" target="_blank" rel="noopener">查看截图 ↗</a>
-                  </figcaption>
-                </figure>
-              </div>
-              <div id="chapter-layer" class="chapter-view" role="tabpanel" aria-labelledby="chapter-layer-tab" hidden>
-                <span class="label">已实拍截图</span>
-                <p>将下端也移到第 40 层。沿轮廓看外墙，再用图例识别填充。</p>
-                <figure>
-                  <a class="app-image" href="assets/media/vane-06/layer-40.jpg" target="_blank" rel="noopener"><img src="assets/media/vane-06/layer-40.jpg" width="1440" height="960" alt="第 40 层截面的轮廓与填充" loading="lazy" decoding="async"></a>
-                  <figcaption class="caption"><span>第 40 层截面的轮廓与填充</span><a class="inline-link" href="assets/media/vane-06/layer-40.jpg" target="_blank" rel="noopener">查看截图 ↗</a>
-                  </figcaption>
-                </figure>
-              </div>
-            </div>
+              <div class="motion-outline" aria-label="第一课章节">
+<span class="deep-link" id="chapter-slice" aria-hidden="true"></span><button class="tab" id="chapter-slice-tab" type="button" data-lesson-time="0" data-caption="点击切片，等待过程已剪短，直到 76 层结果。" aria-current="true">切当前盘<small>0:00.00</small></button>
+<span class="deep-link" id="chapter-range" aria-hidden="true"></span><button class="tab" id="chapter-range-tab" type="button" data-lesson-time="3.25" data-caption="拖动上端滑块，范围收至第 1–40 层。" aria-current="false">拖动层位<small>0:03.25</small></button>
+<span class="deep-link" id="chapter-layer" aria-hidden="true"></span><button class="tab" id="chapter-layer-tab" type="button" data-lesson-time="4.62" data-caption="再拖动下端滑块，核对第 40 层的轮廓和填充。" aria-current="false">检查第 40 层<small>0:04.62</small></button>
+</div>
+              <p class="support-callout">章节按钮直接定位对应操作。</p>
+            </aside>
           </div>
-          <p class="support-callout"><span class="label planned">程序内教程入口待拍</span> 后续补一镜从程序内找到教程，再进入切片与层位检查。本页可独立学习。</p>
+        </div>
+      </section>
+      <section class="section light" id="native-guide">
+        <div class="wrap">
+          <div class="split">
+            <div>
+              <div class="eyebrow">程序内教程</div>
+              <h2>认识切片设置</h2>
+              <p>在「使用向导 → 教程目录」运行内置演示。节目在应用自己的教程窗口中打开工艺参数。</p>
+            </div>
+            <figure class="motion-player">
+              <div class="motion-frame">
+                <video muted playsinline loop preload="none" poster="assets/motion/native-guide.jpg" data-src="assets/motion/native-guide.mp4" aria-label="程序内认识切片设置教程"></video>
+                <img class="motion-poster" src="assets/motion/native-guide.jpg" loading="lazy" decoding="async" alt="">
+              </div>
+              <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：程序内认识切片设置教程">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link" href="assets/motion/native-guide.mp4">打开 MP4 ↗</a></div>
+              <figcaption class="motion-caption">真实目录入口及内置演示运行，画面依次经过工艺参数、强度、支撑与高级开关。</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
       <section class="section light" id="journal-story">
         <div class="wrap">
           <div class="section-title">
-            <div class="eyebrow">Journal</div>
-            <h2>录制并从干净工程回放</h2>
-            <p>待实拍的 Journal 操作流程。目标是核对同一样件在两次操作后的盘位与角度。</p>
+            <div class="eyebrow">Journal · 实机录屏</div>
+            <h2>从录制到单步回放</h2>
+            <p>原始鼠标条目保存为 .gpjournal。独立实例导入同一 Vane 06 后单步回放，核对最终 X 坐标。</p>
           </div>
-          <div class="journal-story">
-            <ol class="journal-list">
-              <li class="beat">
-                <span class="label planned">待拍 · 开始录制</span>
-                <p>在空工程中启动录制，导入 Vane 06，选中它并绕 Z 轴旋转。拍清操作与最终位置、角度。</p>
-              </li>
-              <li class="beat">
-                <span class="label planned">待拍 · 保存并准备回放</span>
-                <p>保存录制与关联样件。新建干净工程，打开该录制并进入单步回放。</p>
-              </li>
-              <li class="beat">
-                <span class="label planned">待拍 · 单步核对</span>
-                <p>在导入和旋转后各暂停一次。对照录制终态与回放终态的位置、角度和画面。</p>
-              </li>
-            </ol>
-            <div class="journal-frames">
-              <figure>
-                <a class="app-image" href="assets/media/vane-06/redo-restored.jpg" target="_blank" rel="noopener"><img src="assets/media/vane-06/redo-restored.jpg" width="1440" height="960" alt="Vane 06 在原打印盘的实拍窗口" loading="lazy" decoding="async"></a>
-                <figcaption class="caption"><span>参考实拍 · 同一样件与盘位</span><a class="inline-link" href="assets/media/vane-06/redo-restored.jpg" target="_blank" rel="noopener">查看截图 ↗</a>
-                </figcaption>
+          <div class="motion-grid">
+            <article class="motion-card">
+              <h3>录制 · 拖动 X 轴</h3>
+              <figure class="motion-player">
+                <div class="motion-frame">
+                  <video muted playsinline loop preload="none" poster="assets/motion/journal-record.jpg" data-src="assets/motion/journal-record.mp4" aria-label="Journal 录制移动"></video>
+                  <img class="motion-poster" src="assets/motion/journal-record.jpg" loading="lazy" decoding="async" alt="">
+                </div>
+                <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：Journal 录制移动">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link" href="assets/motion/journal-record.mp4">打开 MP4 ↗</a></div>
+                <figcaption class="motion-caption">录制中的轴向拖动。右侧显示真实世界坐标。</figcaption>
               </figure>
-              <p>此图提供取景参考。Journal 回放画面待补拍。</p>
-            </div>
+            </article>
+            <article class="motion-card">
+              <h3>回放 · 同一段移动</h3>
+              <figure class="motion-player">
+                <div class="motion-frame">
+                  <video muted playsinline loop preload="none" poster="assets/motion/journal-replay.jpg" data-src="assets/motion/journal-replay.mp4" aria-label="Journal 单步回放移动"></video>
+                  <img class="motion-poster" src="assets/motion/journal-replay.jpg" loading="lazy" decoding="async" alt="">
+                </div>
+                <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：Journal 单步回放移动">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link" href="assets/motion/journal-replay.mp4">打开 MP4 ↗</a></div>
+                <figcaption class="motion-caption">独立实例单步执行原录制的拖动，最终 X 同为 142.53 mm。</figcaption>
+              </figure>
+            </article>
           </div>
+          <p class="support-callout">此处验证手动单步与最终位置。严格自动验收属于另一条验证流程。</p>
         </div>
       </section>
     </main>
