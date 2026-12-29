@@ -1,262 +1,194 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GeoPlatform | AI 驱动的 3D 软件平台</title>
-  <meta name="description" content="GeoPlatform 是 AI 驱动的 3D 软件平台：AI 可直接调用软件动作与数据能力，并在同一内核上快速切换到不同 3D 业务方向。" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <div class="bg-shape bg-shape-a"></div>
-  <div class="bg-shape bg-shape-b"></div>
-
-  <header class="topbar">
-    <div class="brand">
-      <img src="assets/brand/logo.png" alt="GeoPlatform Logo" />
-      <span>GeoPlatform</span>
-    </div>
-    <nav class="top-links" aria-label="Primary">
-      <a class="active" href="index.html">平台概览</a>
-      <a href="#ai-control">AI 控制闭环</a>
-      <a href="features.html">特性深度页</a>
-      <a href="cases.html">落地案例</a>
-      <a href="#contact">合作咨询</a>
-    </nav>
-    <div class="top-actions">
-      <a class="cta cta-secondary" href="features.html">特性深度</a>
-      <a class="cta" href="#contact">联系合作</a>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero section">
-      <div class="hero-copy">
-        <p class="tag">AI-Driven Platform</p>
-        <h1>让 AI 直接操作 3D 软件</h1>
-        <p class="subtitle">
-          这不是“聊天助手”页面，而是可执行的软件控制层：
-          <strong>自然语言意图 -> Tool Call -> 软件动作执行 -> 事务记录 -> Undo/Redo -> Journal 回放</strong>。
-          在同一套 3D 内核上，既能落地当前业务，也能快速切换到新的 3D 场景。
-        </p>
-        <div class="hero-strip">
-          <span>Action Invoke</span>
-          <span>DB Patch</span>
-          <span>Undo / Redo</span>
-          <span>Journal Replay</span>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="GeoPlatform 桌面软件平台。查看 3D 打印的实机切片、刀路预览，以及平台架构和操作演示。">
+    <title>首页 · GeoPlatform</title>
+    <link rel="icon" href="assets/brand/desktop-mark.png">
+    <link rel="stylesheet" href="styles.css?v=vane-06">
+    <script src="script.js?v=vane-06" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="topbar">
+      <div class="wrap head">
+        <a class="brand" href="index.html"><img src="assets/brand/desktop-mark.png" alt="" width="35" height="35">GeoPlatform</a>
+        <nav class="nav" aria-label="主要导航">
+          <a href="index.html" aria-current="page">首页</a>
+          <a href="cases.html">3D 打印工作流</a>
+          <a href="features.html">平台架构</a>
+          <a href="tutorials.html">教程与演示</a>
+        </nav>
+        <a class="head-link" href="index.html#contact">联系合作</a>
+      </div>
+    </header>
+    <main id="main">
+      <section class="home-hero" id="value">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">GeoPlatform 桌面端</div>
+            <h1><span>面向专业 3D 应用的</span><span>桌面软件平台</span></h1>
+            <p class="lede">在一个 3D 打印工作区里，从模型准备走到切片，再逐层检查生成的刀路。</p>
+            <div class="actions"><a class="btn" href="#demo">查看实机演示 <span aria-hidden="true">↓</span></a><a class="btn secondary" href="features.html">了解平台架构 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <figure class="app-stage">
+            <a class="app-image" href="assets/media/vane-06/preview-76.jpg" target="_blank" rel="noopener" aria-label="查看完整截图：GeoPlatform 0.0.7 中 Vane 06 的 76 层刀路与线型面板"><img src="assets/media/vane-06/preview-76.jpg" alt="GeoPlatform 0.0.7 中 Vane 06 的 76 层刀路与线型面板" width="1440" height="960" fetchpriority="high" decoding="async"></a>
+            <figcaption class="caption"><span>实机全窗 · Vane 06 · 第 1–76 层</span><a class="inline-link" href="assets/media/vane-06/preview-76.jpg" target="_blank" rel="noopener">查看截图 ↗</a>
+            </figcaption>
+          </figure>
         </div>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#ai-control">看 AI 控制闭环</a>
-          <a class="btn btn-ghost" href="#switch-matrix">看业务切换矩阵</a>
-          <a class="btn btn-ghost" href="features.html">看技术细节</a>
+      </section>
+      <section class="section home-clip" id="demo">
+        <div class="wrap">
+          <div class="split">
+            <div>
+              <div class="eyebrow">3D 打印工作流</div>
+              <h2>从模型到可检查的刀路</h2>
+              <p>以原创旋叶样件 Vane 06 为例。切当前盘后，GeoPlatform 打开预览，可按层检查外墙、填充等线型。</p>
+              <a class="inline-link" href="cases.html">查看完整工作流 <span aria-hidden="true">→</span></a>
+            </div>
+            <figure class="clip">
+              <button type="button" class="clip-start" hidden aria-label="播放实机切片演示，17 秒"><img src="assets/media/vane-06/prepare-overview.jpg" alt="" width="1440" height="960" loading="lazy" decoding="async"><span class="clip-play"><span aria-hidden="true">▶</span> 播放切片演示 <small>0:17</small></span></button>
+              <video tabindex="0" controls playsinline preload="metadata" poster="assets/media/vane-06/prepare-overview.jpg" aria-label="GeoPlatform 实机切片演示" width="1260" height="840"><source src="assets/media/vane-06/slice-demo.mp4" type="video/mp4"><a href="assets/media/vane-06/slice-demo.mp4">打开实机短片</a></video>
+              <figcaption>实机窗口逐帧采集 · 约 17 秒 · <a class="inline-link" href="assets/media/vane-06/slice-demo.mp4">打开 MP4 ↗</a>
+              </figcaption>
+            </figure>
+          </div>
         </div>
+      </section>
+      <section class="showcase" id="showcase">
+        <span class="deep-link" id="ai-control" aria-hidden="true"></span><span class="deep-link" id="switch-matrix" aria-hidden="true"></span>
+        <div class="wrap">
+          <div class="showcase-head">
+            <div>
+              <div class="eyebrow">同一件 Vane 06 样件</div>
+              <h2>选择一个演示</h2>
+            </div>
+            <p>从分层检查延伸到操作回放、文档状态与 AI 指令。每项标明实拍和待拍镜头。</p>
+          </div>
+          <div data-tabset>
+            <div class="tabs" role="tablist" aria-label="实机演示主题">
+              <button class="tab" id="demo-journal-tab" type="button" role="tab" aria-controls="demo-journal" aria-selected="true"><span class="tab-index" aria-hidden="true">01</span>录制与回放</button>
+              <button class="tab" id="demo-isolate-tab" type="button" role="tab" aria-controls="demo-isolate" aria-selected="false" tabindex="-1"><span class="tab-index" aria-hidden="true">02</span>数据与渲染隔离</button>
+              <button class="tab" id="demo-lesson-tab" type="button" role="tab" aria-controls="demo-lesson" aria-selected="false" tabindex="-1"><span class="tab-index" aria-hidden="true">03</span>教程演示</button>
+              <button class="tab" id="demo-ai-tab" type="button" role="tab" aria-controls="demo-ai" aria-selected="false" tabindex="-1"><span class="tab-index" aria-hidden="true">04</span>AI 操作</button>
+            </div>
+            <div id="demo-journal" class="demo-panel" role="tabpanel" aria-labelledby="demo-journal-tab">
+              <figure class="demo-frame">
+                <a href="assets/media/vane-06/redo-restored.jpg" target="_blank" rel="noopener" aria-label="查看目标参考 · 样件与盘位截图"><img src="assets/media/vane-06/redo-restored.jpg" alt="目标参考 · 样件与盘位，GeoPlatform 0.0.7 窗口" width="1440" height="960" loading="lazy" decoding="async"></a>
+                <figcaption class="demo-tag">目标参考 · 样件与盘位</figcaption>
+              </figure>
+              <div class="demo-copy">
+                <span class="label planned">待实拍分镜</span>
+                <h3>把操作带回干净工程</h3>
+                <p>录制导入 Vane 06 和旋转动作，保存后在空工程中单步回放。</p>
+                <div class="capture-target"><strong>镜头要核对</strong>在回放结束时，比对同一样件的位置与角度。</div>
+                <a class="btn" href="tutorials.html#journal-story">查看录制与回放分镜 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+            <div id="demo-isolate" class="demo-panel" role="tabpanel" aria-labelledby="demo-isolate-tab" hidden>
+              <figure class="demo-frame">
+                <a href="assets/media/vane-06/prepare-presets.jpg" target="_blank" rel="noopener" aria-label="查看参考实拍 · 准备区截图"><img src="assets/media/vane-06/prepare-presets.jpg" alt="参考实拍 · 准备区，GeoPlatform 0.0.7 窗口" width="1440" height="960" loading="lazy" decoding="async"></a>
+                <figcaption class="demo-tag">参考实拍 · 准备区</figcaption>
+              </figure>
+              <div class="demo-copy">
+                <span class="label planned">待实拍分镜</span>
+                <h3>转镜头，再移动模型</h3>
+                <p>转镜头时画面变化。移动模型后再撤销，分辨哪些变化进入文档历史。</p>
+                <div class="capture-target"><strong>镜头要核对</strong>同屏记录视口和位置、角度读数，核对每一步。</div>
+                <a class="btn" href="features.html#isolation">查看视口与文档对照 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+            <div id="demo-lesson" class="demo-panel" role="tabpanel" aria-labelledby="demo-lesson-tab" hidden>
+              <figure class="demo-frame">
+                <a href="assets/media/vane-06/layer-40.jpg" target="_blank" rel="noopener" aria-label="查看已实拍 · 第 40 层截图"><img src="assets/media/vane-06/layer-40.jpg" alt="已实拍 · 第 40 层，GeoPlatform 0.0.7 窗口" width="1440" height="960" loading="lazy" decoding="async"></a>
+                <figcaption class="demo-tag">已实拍 · 第 40 层</figcaption>
+              </figure>
+              <div class="demo-copy">
+                <span class="label">已实拍 · 网页教程</span>
+                <h3>切片后怎么看某一层</h3>
+                <p>切当前盘，拖动右侧两个层位滑块，再对照图例查看第 40 层。</p>
+                <div class="capture-target"><strong>画面所见</strong>第 40 层的轮廓与填充走线清楚可见。</div>
+                <a class="btn" href="tutorials.html#first-lesson">打开第一课 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+            <div id="demo-ai" class="demo-panel" role="tabpanel" aria-labelledby="demo-ai-tab" hidden>
+              <figure class="demo-frame">
+                <a href="assets/media/vane-06/prepare-overview.jpg" target="_blank" rel="noopener" aria-label="查看参考实拍 · 样件已上盘截图"><img src="assets/media/vane-06/prepare-overview.jpg" alt="参考实拍 · 样件已上盘，GeoPlatform 0.0.7 窗口" width="1440" height="960" loading="lazy" decoding="async"></a>
+                <figcaption class="demo-tag">参考实拍 · 样件已上盘</figcaption>
+              </figure>
+              <div class="demo-copy">
+                <span class="label planned">待实拍分镜</span>
+                <h3>用一句指令旋转样件</h3>
+                <p>选中 Vane 06，发出绕 Z 轴旋转 30° 的指令，检查后撤销。</p>
+                <div class="capture-target"><strong>镜头要核对</strong>同时拍到指令、角度结果和撤销后的状态。</div>
+                <a class="btn" href="features.html#ai-example">查看 AI 动作分镜 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+          <noscript>
+            <div class="no-script-links">也可直接查看 <a href="tutorials.html#journal-story">录制与回放</a>、<a href="features.html#isolation">数据与渲染隔离</a>、<a href="tutorials.html#first-lesson">教程演示</a>、<a href="features.html#ai-example">AI 操作</a>。</div>
+          </noscript>
+        </div>
+      </section>
+      <section class="section showcase-related" id="cases-entry">
+        <div class="wrap">
+          <div class="evidence-grid">
+            <a class="evidence-card" href="cases.html#prepare">
+            <div><h3>让样件进入工作区</h3><p>本地导入 STL，确认摆盘和当前工艺预设。</p><span class="inline-link">查看准备步骤 →</span>
+            </div><img src="assets/media/vane-06/prepare-presets.jpg" alt="准备区中的白色旋叶样件与切片设置面板" width="1440" height="960" loading="lazy"></a>
+            <a class="evidence-card" href="cases.html#inspect">
+            <div><h3>检查单层走线</h3><p>把范围收至第 40 层，查看截面轮廓与填充。</p><span class="inline-link">查看刀路检查 →</span>
+            </div><img src="assets/media/vane-06/layer-40.jpg" alt="旋叶样件第 40 层的刀路" width="1440" height="960" loading="lazy"></a>
+          </div>
+        </div>
+      </section>
+      <section class="section arch-teaser" id="workspace">
+        <span class="deep-link" id="architecture" aria-hidden="true"></span><span class="deep-link" id="features" aria-hidden="true"></span>
+        <div class="wrap split">
+          <div>
+            <div class="eyebrow">平台架构</div>
+            <h2>一次编辑，工作区如何恢复</h2>
+            <p>撤销导入时，样件离开打印盘；重做时，样件回到原盘位。沿这次操作了解文档事务、视图同步和 Journal。</p>
+            <a class="inline-link" href="features.html#history">查看实机前后状态与技术说明 <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="compare">
+            <figure>
+              <a class="app-image" href="assets/media/vane-06/undo-empty.jpg" target="_blank" rel="noopener" aria-label="查看完整截图：撤销创建模型后打印盘为空"><img src="assets/media/vane-06/undo-empty.jpg" alt="撤销创建模型后打印盘为空" width="1440" height="960" loading="lazy" decoding="async"></a>
+              <figcaption>撤销 · 打印盘清空</figcaption>
+            </figure>
+            <figure>
+              <a class="app-image" href="assets/media/vane-06/redo-restored.jpg" target="_blank" rel="noopener" aria-label="查看完整截图：重做创建模型后旋叶样件恢复"><img src="assets/media/vane-06/redo-restored.jpg" alt="重做创建模型后旋叶样件恢复" width="1440" height="960" loading="lazy" decoding="async"></a>
+              <figcaption>重做 · 样件恢复</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <span class="deep-link" id="cooperation" aria-hidden="true"></span>
+      <section class="section contact-panel" id="contact">
+        <div class="wrap contact-grid">
+          <div>
+            <h2>联系合作</h2>
+            <p>欢迎带上你的应用场景，聊聊 3D 工作流、集成需求和原型验证。</p>
+          </div>
+          <div class="contact-handle">
+          <span>微信</span>
+          <strong>xiaojunyi8890</strong>
+        </div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <p>© GeoPlatform</p>
+        <nav aria-label="站点链接">
+          <a href="assets/media/vane-06/Vane-06.stl" download>下载样件 STL</a>
+          <a href="index.html#contact">联系合作</a>
+        </nav>
       </div>
-      <div class="hero-media">
-        <video controls autoplay muted playsinline>
-          <source src="assets/media/ai-demo-20260323.mp4" type="video/mp4" />
-          你的浏览器不支持视频播放。
-        </video>
-      </div>
-    </section>
-
-    <section class="section" id="ai-control">
-      <h2>AI 控制闭环（可执行，不止对话）</h2>
-      <p class="hint">AI 在平台中被约束为“可审计的操作员”，不是自由发挥的文本机器人。</p>
-      <div class="control-pipeline">
-        <article class="card pipeline-step">
-          <p class="step-index">01</p>
-          <h3>意图理解</h3>
-          <p>解析用户目标，选择动作调用或数据改写路径。</p>
-        </article>
-        <article class="card pipeline-step">
-          <p class="step-index">02</p>
-          <h3>工具调用</h3>
-          <p>执行 action / db query / db patch，不走不可控“口头建议”。</p>
-        </article>
-        <article class="card pipeline-step">
-          <p class="step-index">03</p>
-          <h3>软件执行</h3>
-          <p>直接触发 3D 软件内动作，落到真实模型和场景状态。</p>
-        </article>
-        <article class="card pipeline-step">
-          <p class="step-index">04</p>
-          <h3>安全回滚</h3>
-          <p>事务系统记录变更，支持 Undo/Redo 和 Journal 回放复现。</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="value">
-      <h2>AI 直控带来的产品价值</h2>
-      <div class="grid grid-3">
-        <article class="card">
-          <h3>从“指令”到“结果”更短</h3>
-          <p>AI 可直接调软件动作，不再依赖人工多轮转述和手工操作。</p>
-        </article>
-        <article class="card">
-          <h3>过程可控可审计</h3>
-          <p>每一步都进入事务与日志体系，失败可回退，结果可复盘。</p>
-        </article>
-        <article class="card">
-          <h3>面向交付可复制</h3>
-          <p>同一流程可用于演示、测试和部署，不靠“手感操作”维持稳定性。</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="architecture">
-      <h2>平台内核：一次搭建，长期复用</h2>
-      <p class="hint">QML 前端 + 动作层 + 事务型 DB + 多线程渲染，形成可扩展的 3D 软件底盘。</p>
-      <img class="arch" src="assets/media/architecture-lite.svg" alt="GeoPlatform Simplified Architecture" />
-      <div class="section-action">
-        <a class="btn btn-primary" href="features.html">看架构特性细节</a>
-      </div>
-    </section>
-
-    <section class="section" id="switch-matrix">
-      <h2>同一平台，快速切换到不同 3D 业务方向</h2>
-      <p class="hint">先复用内核能力，再替换业务流程与模型规则，避免每次从零开发一套新软件。</p>
-      <div class="switch-matrix-panel">
-      <p class="hint">点击卡片可跳转到对应演示页面。</p>
-      <div class="switch-grid">
-        <a class="card switch-card feature-link" href="cases.html#print-case">
-          <h3>3D 打印流程</h3>
-          <p>导入、排版、切片、路径预览、任务输出。</p>
-          <p class="switch-tag">当前已落地场景</p>
-        </a>
-        <a class="card switch-card feature-link" href="cases.html#cad-case">
-          <h3>轻量 CAD 编辑</h3>
-          <p>参数化建模、对象操作、版本回退、协作审阅。</p>
-          <p class="switch-tag">可快速复用</p>
-        </a>
-        <a class="card switch-card feature-link" href="index.html#contact">
-          <h3>行业定制 3D 工具</h3>
-          <p>巡检标注、教学仿真、工艺辅助、资产编辑等方向。</p>
-          <p class="switch-tag">按业务模块扩展</p>
-        </a>
-      </div>
-      <div class="capability-table-wrap">
-        <table class="capability-table">
-          <thead>
-            <tr>
-              <th>平台能力</th>
-              <th>打印</th>
-              <th>CAD</th>
-              <th>定制行业工具</th>
-              <th>入口</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>AI 动作控制</td>
-              <td>Yes</td>
-              <td>Yes</td>
-              <td>Yes</td>
-              <td><a class="table-link" href="features.html#ai-demo">查看</a></td>
-            </tr>
-            <tr>
-              <td>事务 + Undo/Redo</td>
-              <td>Yes</td>
-              <td>Yes</td>
-              <td>Yes</td>
-              <td><a class="table-link" href="features.html#transaction">查看</a></td>
-            </tr>
-            <tr>
-              <td>多线程渲染链路</td>
-              <td>Yes</td>
-              <td>Yes</td>
-              <td>Yes</td>
-              <td><a class="table-link" href="features.html#threading">查看</a></td>
-            </tr>
-            <tr>
-              <td>业务规则/流程替换</td>
-              <td><a class="table-link" href="cases.html#print-case">Slice Flow</a></td>
-              <td><a class="table-link" href="cases.html#cad-case">Modeling Flow</a></td>
-              <td><a class="table-link" href="index.html#contact">Domain Flow</a></td>
-              <td><a class="table-link" href="cases.html">进入案例页</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      </div>
-    </section>
-
-    <section class="section" id="features">
-      <h2>关键能力</h2>
-      <div class="grid grid-2">
-        <a class="card feature feature-link" href="features.html#threading">
-          <h3>AI 到软件动作的执行链</h3>
-          <p>支持 action invoke 与数据修改能力，AI 可直接驱动软件行为。</p>
-        </a>
-        <a class="card feature feature-link" href="features.html#threading">
-          <h3>多线程渲染管线</h3>
-          <p>渲染任务与主交互分离，保证复杂模型操作下的可用性。</p>
-        </a>
-        <a class="card feature feature-link" href="features.html#transaction">
-          <h3>事务型 DB + Undo/Redo</h3>
-          <p>属性级变更追踪与可回滚执行，是 AI 直控可落地的关键安全层。</p>
-        </a>
-        <a class="card feature feature-link" href="features.html#backend">
-          <h3>后端演进能力</h3>
-          <p>当前主用 VTK，并预留 OCCT 等几何能力扩展路径。</p>
-        </a>
-      </div>
-      <div class="section-action">
-        <a class="btn btn-primary" href="features.html">进入特性深度页</a>
-      </div>
-    </section>
-
-    <section class="section" id="cases-entry">
-      <h2>落地案例</h2>
-      <p class="hint">展示 AI 驱动执行与 3D 场景落地过程，支持售前与交付演示复用。</p>
-      <div class="section-action">
-        <a class="btn btn-primary" href="cases.html">进入落地案例页</a>
-      </div>
-    </section>
-
-    <section class="section" id="cooperation">
-      <h2>合作方式</h2>
-      <div class="grid grid-3">
-        <article class="card">
-          <h3>2 周 PoC</h3>
-          <p>验证 AI 控制链路与目标业务的关键流程可行性。</p>
-        </article>
-        <article class="card">
-          <h3>4-8 周 MVP</h3>
-          <p>复用平台底盘，交付可演示、可试点的业务版本。</p>
-        </article>
-        <article class="card">
-          <h3>长期共建</h3>
-          <p>按模块持续扩展到更多 3D 场景与行业工具。</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section contact" id="contact">
-      <h2>联系合作</h2>
-      <p>wechat: <strong>xiaojunyi8890</strong></p>
-      <p class="hint">欢迎带业务场景沟通，我们先做一版可运行原型。</p>
-    </section>
-  </main>
-
-  <div class="mobile-nav" aria-label="移动端导航">
-    <button class="mobile-nav-fab" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileNavMenu">☰</button>
-    <nav class="mobile-nav-menu" id="mobileNavMenu">
-      <a class="mobile-nav-link active" href="index.html">平台概览</a>
-      <a class="mobile-nav-link" href="#ai-control">AI 控制闭环</a>
-      <a class="mobile-nav-link" href="features.html">特性深度页</a>
-      <a class="mobile-nav-link" href="cases.html">落地案例</a>
-      <a class="mobile-nav-link" href="#contact">合作咨询</a>
-    </nav>
-  </div>
-
-  <footer>
-    <p>© <span id="year"></span> GeoPlatform</p>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
+    </footer>
+  </body>
 </html>

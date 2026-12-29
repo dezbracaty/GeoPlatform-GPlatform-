@@ -1,98 +1,176 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GeoPlatform | 落地案例</title>
-  <meta name="description" content="GeoPlatform 落地案例：AI 驱动 3D 软件、3D 打印工作流与 CAD 交互工作台视频演示。" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <div class="bg-shape bg-shape-a"></div>
-  <div class="bg-shape bg-shape-b"></div>
-
-  <header class="topbar">
-    <div class="brand">
-      <img src="assets/brand/logo.png" alt="GeoPlatform Logo" />
-      <span>GeoPlatform</span>
-    </div>
-    <nav class="top-links" aria-label="Primary">
-      <a href="index.html">平台概览</a>
-      <a href="features.html">特性深度页</a>
-      <a class="active" href="cases.html">落地案例</a>
-      <a href="index.html#contact">合作咨询</a>
-    </nav>
-    <div class="top-actions">
-      <a class="cta" href="index.html#contact">联系合作</a>
-    </div>
-  </header>
-
-  <main>
-    <section class="section page-hero">
-      <p class="tag">Product Demo</p>
-      <h1>落地案例</h1>
-      <p class="subtitle">优先展示 AI 直控与已落地场景，帮助团队快速判断平台是否适配你的业务需求。</p>
-    </section>
-
-    <section class="section" id="ai-case">
-      <h2>案例 1：AI 驱动 3D 软件（核心能力）</h2>
-      <article class="card case-video">
-        <video controls playsinline preload="metadata">
-          <source src="assets/media/ai-demo-20260323.mp4" type="video/mp4" />
-          你的浏览器不支持视频播放。
-        </video>
-        <p>展示 AI 直接控制软件操作链路，体现“可执行、可回滚、可复盘”的平台能力。</p>
-      </article>
-    </section>
-
-    <section class="section" id="print-case">
-      <h2>案例 2：3D 打印工作流（完成度高）</h2>
-      <article class="card case-video">
-        <video controls playsinline preload="metadata" data-playlist="assets/media/print-demo.part1.mp4,assets/media/print-demo.part2.mp4,assets/media/print-demo.part3.mp4">
-          <source src="assets/media/print-demo.part1.mp4" type="video/mp4" />
-          你的浏览器不支持视频播放。
-        </video>
-        <p>覆盖导入模型、摆放编辑、切片预览、打印参数配置等关键流程，可直接用于行业化交付。</p>
-      </article>
-    </section>
-
-    <section class="section" id="cad-case">
-      <h2>案例 3：CAD 交互工作台</h2>
-      <article class="card case-video">
-        <video controls playsinline preload="metadata">
-          <source src="assets/media/cadpreview.mp4" type="video/mp4" />
-          你的浏览器不支持视频播放。
-        </video>
-        <p>支持 Dock 布局、模型操作、工作区切换，适合中小团队快速搭建专业 CAD 界面与交互。</p>
-      </article>
-    </section>
-
-    <section class="section">
-      <div class="section-action">
-        <a class="btn btn-ghost" href="features.html">查看特性深度页</a>
-        <a class="btn btn-primary" href="index.html#contact">预约沟通</a>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="用同一件 Vane 06 样件，查看模型准备、切片、逐层检查刀路与本地导出。">
+    <title>3D 打印工作流 · GeoPlatform</title>
+    <link rel="icon" href="assets/brand/desktop-mark.png">
+    <link rel="stylesheet" href="styles.css?v=vane-06">
+    <script src="script.js?v=vane-06" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="topbar">
+      <div class="wrap head">
+        <a class="brand" href="index.html"><img src="assets/brand/desktop-mark.png" alt="" width="35" height="35">GeoPlatform</a>
+        <nav class="nav" aria-label="主要导航">
+          <a href="index.html">首页</a>
+          <a href="cases.html" aria-current="page">3D 打印工作流</a>
+          <a href="features.html">平台架构</a>
+          <a href="tutorials.html">教程与演示</a>
+        </nav>
+        <a class="head-link" href="index.html#contact">联系合作</a>
       </div>
-    </section>
-  </main>
-
-  <div class="mobile-nav" aria-label="移动端导航">
-    <button class="mobile-nav-fab" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileNavMenu">☰</button>
-    <nav class="mobile-nav-menu" id="mobileNavMenu">
-      <a class="mobile-nav-link" href="index.html">平台概览</a>
-      <a class="mobile-nav-link" href="index.html#ai-control">AI 控制闭环</a>
-      <a class="mobile-nav-link" href="features.html">特性深度页</a>
-      <a class="mobile-nav-link active" href="cases.html">落地案例</a>
-      <a class="mobile-nav-link" href="index.html#contact">合作咨询</a>
-    </nav>
-  </div>
-
-  <footer>
-    <p>© <span id="year"></span> GeoPlatform</p>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
+    </header>
+    <main id="main">
+      <section class="page-intro">
+        <div class="wrap intro-grid">
+          <div>
+            <div class="eyebrow">GeoPlatform 实机演示</div>
+            <h1>3D 打印工作流</h1>
+            <p class="lede">从旋叶样件 Vane 06 的 STL 开始，准备模型、切片、逐层检查，最后在本地保存 G-code。</p>
+          </div>
+          <dl class="profile">
+            <div>
+              <dt>样件</dt>
+              <dd>Vane 06</dd>
+            </div>
+            <div>
+              <dt>切片结果</dt>
+              <dd>76 层</dd>
+            </div>
+            <div>
+              <dt>喷嘴预设</dt>
+              <dd>0.4 mm</dd>
+            </div>
+            <div>
+              <dt>标准层高</dt>
+              <dd>0.20 mm</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <div class="wrap flow">
+        <nav class="rail" aria-label="工作流目录">
+          <span class="rail-label">工作流步骤</span>
+          <a href="#prepare"><span class="num">01</span>准备模型</a>
+          <a href="#presets"><span class="num">02</span>查看预设</a>
+          <a href="#slice"><span class="num">03</span>切当前盘</a>
+          <a href="#inspect"><span class="num">04</span>检查刀路</a>
+          <a href="#export"><span class="num">05</span>本地导出</a>
+        </nav>
+        <div>
+          <section class="stage" id="prepare">
+            <span class="deep-link" id="print-case" aria-hidden="true"></span>
+            <div class="stage-copy">
+              <span class="num">01</span>
+              <h2>准备模型</h2>
+              <p>本地打开 Vane-06.stl，应用完成导入和摆盘。左侧是视图与模型工具，右侧是切片设置。</p>
+              <a class="inline-link" href="assets/media/vane-06/Vane-06.stl" download>下载演示模型 STL ↓</a>
+            </div>
+            <div>
+              <figure>
+                <a class="app-image" href="assets/media/vane-06/prepare-overview.jpg" target="_blank" rel="noopener" aria-label="查看完整截图：Vane 06 已在打印盘中，切片设置位于右侧"><img src="assets/media/vane-06/prepare-overview.jpg" alt="Vane 06 已在打印盘中，切片设置位于右侧" width="1440" height="960" loading="lazy" decoding="async"></a>
+                <figcaption class="caption"><span>准备 · 1 盘、1 个模型</span><a class="inline-link" href="assets/media/vane-06/prepare-overview.jpg" target="_blank" rel="noopener">查看截图 ↗</a>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+          <section class="stage" id="presets">
+            <div class="stage-copy">
+              <span class="num">02</span>
+              <h2>查看预设</h2>
+              <p>这次切片采用 Flashforge AD5X 0.4 mm 机型预设、Generic PLA 和 0.20 mm Standard 工艺预设。常规层高为 0.20 mm，首层为 0.25 mm。</p>
+            </div>
+            <div>
+              <figure>
+                <a class="app-image" href="assets/media/vane-06/prepare-presets.jpg" target="_blank" rel="noopener" aria-label="查看完整截图：切片设置面板显示机型、Generic PLA 和标准工艺预设"><img src="assets/media/vane-06/prepare-presets.jpg" alt="切片设置面板显示机型、Generic PLA 和标准工艺预设" width="1440" height="960" loading="lazy" decoding="async"></a>
+                <figcaption class="caption"><span>切片设置 · 本次样件所用预设</span><a class="inline-link" href="assets/media/vane-06/prepare-presets.jpg" target="_blank" rel="noopener">查看截图 ↗</a>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+          <section class="stage" id="slice">
+            <div class="stage-copy">
+              <span class="num">03</span>
+              <h2>切当前盘</h2>
+              <p>点击底部「切片当前盘」。任务完成后切换到预览，当前盘显示 76 层，底栏显示 G-code 已生成。</p>
+              <a class="inline-link" href="features.html#mechanism">查看切片在架构中的位置 →</a>
+            </div>
+            <div>
+              <figure class="clip">
+                <button type="button" class="clip-start" hidden aria-label="播放实机切片演示，17 秒"><img src="assets/media/vane-06/prepare-overview.jpg" alt="" width="1440" height="960" loading="lazy" decoding="async"><span class="clip-play"><span aria-hidden="true">▶</span> 播放切片演示 <small>0:17</small></span></button>
+                <video tabindex="0" controls playsinline preload="metadata" poster="assets/media/vane-06/prepare-overview.jpg" aria-label="GeoPlatform 实机切片演示" width="1260" height="840"><source src="assets/media/vane-06/slice-demo.mp4" type="video/mp4"><a href="assets/media/vane-06/slice-demo.mp4">打开实机短片</a></video>
+                <figcaption>实机窗口逐帧采集 · 约 17 秒 · <a class="inline-link" href="assets/media/vane-06/slice-demo.mp4">打开 MP4 ↗</a>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+          <section class="stage" id="inspect">
+            <div class="stage-copy">
+              <span class="num">04</span>
+              <h2>检查刀路</h2>
+              <p>拖动右侧层范围，先看第 1–40 层，再把起点也移到第 40 层。右侧图例保留线型与用量，便于对应当前视图。</p>
+              <a class="inline-link" href="tutorials.html#first-lesson">打开第一课 · 切片后怎么看某一层 →</a>
+            </div>
+            <div>
+              <figure>
+                <a class="app-image" href="assets/media/vane-06/layer-40.jpg" target="_blank" rel="noopener" aria-label="查看完整截图：预览界面显示第 40 层单层刀路"><img src="assets/media/vane-06/layer-40.jpg" alt="预览界面显示第 40 层单层刀路" width="1440" height="960" loading="lazy" decoding="async"></a>
+                <figcaption class="caption"><span>刀路预览 · 第 40 层</span><a class="inline-link" href="assets/media/vane-06/layer-40.jpg" target="_blank" rel="noopener">查看截图 ↗</a>
+                </figcaption>
+              </figure>
+              <details class="stage-map">
+                <summary>查看第 1–40 层的实机图</summary>
+                <figure>
+                  <a class="app-image" href="assets/media/vane-06/layers-1-40.jpg" target="_blank" rel="noopener" aria-label="查看完整截图：预览界面显示第 1–40 层范围"><img src="assets/media/vane-06/layers-1-40.jpg" alt="预览界面显示第 1–40 层范围" width="1440" height="960" loading="lazy" decoding="async"></a>
+                  <figcaption class="caption"><span>刀路预览 · 第 1–40 层</span><a class="inline-link" href="assets/media/vane-06/layers-1-40.jpg" target="_blank" rel="noopener">查看截图 ↗</a>
+                  </figcaption>
+                </figure>
+              </details>
+            </div>
+          </section>
+          <section class="stage" id="export">
+            <div class="stage-copy">
+              <span class="num">05</span>
+              <h2>本地导出</h2>
+              <p>在「导出当前盘」菜单选择「G-code 文件」，保存到本地。应用底栏显示导出完成，实际文件的头部也标记 76 层。</p>
+            </div>
+            <div>
+              <figure>
+                <a class="app-image" href="assets/media/vane-06/export-completed.jpg" target="_blank" rel="noopener" aria-label="查看完整截图：预览底部显示 G-code 已导出"><img src="assets/media/vane-06/export-completed.jpg" alt="预览底部显示 G-code 已导出" width="1440" height="960" loading="lazy" decoding="async"></a>
+                <figcaption class="caption"><span>本地保存 · Vane-06.gcode</span><a class="inline-link" href="assets/media/vane-06/export-completed.jpg" target="_blank" rel="noopener">查看截图 ↗</a>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section class="section legacy-showcase" id="ai-case">
+        <div class="wrap">
+          <h2>AI 操作示例</h2>
+          <p>查看用指令旋转 Vane 06、核对角度与执行撤销的待拍分镜。</p>
+          <a class="inline-link" href="features.html#ai-example">查看 AI 动作分镜 →</a>
+        </div>
+      </section>
+      <section class="section light legacy-showcase" id="cad-case">
+        <div class="wrap">
+          <div class="eyebrow">早期演示资料</div>
+          <h2>CAD 交互工作台</h2>
+          <p>早期演示展示了工作台布局、模型操作和工作区切换。</p>
+          <a class="inline-link" href="assets/media/cadpreview.mp4">查看早期 CAD 演示（MP4） →</a>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <p>© GeoPlatform</p>
+        <nav aria-label="站点链接">
+          <a href="assets/media/vane-06/Vane-06.stl" download>下载样件 STL</a>
+          <a href="index.html#contact">联系合作</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
 </html>

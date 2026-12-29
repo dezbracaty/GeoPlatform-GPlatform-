@@ -1,261 +1,108 @@
-document.getElementById("year").textContent = new Date().getFullYear();
+const lessonVideo = document.querySelector("#lesson-video");
+const lessonStatus = document.querySelector("#lesson-caption");
+let pendingSeek;
 
-// Simple segmented playback: chain local parts to keep each file under deployment size limits.
-document.querySelectorAll("video[data-playlist]").forEach((video) => {
-  const list = (video.dataset.playlist || "")
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
+function seekLesson(time) {
+  if (!lessonVideo) return;
+  if (lessonVideo.readyState > 0) {
+    lessonVideo.currentTime = time;
+  } else {
+    pendingSeek = time;
+  }
+}
 
-  if (list.length <= 1) {
-    return;
+document.querySelectorAll("[data-tabset]").forEach((group) => {
+  const tabs = [...group.querySelectorAll(":scope > [role=tablist] [role=tab]")];
+  function select(tab, interact = false) {
+    for (const entry of tabs) {
+      const selected = entry === tab;
+      entry.setAttribute("aria-selected", String(selected));
+      entry.tabIndex = selected ? 0 : -1;
+      document.getElementById(entry.getAttribute("aria-controls")).hidden = !selected;
+    }
+    if (interact && tab.hasAttribute("data-seek")) seekLesson(Number(tab.dataset.seek));
   }
 
-  let index = 0;
-
-  const currentSrc = video.getAttribute("src") || video.querySelector("source")?.getAttribute("src") || "";
-  if (currentSrc) {
-    const found = list.indexOf(currentSrc);
-    if (found >= 0) {
-      index = found;
-    }
-  }
-
-  video.addEventListener("ended", () => {
-    if (index + 1 >= list.length) {
-      return;
-    }
-
-    index += 1;
-    video.src = list[index];
-    video.load();
-    video.play().catch(() => {});
-  });
-});
-
-// Mobile floating navigation: FAB toggle + outside click close.
-document.querySelectorAll(".mobile-nav").forEach((mobileNav) => {
-  const fab = mobileNav.querySelector(".mobile-nav-fab");
-  const menu = mobileNav.querySelector(".mobile-nav-menu");
-  const links = mobileNav.querySelectorAll(".mobile-nav-link");
-  if (!fab || !menu) {
-    return;
-  }
-
-  const setOpen = (open) => {
-    mobileNav.classList.toggle("open", open);
-    fab.setAttribute("aria-expanded", open ? "true" : "false");
-  };
-
-  fab.addEventListener("click", (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    setOpen(!mobileNav.classList.contains("open"));
-  });
-
-  links.forEach((link) => {
-    link.addEventListener("click", () => setOpen(false));
-  });
-
-  document.addEventListener("click", (event) => {
-    if (!mobileNav.contains(event.target)) {
-      setOpen(false);
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      setOpen(false);
-    }
-  });
-});
-
-// Video playback policy:
-// 1) User manual play has priority and should not be force-paused immediately.
-// 2) Auto-play only for in-view videos.
-// 3) Keep exactly one video playing at a time.
-(() => {
-  const videos = Array.from(document.querySelectorAll("video"));
-  if (!videos.length) {
-    return;
-  }
-
-  const autoState = new WeakMap();
-  const AUTO_MIN_RATIO = 0.2;
-  const OUT_OF_VIEW_RATIO = 0.05;
-  const MANUAL_PLAY_WINDOW_MS = 1500;
-  const USER_PAUSE_COOLDOWN_MS = 4000;
-
-  let activeVideo = null;
-  const internalPlay = new WeakSet();
-  const internalPause = new WeakSet();
-
-  const safePlay = (video, reason = "auto") => {
-    const state = autoState.get(video);
-    if (!state) return;
-    state.lastPlayReason = reason;
-    internalPlay.add(video);
-    const p = video.play();
-    if (p && typeof p.catch === "function") {
-      p.catch(() => {
-        internalPlay.delete(video);
-      });
-    }
-    setTimeout(() => internalPlay.delete(video), 0);
-  };
-
-  const pauseVideo = (video, reason = "auto") => {
-    if (!video || video.paused) return;
-    const state = autoState.get(video);
-    if (!state) return;
-    state.lastPauseReason = reason;
-    internalPause.add(video);
-    video.pause();
-    setTimeout(() => internalPause.delete(video), 0);
-  };
-
-  const pickAutoCandidate = (nowTs) => {
-    let candidate = null;
-    let bestRatio = 0;
-    videos.forEach((video) => {
-      const state = autoState.get(video);
-      if (!state) return;
-      if (state.blockAutoUntil > nowTs) return;
-      if (state.ratio >= AUTO_MIN_RATIO && state.ratio > bestRatio) {
-        bestRatio = state.ratio;
-        candidate = video;
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => select(tab, true));
+    tab.addEventListener("keydown", (event) => {
+      let next;
+      switch (event.key) {
+        case "ArrowLeft":
+        case "ArrowUp":
+          next = (index + tabs.length - 1) % tabs.length;
+          break;
+        case "ArrowRight":
+        case "ArrowDown":
+          next = (index + 1) % tabs.length;
+          break;
+        case "Home":
+          next = 0;
+          break;
+        case "End":
+          next = tabs.length - 1;
+          break;
+        default:
+          return;
       }
+      event.preventDefault();
+      select(tabs[next], true);
+      tabs[next].focus();
     });
-    return candidate;
-  };
+  });
 
-  const switchToVideo = (video, reason = "auto") => {
-    if (!video) return;
-    videos.forEach((other) => {
-      if (other !== video) {
-        pauseVideo(other, "auto");
-      }
-    });
-    activeVideo = video;
-    safePlay(video, reason);
-  };
-
-  const syncPlayback = () => {
-    const nowTs = Date.now();
-
-    if (document.hidden) {
-      videos.forEach((video) => pauseVideo(video, "auto"));
-      activeVideo = null;
-      return;
-    }
-
-    if (activeVideo) {
-      const activeState = autoState.get(activeVideo);
-      if (!activeState) {
-        activeVideo = null;
-      } else if (activeState.ratio < OUT_OF_VIEW_RATIO) {
-        pauseVideo(activeVideo, "auto");
-        activeState.manual = false;
-        activeVideo = null;
-      }
-    }
-
-    if (activeVideo) {
-      // Keep manual-selected video until it leaves viewport.
-      videos.forEach((other) => {
-        if (other !== activeVideo) {
-          pauseVideo(other, "auto");
-        }
-      });
-      if (activeVideo.paused) {
-        safePlay(activeVideo, "auto");
-      }
-      return;
-    }
-
-    const candidate = pickAutoCandidate(nowTs);
-    if (!candidate) {
-      videos.forEach((video) => pauseVideo(video, "auto"));
-      return;
-    }
-
-    switchToVideo(candidate, "auto");
-  };
-
-  videos.forEach((video) => {
-    // Browser autoplay compatibility + smoother buffering.
-    video.setAttribute("playsinline", "");
-    video.preload = "auto";
-    if (!video.hasAttribute("muted")) {
-      video.muted = true;
-    }
-    autoState.set(video, {
-      ratio: 0,
-      manual: false,
-      userIntentAt: 0,
-      blockAutoUntil: 0,
-      lastPlayReason: "auto",
-      lastPauseReason: "auto"
-    });
-
-    const markUserIntent = () => {
-      const state = autoState.get(video);
-      if (!state) return;
-      state.userIntentAt = Date.now();
+  const aiTab = tabs.find((tab) => tab.id === "demo-ai-tab");
+  if (aiTab) {
+    const selectLegacyDemo = () => {
+      if (location.hash === "#ai-control") select(aiTab);
     };
+    selectLegacyDemo();
+    window.addEventListener("hashchange", selectLegacyDemo);
+  }
+});
 
-    video.addEventListener("pointerdown", markUserIntent);
-    video.addEventListener("touchstart", markUserIntent, { passive: true });
-    video.addEventListener("click", markUserIntent);
-
-    video.addEventListener("play", () => {
-      if (internalPlay.has(video)) {
-        return;
-      }
-      const state = autoState.get(video);
-      if (!state) return;
-      const nowTs = Date.now();
-      const manualLike = nowTs - state.userIntentAt <= MANUAL_PLAY_WINDOW_MS;
-      if (manualLike) {
-        state.manual = true;
-      }
-      switchToVideo(video, manualLike ? "manual" : "auto");
-    });
-
-    video.addEventListener("pause", () => {
-      const state = autoState.get(video);
-      if (!state) return;
-      if (internalPause.has(video)) {
-        return;
-      }
-      // User pause: avoid immediate auto-resume loop.
-      state.manual = false;
-      state.blockAutoUntil = Date.now() + USER_PAUSE_COOLDOWN_MS;
-      if (activeVideo === video) {
-        activeVideo = null;
-      }
-      syncPlayback();
-    });
+if (lessonVideo && lessonStatus) {
+  // The lesson joins the 17.33-second recording and two stills of 5 and 6 seconds.
+  const captions = [
+    [22.333, "第三章 · 把下端滑块也移至第 40 层，核对轮廓与填充。此处为实机截图。"],
+    [17.333, "第二章 · 拖动右侧上端滑块，范围收至第 1–40 层。此处为实机截图。"],
+    [0, "第一章 · 点击切片当前盘，等待 76 层刀路生成。"],
+  ];
+  const updateCaption = () => {
+    const chapter = captions.find(([start]) => start <= lessonVideo.currentTime);
+    if (chapter && lessonStatus.textContent !== chapter[1]) lessonStatus.textContent = chapter[1];
+  };
+  lessonVideo.addEventListener("loadedmetadata", () => {
+    if (pendingSeek === undefined) return;
+    lessonVideo.currentTime = pendingSeek;
+    pendingSeek = undefined;
   });
+  lessonVideo.addEventListener("timeupdate", updateCaption);
+  lessonVideo.addEventListener("seeked", updateCaption);
+}
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        const video = entry.target;
-        const state = autoState.get(video);
-        if (!state) return;
-        state.ratio = entry.isIntersecting ? entry.intersectionRatio : 0;
-      });
-      syncPlayback();
-    },
-    {
-      threshold: [0, 0.2, 0.35, 0.5, 0.7, 0.9, 1]
+for (const clip of document.querySelectorAll(".clip")) {
+  const video = clip.querySelector("video");
+  const playButton = clip.querySelector(".clip-start");
+  if (!video || !playButton) continue;
+
+  video.hidden = true;
+  playButton.hidden = false;
+  playButton.addEventListener("click", () => {
+    playButton.hidden = true;
+    video.hidden = false;
+    video.focus();
+    video.play().catch(() => {
+      // Native controls remain available when the browser blocks scripted playback.
+    });
+  }, { once: true });
+}
+
+const videos = [...document.querySelectorAll("video")];
+for (const video of videos) {
+  video.addEventListener("play", () => {
+    for (const other of videos) {
+      if (other !== video && !other.paused) other.pause();
     }
-  );
-
-  videos.forEach((video) => observer.observe(video));
-
-  document.addEventListener("visibilitychange", () => {
-    syncPlayback();
   });
-})();
+}
