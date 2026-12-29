@@ -8,8 +8,8 @@
     <title>首页 · GeoPlatform</title>
     <link rel="icon" href="assets/brand/desktop-mark.png">
     <link rel="stylesheet" href="styles.css?v=vane-06">
-    <link rel="stylesheet" href="motion.css?v=live-motion-1">
-    <script src="motion.js?v=live-motion-1" defer></script>
+    <link rel="stylesheet" href="motion.css?v=seven-1">
+    <script src="motion.js?v=seven-1" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -53,11 +53,11 @@
             </div>
             <figure class="motion-player">
               <div class="motion-frame">
-                <video muted playsinline loop preload="none" poster="assets/motion/slice.jpg" data-src="assets/motion/slice.mp4" aria-label="切片当前盘"></video>
-                <img class="motion-poster" src="assets/motion/slice.jpg" loading="lazy" decoding="async" alt="">
+                <video muted playsinline loop preload="none" poster="assets/motion/slice-and-layers.jpg" data-src="assets/motion/slice-and-layers.mp4" aria-label="切片当前盘并检查层位"></video>
+                <img class="motion-poster" src="assets/motion/slice-and-layers.jpg" loading="lazy" decoding="async" alt="">
               </div>
-              <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：切片当前盘">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link" href="assets/motion/slice.mp4">打开 MP4 ↗</a></div>
-              <figcaption class="motion-caption">实机录屏 · 压缩了切片等待，结果显示 76 层。</figcaption>
+              <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：切片当前盘">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link" href="assets/motion/slice-and-layers.mp4">打开 MP4 ↗</a></div>
+              <figcaption class="motion-caption">切片完成后原速拖动层位滑块，观察刀路随层位变化。</figcaption>
             </figure>
           </div>
         </div>
@@ -80,68 +80,84 @@
 <button class="tab" id="demo-ai-tab" type="button" role="tab" aria-controls="demo-ai" aria-selected="false" tabindex="-1">AI 操作</button>
 </div>
             <div class="demo-panel motion-tile" role="tabpanel" id="demo-journal" aria-labelledby="demo-journal-tab">
-              <div class="demo-frame">
-                <figure class="motion-player">
-                  <div class="motion-frame">
-                    <video muted playsinline loop preload="none" poster="assets/motion/journal-record.jpg" data-src="assets/motion/journal-record.mp4" aria-label="Journal 录制移动"></video>
-                    <img class="motion-poster" src="assets/motion/journal-record.jpg" loading="lazy" decoding="async" alt="">
-                  </div>
-                  <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：Journal 录制移动">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link" href="assets/motion/journal-record.mp4">打开 MP4 ↗</a></div>
-                  <figcaption class="motion-caption">录制中的轴向拖动。右侧显示真实世界坐标。</figcaption>
-                </figure>
-              </div>
+              <div class="demo-frame"><figure class="motion-player journal-film">
+      <div class="motion-frame">
+        <video muted playsinline loop preload="none" poster="assets/motion/journal-compare.jpg" data-src="assets/motion/journal-compare.mp4" data-mobile-src="assets/motion/journal-compare-390.mp4" data-mobile-poster="assets/motion/journal-compare-390.jpg" aria-label="Journal 录制与回放对照"></video>
+        <picture><source media="(max-width:570px)" srcset="assets/motion/journal-compare-390.jpg"><img class="motion-poster" src="assets/motion/journal-compare.jpg" loading="lazy" decoding="async" alt=""></picture>
+      </div>
+      <div class="motion-toolbar">
+        <button class="motion-toggle" type="button" aria-label="播放或暂停：Journal 录制与回放对照">播放</button>
+        <span class="motion-state">静音 · 进入视野播放</span>
+        <a class="inline-link" href="assets/motion/journal-compare.mp4">打开完整 MP4 ↗</a>
+      </div>
+      <figcaption class="motion-caption">两段真实录屏在拖动开始处对齐。窄屏播放回放侧放大版，完整 MP4 保留左右对照。</figcaption>
+    </figure></div>
               <div class="demo-copy">
                 <span class="label">实机录屏</span>
-                <h3>Journal 记录轴向拖动</h3>
-                <p>在隔离应用中录制并保存。再从独立实例回放，核对位置。</p>
-                <a class="btn" href="tutorials.html#journal-story">看录制与回放对照 →</a>
+                <h3>同一拖动，录制与回放</h3>
+                <p>左侧录制把样件沿 X 轴移动，右侧用同一份 Journal 回放。两边最终读数均为 X 142.53 mm。</p>
+                <a class="btn" href="tutorials.html#journal-story">查看回放控件与入口 →</a>
               </div>
             </div>
             <div class="demo-panel motion-tile" role="tabpanel" id="demo-isolate" aria-labelledby="demo-isolate-tab" hidden>
-              <div class="demo-frame">
-                <figure class="motion-player">
-                  <div class="motion-frame">
-                    <video muted playsinline loop preload="none" poster="assets/motion/document-view.jpg" data-src="assets/motion/document-view.mp4" aria-label="镜头与世界坐标对照"></video>
-                    <img class="motion-poster" src="assets/motion/document-view.jpg" loading="lazy" decoding="async" alt="">
-                  </div>
-                  <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：镜头与世界坐标对照">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link" href="assets/motion/document-view.mp4">打开 MP4 ↗</a></div>
-                  <figcaption class="motion-caption">实机同帧裁切并置。镜头变化后切回原角度看移动和撤销。</figcaption>
-                </figure>
-              </div>
+              <div class="demo-frame"><figure class="motion-player architecture-film">
+      <div class="motion-frame">
+        <video muted playsinline loop preload="none" poster="assets/motion/document-two-views.jpg" data-src="assets/motion/document-two-views.mp4" aria-label="准备与真实渲染切换、模型移动和撤销"></video>
+        <img class="motion-poster" src="assets/motion/document-two-views.jpg" loading="lazy" decoding="async" alt="">
+      </div>
+      <div class="motion-toolbar">
+        <button class="motion-toggle" type="button" aria-label="播放或暂停：准备与真实渲染切换、模型移动和撤销">播放</button>
+        <span class="motion-state">静音 · 进入视野播放</span>
+        <a class="inline-link" href="assets/motion/document-two-views.mp4">打开完整 MP4 ↗</a>
+      </div>
+      <figcaption class="motion-caption">同一文档连续切换视图。真渲染展示视口，世界坐标在准备页读取。</figcaption>
+    </figure></div>
               <div class="demo-copy">
                 <span class="label">实机录屏</span>
-                <h3>镜头动了，模型坐标没动</h3>
-                <p>先比对真实坐标，再拖动样件并撤销。</p>
-                <a class="btn" href="features.html#isolation">看真实坐标与视口 →</a>
+                <h3>同一文档的准备与真实渲染</h3>
+                <p>只转镜头时核对世界坐标。移动样件后在两个视图中核对位置，再撤销。</p>
+                <a class="btn" href="features.html#isolation">查看读数与同步关系 →</a>
               </div>
             </div>
             <div class="demo-panel motion-tile" role="tabpanel" id="demo-lesson" aria-labelledby="demo-lesson-tab" hidden>
-              <div class="demo-frame">
-                <figure class="motion-player">
-                  <div class="motion-frame">
-                    <video muted playsinline loop preload="none" poster="assets/motion/native-guide.jpg" data-src="assets/motion/native-guide.mp4" aria-label="程序内认识切片设置教程"></video>
-                    <img class="motion-poster" src="assets/motion/native-guide.jpg" loading="lazy" decoding="async" alt="">
-                  </div>
-                  <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：程序内认识切片设置教程">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link" href="assets/motion/native-guide.mp4">打开 MP4 ↗</a></div>
-                  <figcaption class="motion-caption">真实目录入口及内置演示运行，画面依次经过工艺参数、强度、支撑与高级开关。</figcaption>
-                </figure>
-              </div>
+              <div class="demo-frame"><figure class="motion-player">
+      <div class="motion-frame">
+        <video muted playsinline loop preload="none" poster="assets/motion/native-guide-full.jpg" data-src="assets/motion/native-guide-full.mp4" aria-label="教程目录中的认识切片设置"></video>
+        <img class="motion-poster" src="assets/motion/native-guide-full.jpg" loading="lazy" decoding="async" alt="">
+      </div>
+      <div class="motion-toolbar">
+        <button class="motion-toggle" type="button" aria-label="播放或暂停：教程目录中的认识切片设置">播放</button>
+        <span class="motion-state">静音 · 进入视野播放</span>
+        <a class="inline-link" href="assets/motion/native-guide-full.mp4">打开完整 MP4 ↗</a>
+      </div>
+      <figcaption class="motion-caption">真实教程目录与连续执行片段。点击「认识切片设置」一行的「播放演示」后，程序自动开始。</figcaption>
+    </figure></div>
               <div class="demo-copy">
                 <span class="label">实机录屏</span>
-                <h3>从程序内打开演示</h3>
-                <p>点击使用向导的「播放演示」，跟随工艺参数的实际控件。</p>
-                <a class="btn" href="tutorials.html#native-guide">看原生教程和第一课 →</a>
+                <h3>从教程目录启动原生演示</h3>
+                <p>点击「认识切片设置」的播放入口，看程序自动开始操作。</p>
+                <a class="btn" href="tutorials.html#native-guide">查看原生教程与网页第一课 →</a>
               </div>
             </div>
             <div class="demo-panel motion-tile" role="tabpanel" id="demo-ai" aria-labelledby="demo-ai-tab" hidden>
-              <div class="motion-unavailable">
-                <p>AI 指令执行视频待补拍。</p>
+              <div class="demo-frame">
+                <figure class="motion-player ai-player">
+                  <div class="motion-frame">
+                    <video muted playsinline loop preload="none" poster="assets/motion/ai-rotate.jpg" data-src="assets/motion/ai-rotate.mp4" data-mobile-src="assets/motion/ai-rotate-390.mp4" data-mobile-poster="assets/motion/ai-rotate-390.jpg" aria-label="AI 旋转 Vane 06 并撤销"></video>
+                    <picture>
+                      <source media="(max-width: 570px)" srcset="assets/motion/ai-rotate-390.jpg">
+                      <img class="motion-poster" src="assets/motion/ai-rotate.jpg" decoding="async" loading="lazy" alt="AI 助手操作回执、Vane 06 与旋转面板的真实录屏画面">
+                    </picture>
+                  </div>
+                  <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：AI 旋转 Vane 06 并撤销">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link ai-direct" href="assets/motion/ai-rotate.mp4">打开完整画面 MP4 ↗</a></div>
+                  <figcaption class="motion-caption">实机录屏剪辑 · 提交指令、核对世界坐标角度，再从编辑菜单撤销。</figcaption>
+                </figure>
               </div>
               <div class="demo-copy">
-                <span class="label planned">待补实拍</span>
-                <h3>AI 动作实录待补</h3>
-                <p>动作视频将展示指令执行、结果核对和撤销。</p>
-                <a class="btn" href="features.html#ai-example">查看实际验证状态 →</a>
+                <span class="label live">实机录屏</span>
+                <h3>用指令让 Vane 06 旋转 30°</h3>
+                <p>在 AI 助手提交指令，核对旋转面板的 Z 轴读数，再从编辑菜单撤销。</p>
+                <a class="btn" href="features.html#ai-example">查看动作和角度对照 →</a>
               </div>
             </div>
           </div>

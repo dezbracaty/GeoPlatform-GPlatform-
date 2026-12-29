@@ -8,8 +8,8 @@
     <title>教程与演示 · GeoPlatform</title>
     <link rel="icon" href="assets/brand/desktop-mark.png">
     <link rel="stylesheet" href="styles.css?v=vane-06">
-    <link rel="stylesheet" href="motion.css?v=live-motion-1">
-    <script src="motion.js?v=live-motion-1" defer></script>
+    <link rel="stylesheet" href="motion.css?v=seven-1">
+    <script src="motion.js?v=seven-1" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -74,50 +74,63 @@
               <p>在「使用向导 → 教程目录」运行内置演示。节目在应用自己的教程窗口中打开工艺参数。</p>
             </div>
             <figure class="motion-player">
-              <div class="motion-frame">
-                <video muted playsinline loop preload="none" poster="assets/motion/native-guide.jpg" data-src="assets/motion/native-guide.mp4" aria-label="程序内认识切片设置教程"></video>
-                <img class="motion-poster" src="assets/motion/native-guide.jpg" loading="lazy" decoding="async" alt="">
-              </div>
-              <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：程序内认识切片设置教程">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link" href="assets/motion/native-guide.mp4">打开 MP4 ↗</a></div>
-              <figcaption class="motion-caption">真实目录入口及内置演示运行，画面依次经过工艺参数、强度、支撑与高级开关。</figcaption>
-            </figure>
+      <div class="motion-frame">
+        <video muted playsinline loop preload="none" poster="assets/motion/native-guide-full.jpg" data-src="assets/motion/native-guide-full.mp4" aria-label="教程目录中的认识切片设置"></video>
+        <img class="motion-poster" src="assets/motion/native-guide-full.jpg" loading="lazy" decoding="async" alt="">
+      </div>
+      <div class="motion-toolbar">
+        <button class="motion-toggle" type="button" aria-label="播放或暂停：教程目录中的认识切片设置">播放</button>
+        <span class="motion-state">静音 · 进入视野播放</span>
+        <a class="inline-link" href="assets/motion/native-guide-full.mp4">打开完整 MP4 ↗</a>
+      </div>
+      <figcaption class="motion-caption">真实教程目录与连续执行片段。点击「认识切片设置」一行的「播放演示」后，程序自动开始。</figcaption>
+    </figure>
           </div>
         </div>
       </section>
-      <section class="section light" id="journal-story">
-        <div class="wrap">
-          <div class="section-title">
-            <div class="eyebrow">Journal · 实机录屏</div>
-            <h2>从录制到单步回放</h2>
-            <p>原始鼠标条目保存为 .gpjournal。独立实例导入同一 Vane 06 后单步回放，核对最终 X 坐标。</p>
-          </div>
-          <div class="motion-grid">
-            <article class="motion-card">
-              <h3>录制 · 拖动 X 轴</h3>
-              <figure class="motion-player">
-                <div class="motion-frame">
-                  <video muted playsinline loop preload="none" poster="assets/motion/journal-record.jpg" data-src="assets/motion/journal-record.mp4" aria-label="Journal 录制移动"></video>
-                  <img class="motion-poster" src="assets/motion/journal-record.jpg" loading="lazy" decoding="async" alt="">
-                </div>
-                <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：Journal 录制移动">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link" href="assets/motion/journal-record.mp4">打开 MP4 ↗</a></div>
-                <figcaption class="motion-caption">录制中的轴向拖动。右侧显示真实世界坐标。</figcaption>
-              </figure>
-            </article>
-            <article class="motion-card">
-              <h3>回放 · 同一段移动</h3>
-              <figure class="motion-player">
-                <div class="motion-frame">
-                  <video muted playsinline loop preload="none" poster="assets/motion/journal-replay.jpg" data-src="assets/motion/journal-replay.mp4" aria-label="Journal 单步回放移动"></video>
-                  <img class="motion-poster" src="assets/motion/journal-replay.jpg" loading="lazy" decoding="async" alt="">
-                </div>
-                <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：Journal 单步回放移动">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link" href="assets/motion/journal-replay.mp4">打开 MP4 ↗</a></div>
-                <figcaption class="motion-caption">独立实例单步执行原录制的拖动，最终 X 同为 142.53 mm。</figcaption>
-              </figure>
-            </article>
-          </div>
-          <p class="support-callout">此处验证手动单步与最终位置。严格自动验收属于另一条验证流程。</p>
-        </div>
-      </section>
+      <section class="section" id="journal-story">
+  <div class="wrap">
+    <div class="section-title">
+      <div class="eyebrow">Journal · 实机录屏</div>
+      <h2>录制与回放对照</h2>
+      <p>同一份行为文件保留真实拖动，并带上独立回放所需的样件准备步骤。原生回放里使用了右侧的「单步」与「继续」。</p>
+    </div>
+    <figure class="motion-player journal-film">
+      <div class="motion-frame">
+        <video muted playsinline loop preload="none" poster="assets/motion/journal-compare.jpg" data-src="assets/motion/journal-compare.mp4" data-mobile-src="assets/motion/journal-compare-390.mp4" data-mobile-poster="assets/motion/journal-compare-390.jpg" aria-label="Journal 录制与回放对照"></video>
+        <picture><source media="(max-width:570px)" srcset="assets/motion/journal-compare-390.jpg"><img class="motion-poster" src="assets/motion/journal-compare.jpg" loading="lazy" decoding="async" alt=""></picture>
+      </div>
+      <div class="motion-toolbar">
+        <button class="motion-toggle" type="button" aria-label="播放或暂停：Journal 录制与回放对照">播放</button>
+        <span class="motion-state">静音 · 进入视野播放</span>
+        <a class="inline-link" href="assets/motion/journal-compare.mp4">打开完整 MP4 ↗</a>
+      </div>
+      <figcaption class="motion-caption">两段真实录屏在拖动开始处对齐。窄屏播放回放侧放大版，完整 MP4 保留左右对照。</figcaption>
+    </figure>
+    <div class="motion-grid seven-journal-entries">
+      <article class="motion-card" id="journal-server">
+        <h3>入口一 · Journal 工作台</h3>
+        <figure class="motion-player">
+      <div class="motion-frame">
+        <video muted playsinline loop preload="none" poster="assets/motion/journal-workbench.jpg" data-src="assets/motion/journal-workbench.mp4" aria-label="从 Web 工作台启动录制回放"></video>
+        <img class="motion-poster" src="assets/motion/journal-workbench.jpg" loading="lazy" decoding="async" alt="">
+      </div>
+      <div class="motion-toolbar">
+        <button class="motion-toggle" type="button" aria-label="播放或暂停：从 Web 工作台启动录制回放">播放</button>
+        <span class="motion-state">静音 · 进入视野播放</span>
+        <a class="inline-link" href="assets/motion/journal-workbench.mp4">打开完整 MP4 ↗</a>
+      </div>
+      <figcaption class="motion-caption">真实 Journal 工作台选中这份录制并启动回放。执行已完成，诊断报告为待复查。</figcaption>
+    </figure>
+      </article>
+      <article class="motion-card" id="journal-finder">
+        <h3>入口二 · Finder 双击</h3>
+        <p>Finder 双击取决于系统文件关联。采集电脑将 .gpjournal 交给 0.0.6，因此尚未验证双击进入指定的 0.0.7。</p>
+        <p>上方右侧视频来自指定构建启动的独立原生回放窗口。</p>
+      </article>
+    </div>
+  </div>
+</section>
     </main>
     <footer class="foot">
       <div class="wrap">

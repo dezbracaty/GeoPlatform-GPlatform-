@@ -1,5 +1,6 @@
 const running = new Set();
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const narrow = matchMedia("(max-width: 570px)");
 const players = Array.from(document.querySelectorAll(".motion-player"), (box) => {
   const video = box.querySelector("video");
   video.muted = true;
@@ -35,7 +36,15 @@ function choose() {
     if (item !== next && (!item.video.paused || running.has(item))) item.video.pause();
   }
   if (!next || next.userPaused || next.blocked || (reduced.matches && preferred !== next)) return;
-  if (!next.video.getAttribute("src")) next.video.src = next.video.dataset.src;
+  if (!next.video.getAttribute("src")) {
+    const { src, mobileSrc, mobilePoster } = next.video.dataset;
+    if (narrow.matches && mobileSrc) {
+      next.video.poster = mobilePoster;
+      next.video.src = mobileSrc;
+    } else {
+      next.video.src = src;
+    }
+  }
   if (!next.video.paused || running.has(next)) return;
   running.add(next);
   status(next, "正在缓冲…");

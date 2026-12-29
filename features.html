@@ -8,8 +8,8 @@
     <title>平台架构 · GeoPlatform</title>
     <link rel="icon" href="assets/brand/desktop-mark.png">
     <link rel="stylesheet" href="styles.css?v=vane-06">
-    <link rel="stylesheet" href="motion.css?v=live-motion-1">
-    <script src="motion.js?v=live-motion-1" defer></script>
+    <link rel="stylesheet" href="motion.css?v=seven-1">
+    <script src="motion.js?v=seven-1" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -26,7 +26,7 @@
       </div>
     </header>
     <main id="main">
-      <section class="page-intro arch-intro">
+<section class="page-intro arch-intro">
         <div class="wrap intro-grid">
           <div>
             <div class="eyebrow">从操作到文档状态</div>
@@ -40,41 +40,93 @@
           </aside>
         </div>
       </section>
-      <section class="section critical" id="isolation">
-        <span class="deep-link" id="state-start" aria-hidden="true"></span>
-        <span class="deep-link" id="state-start-tab" aria-hidden="true"></span>
+<section class="section platform-overview" id="platform-overview">
+  <div class="wrap">
+    <div class="section-title">
+      <h2>一次操作如何贯穿平台</h2>
+      <p>用 Vane 06 的旋转、摆盘与回放，看清当前构建里的界面、文档和视口如何协作。</p>
+    </div>
+    <div class="platform-flow" role="group" aria-label="平台协作关系">
+      <article><h3>操作入口</h3><p>准备工作区、编辑菜单和 AI 助手提交动作。</p></article>
+      <article><h3>文档与事务</h3><p>模型的变换进入文档，编辑菜单可以撤销已提交的变更。</p></article>
+      <article><h3>DBSync 与视口</h3><p>对象变化经同步层进入渲染。准备看盘位，真实渲染看外观。</p></article>
+      <article><h3>Journal</h3><p>录制操作序列，在独立回放会话中复现，再核对结果。</p></article>
+    </div>
+    <nav class="platform-jump" aria-label="平台架构章节">
+      <a href="#ai-example">AI 动作</a><a href="#isolation">数据与渲染</a><a href="#history">事务与撤销</a><a href="#journal">Journal</a>
+    </nav>
+  </div>
+</section>
+<section class="section light ai-block" id="ai-example">
+        <span class="deep-link" id="ai-demo"></span>
         <div class="wrap">
           <div class="section-title">
-            <div class="eyebrow">平台架构 · 实机录屏</div>
-            <h2>数据与渲染隔离</h2>
-            <p>用移动面板的世界坐标核对三个实际操作。画面中的视口和坐标来自同一帧窗口，裁切后并置。</p>
+            <div class="eyebrow">AI 操作 · 实机录屏</div>
+            <h2>旋转样件并用撤销恢复</h2>
+            <p>在 GeoPlatform 0.0.7 的 AI 助手发送「把选中的样件绕 Z 轴旋转 30°」。应用完成旋转后，从「编辑 → Undo」恢复初始姿态。</p>
           </div>
-          <div class="real-inspect">
-            <figure class="motion-player">
-              <div class="motion-frame">
-                <video muted playsinline loop preload="none" poster="assets/motion/document-view.jpg" data-src="assets/motion/document-view.mp4" aria-label="镜头与世界坐标对照"></video>
-                <img class="motion-poster" src="assets/motion/document-view.jpg" loading="lazy" decoding="async" alt="">
-              </div>
-              <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：镜头与世界坐标对照">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link" href="assets/motion/document-view.mp4">打开 MP4 ↗</a></div>
-              <figcaption class="motion-caption">实机同帧裁切并置。镜头变化后切回原角度看移动和撤销。</figcaption>
-            </figure>
+          <div class="real-inspect ai-inspect">
+            <figure class="motion-player ai-player">
+                  <div class="motion-frame">
+                    <video muted playsinline loop preload="none" poster="assets/motion/ai-rotate.jpg" data-src="assets/motion/ai-rotate.mp4" data-mobile-src="assets/motion/ai-rotate-390.mp4" data-mobile-poster="assets/motion/ai-rotate-390.jpg" aria-label="AI 旋转 Vane 06 并撤销"></video>
+                    <picture>
+                      <source media="(max-width: 570px)" srcset="assets/motion/ai-rotate-390.jpg">
+                      <img class="motion-poster" src="assets/motion/ai-rotate.jpg" decoding="async" loading="lazy" alt="AI 助手操作回执、Vane 06 与旋转面板的真实录屏画面">
+                    </picture>
+                  </div>
+                  <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：AI 旋转 Vane 06 并撤销">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link ai-direct" href="assets/motion/ai-rotate.mp4">打开完整画面 MP4 ↗</a></div>
+                  <figcaption class="motion-caption">实机录屏剪辑 · 提交指令、核对世界坐标角度，再从编辑菜单撤销。</figcaption>
+                </figure>
             <aside class="lesson-side">
-              <h3>应用读数</h3>
-              <div class="native-values">
-                <div id="state-view"><span class="deep-link" id="state-view-tab" aria-hidden="true"></span><strong>拖动镜头</strong><span>X 110 / Y 110 / Z 7.6 mm</span></div>
-                <div id="state-move"><span class="deep-link" id="state-move-tab" aria-hidden="true"></span><strong>沿 X 轴移动</strong><span>X 142.53 / Y 110 / Z 7.6 mm</span></div>
-                <div id="state-undo"><span class="deep-link" id="state-undo-tab" aria-hidden="true"></span><strong>撤销移动</strong><span>X 110 / Y 110 / Z 7.6 mm</span></div>
-              </div>
-              <p class="support-callout">本次并排核对的是世界位置。</p>
+              <h3>旋转面板 · 世界坐标</h3>
+              <ol class="ai-readouts">
+                <li><span>执行前</span><strong>Z 0°</strong></li>
+                <li><span>AI 执行后</span><strong>Z 30°</strong></li>
+                <li><span>菜单撤销后</span><strong>Z 0°</strong></li>
+              </ol>
+              <p class="support-callout">读数来自同一份 Vane 06 测试文档。撤销由操作人从编辑菜单触发。</p>
             </aside>
           </div>
-          <details class="stage-map" id="threading">
+        </div>
+      </section>
+<section class="section critical" id="isolation">
+  <span class="deep-link" id="state-start" aria-hidden="true"></span>
+  <span class="deep-link" id="state-start-tab" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="section-title">
+      <h2>视角变了，模型数据什么时候才变</h2>
+      <p>在同一文档里切换「准备」和「真实渲染」。改变镜头后回准备页复读坐标；实际移动模型后，两种视图都出现位置变化。</p>
+    </div>
+    <div class="real-inspect ai-inspect">
+      <figure class="motion-player architecture-film">
+      <div class="motion-frame">
+        <video muted playsinline loop preload="none" poster="assets/motion/document-two-views.jpg" data-src="assets/motion/document-two-views.mp4" aria-label="准备与真实渲染切换、模型移动和撤销"></video>
+        <img class="motion-poster" src="assets/motion/document-two-views.jpg" loading="lazy" decoding="async" alt="">
+      </div>
+      <div class="motion-toolbar">
+        <button class="motion-toggle" type="button" aria-label="播放或暂停：准备与真实渲染切换、模型移动和撤销">播放</button>
+        <span class="motion-state">静音 · 进入视野播放</span>
+        <a class="inline-link" href="assets/motion/document-two-views.mp4">打开完整 MP4 ↗</a>
+      </div>
+      <figcaption class="motion-caption">同一文档连续切换视图。真渲染展示视口，世界坐标在准备页读取。</figcaption>
+    </figure>
+      <aside class="lesson-side">
+        <h3>准备页世界坐标</h3>
+        <dl class="native-values seven-readings">
+          <div id="state-view"><span class="deep-link" id="state-view-tab" aria-hidden="true"></span><dt>只变镜头前后</dt><dd>X 110 / Y 110 / Z 7.6 mm</dd></div>
+          <div id="state-move"><span class="deep-link" id="state-move-tab" aria-hidden="true"></span><dt>沿 X 轴移动后</dt><dd>X 151.856 / Y 110 / Z 7.6 mm</dd></div>
+          <div id="state-undo"><span class="deep-link" id="state-undo-tab" aria-hidden="true"></span><dt>编辑菜单撤销后</dt><dd>X 回到 110 mm</dd></div>
+        </dl>
+        <p class="support-callout">视角片段与变换片段均取自同一测试文档。网页读数摘自准备页的原生移动面板。</p>
+      </aside>
+    </div>
+  <details class="stage-map" id="threading">
             <summary>早期多线程渲染资料</summary>
             <a class="inline-link" href="assets/media/multithreadrender.mp4">打开早期演示（MP4） →</a>
           </details>
-        </div>
-      </section>
-      <section class="arch-evidence" id="history">
+</div>
+</section>
+<section class="arch-evidence" id="history">
         <span class="deep-link" id="transaction" aria-hidden="true"></span><span class="deep-link" id="feature-cases" aria-hidden="true"></span>
         <div class="wrap">
           <div class="section-title">
@@ -100,7 +152,7 @@
           </div>
         </div>
       </section>
-      <section class="system" id="mechanism">
+<section class="system" id="mechanism">
         <div class="wrap">
           <div class="eyebrow">实现说明</div>
           <h2>动作如何进入文档并更新视口</h2>
@@ -126,36 +178,28 @@
           <a class="inline-link" href="cases.html#slice">回到「切当前盘」实机演示 →</a>
         </div>
       </section>
-      <section class="section" id="journal">
-        <span class="deep-link" id="replay"></span>
-        <div class="wrap journal-grid">
-          <div class="journal-facts">
-            <div class="eyebrow">Journal</div>
-            <h2>把一次编辑带回另一个实例</h2>
-            <p>录制拖动，落盘保存，再按条目单步回放。实录中录制和回放的移动终点一致。</p>
-            <a class="inline-link" href="tutorials.html#journal-story">看双片与构建证据 →</a>
-          </div>
-          <aside class="lesson-side">
-            <h3>核对结果</h3>
-            <p class="support-callout">录制与回放的 X 坐标均为 <strong>142.53 mm</strong>。</p>
-          </aside>
-        </div>
-      </section>
-      <section class="section light ai-block" id="ai-example">
-        <span class="deep-link" id="ai-demo"></span>
-        <div class="wrap">
-          <div class="section-title">
-            <div class="eyebrow">AI 操作</div>
-            <h2>执行实录待补</h2>
-            <p>AI 动作实录待补拍，届时将展示指令、实际角度结果及撤销后的状态。</p>
-          </div>
-          <aside class="lesson-side">
-            <h3>下一次要核对的画面</h3>
-            <p>指令提交、应用内角度结果与撤销。</p>
-          </aside>
-        </div>
-      </section>
-    </main>
+<section class="section light" id="journal">
+ <span class="deep-link" id="replay"></span>
+ <div class="wrap">
+   <div class="section-title"><div class="eyebrow">Journal · 实机录屏</div>
+   <h2>把一次编辑带回另一个实例</h2>
+   <p>把实际鼠标拖动保存为 Journal，用同一公开样件复现。左侧和右侧的最终世界坐标 X 均为 142.53 mm。</p></div>
+   <figure class="motion-player journal-film">
+      <div class="motion-frame">
+        <video muted playsinline loop preload="none" poster="assets/motion/journal-compare.jpg" data-src="assets/motion/journal-compare.mp4" data-mobile-src="assets/motion/journal-compare-390.mp4" data-mobile-poster="assets/motion/journal-compare-390.jpg" aria-label="Journal 录制与回放对照"></video>
+        <picture><source media="(max-width:570px)" srcset="assets/motion/journal-compare-390.jpg"><img class="motion-poster" src="assets/motion/journal-compare.jpg" loading="lazy" decoding="async" alt=""></picture>
+      </div>
+      <div class="motion-toolbar">
+        <button class="motion-toggle" type="button" aria-label="播放或暂停：Journal 录制与回放对照">播放</button>
+        <span class="motion-state">静音 · 进入视野播放</span>
+        <a class="inline-link" href="assets/motion/journal-compare.mp4">打开完整 MP4 ↗</a>
+      </div>
+      <figcaption class="motion-caption">两段真实录屏在拖动开始处对齐。窄屏播放回放侧放大版，完整 MP4 保留左右对照。</figcaption>
+    </figure>
+   <p class="seven-more"><a class="btn" href="tutorials.html#journal-story">查看回放入口和控件 →</a></p>
+ </div>
+</section>
+</main>
     <footer class="foot">
       <div class="wrap">
         <p>© GeoPlatform</p>
