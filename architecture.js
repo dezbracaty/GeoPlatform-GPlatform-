@@ -12,7 +12,7 @@
   const positions = new WeakMap();
   const statuses = new WeakMap();
   const header = $("header");
-  let owner;
+  const attempts = new Map();
   let candidateTimer;
   let focused = true;
   let pageReady = false;
@@ -33,10 +33,10 @@
     v.preload = "none";
     v.load();
   }
-  function stopOwner(release = false) {
-    if (!owner) return;
-    const { video, timeout, started, kind } = owner;
-    owner = undefined;
+  function stop(attempt, release = false) {
+    if (!attempt || attempts.get(attempt.video) !== attempt) return;
+    const { video, timeout, started, kind } = attempt;
+    attempts.delete(video);
     clearTimeout(timeout);
     video.pause();
     if (release || video.networkState === HTMLMediaElement.NETWORK_LOADING || !started) unload(video);
@@ -45,19 +45,19 @@
   }
   function stopOtherLoads(video) {
     for (const v of videos) {
-      if (v === video || v.networkState !== HTMLMediaElement.NETWORK_LOADING) continue;
+      if (v === video || attempts.has(v) || v.networkState !== HTMLMediaElement.NETWORK_LOADING) continue;
       unload(v);
       showButton(v);
     }
   }
   function pauseAll() {
-    stopOwner();
+    for (const attempt of attempts.values()) stop(attempt);
     videos.forEach((v) => { if (!v.paused) v.pause(); });
     stopOtherLoads();
     scheduleCandidate();
   }
   function isFullscreen(v) {
-    return v.webkitDisplayingFullscreen || document.fullscreenElement;
+    return v.webkitDisplayingFullscreen || document.fullscreenElement === v;
   }
   function visibleArea(r, top) {
     return Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0))
@@ -69,9 +69,9 @@
   }
   function scheduleCandidate() {
     clearTimeout(candidateTimer);
-    if (owner || !canAutoPlay()) return;
+    if (attempts.size || !canAutoPlay()) return;
     candidateTimer = setTimeout(() => {
-      if (owner || !canAutoPlay() || videos.some((v) => v.networkState === HTMLMediaElement.NETWORK_LOADING)) return;
+      if (attempts.size || !canAutoPlay() || videos.some((v) => v.networkState === HTMLMediaElement.NETWORK_LOADING)) return;
       const top = header.getBoundingClientRect().bottom;
       let selected;
       let largest = 0;
@@ -88,8 +88,13 @@
     }, 320);
   }
   function checkViewport() {
-    if (owner && !isFullscreen(owner.video)
-      && !visibleArea(owner.video.getBoundingClientRect(), header.getBoundingClientRect().bottom)) stopOwner();
+    const top = header.getBoundingClientRect().bottom;
+    for (const attempt of attempts.values()) {
+      const { video } = attempt;
+      if (video.closest("[hidden]") || (!isFullscreen(video) && !visibleArea(video.getBoundingClientRect(), top))) {
+        stop(attempt);
+      }
+    }
     scheduleCandidate();
   }
   function assignSource(v, preview = false) {
@@ -100,24 +105,24 @@
     }
   }
   function failed(attempt, denied = false) {
-    if (owner !== attempt) return;
+    if (attempts.get(attempt.video) !== attempt) return;
     const { video, kind } = attempt;
     if (kind === "auto") {
       blocked.add(video);
       if (denied) autoplayDenied = true;
     }
-    stopOwner(true);
+    stop(attempt, true);
     if (denied && kind === "auto") return;
     showButton(video, "重试播放", "视频暂时无法播放，请重试。");
   }
   function checkReady(attempt) {
-    if (!attempt || owner !== attempt || attempt.started) return;
+    if (!attempt || attempts.get(attempt.video) !== attempt || attempt.started) return;
     const { video, kind, target } = attempt;
     if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA || video.seeking) return;
     if (target !== undefined && Math.abs(video.currentTime - target) > 0.3) return;
     if (kind !== "preview" && !attempt.playing) return;
     if (kind === "auto" && (!canAutoPlay() || !visibleArea(video.getBoundingClientRect(), header.getBoundingClientRect().bottom))) {
-      stopOwner();
+      stop(attempt);
       return;
     }
     attempt.started = true;
@@ -137,15 +142,18 @@
     if (hadFocus && kind === "manual") video.focus({ preventScroll: true });
   }
   function startPlayback(video, kind) {
-    if (kind === "manual" && owner?.video === video && owner.kind === "manual") return;
+    const previous = attempts.get(video);
+    if (kind === "manual" && previous?.kind === "manual") return;
     clearTimeout(candidateTimer);
-    if (owner?.video === video) clearTimeout(owner.timeout);
-    else stopOwner();
+    for (const attempt of attempts.values()) {
+      if (attempt === previous) clearTimeout(attempt.timeout);
+      else if (attempt.kind !== "manual" || kind !== "manual") stop(attempt);
+    }
     stopOtherLoads(video);
     if (video.error) unload(video);
     const target = positions.get(video);
     const attempt = { video, kind, target };
-    owner = attempt;
+    attempts.set(video, attempt);
     if (kind === "auto") video.muted = true;
     else suppressed.add(video);
     const label = target === undefined ? "正在加载视频…" : "正在定位视频…";
@@ -175,6 +183,11 @@
   addEventListener("blur", () => {
     focused = false;
     if (!videos.some(isFullscreen)) pauseAll();
+    else {
+      for (const attempt of attempts.values()) {
+        if (!isFullscreen(attempt.video)) stop(attempt);
+      }
+    }
   });
   addEventListener("focus", () => {
     focused = true;
@@ -185,7 +198,11 @@
     else scheduleCandidate();
   });
   function environmentChange() {
-    if (owner?.kind === "auto" && !canAutoPlay()) stopOwner();
+    if (!canAutoPlay()) {
+      for (const attempt of attempts.values()) {
+        if (attempt.kind === "auto") stop(attempt);
+      }
+    }
     checkViewport();
   }
   desktop.addEventListener("change", environmentChange);
@@ -210,49 +227,58 @@
     inViewport.observe(v);
     nearViewport.observe(v);
     v.addEventListener("loadedmetadata", () => {
-      if (owner?.video !== v || owner.target === undefined) return;
-      if (Math.abs(v.currentTime - owner.target) > 0.08) v.currentTime = owner.target;
+      const target = attempts.get(v)?.target;
+      if (target !== undefined && Math.abs(v.currentTime - target) > 0.08) v.currentTime = target;
     });
     for (const event of ["seeked", "loadeddata", "playing"]) {
       v.addEventListener(event, () => {
-        if (owner?.video !== v) return;
+        const attempt = attempts.get(v);
+        if (!attempt) return;
         if (event === "playing") {
-          owner.playing = true;
+          attempt.playing = true;
           statuses.get(v).textContent = "";
         }
-        checkReady(owner);
+        checkReady(attempt);
       });
     }
     v.addEventListener("play", () => {
-      if (v.paused || owner?.video === v) return;
+      if (v.paused || attempts.has(v)) return;
       // Native controls can start a previously opened video without the overlay.
-      stopOwner();
+      if (document.hidden || (!isFullscreen(v) && !visibleArea(v.getBoundingClientRect(), header.getBoundingClientRect().bottom))) {
+        v.pause();
+        return;
+      }
+      for (const attempt of attempts.values()) {
+        if (attempt.kind !== "manual") stop(attempt);
+      }
       stopOtherLoads(v);
       suppressed.add(v);
-      owner = { video: v, kind: "manual", started: true };
+      attempts.set(v, { video: v, kind: "manual", started: true });
     });
     function takeNativeControl(e) {
-      if (e.isTrusted && owner?.video === v && owner.kind === "auto" && owner.started) {
-        owner.kind = "manual";
+      const attempt = attempts.get(v);
+      if (e.isTrusted && attempt?.kind === "auto" && attempt.started) {
+        attempt.kind = "manual";
         suppressed.add(v);
       }
     }
     v.addEventListener("pointerdown", takeNativeControl);
     v.addEventListener("keydown", takeNativeControl);
     v.addEventListener("pause", () => {
-      if (owner?.video !== v || !v.paused || owner.kind === "preview" || !owner.started) return;
+      const attempt = attempts.get(v);
+      if (!attempt?.started || !v.paused || attempt.kind === "preview" || v.ended) return;
       suppressed.add(v);
-      owner = undefined;
-      statuses.get(v).textContent = "";
+      stop(attempt);
     });
     v.addEventListener("waiting", () => {
-      if (owner?.video === v && owner.started) statuses.get(v).textContent = "正在缓冲视频…";
+      if (attempts.get(v)?.started) statuses.get(v).textContent = "正在缓冲视频…";
     });
     v.addEventListener("error", () => {
-      if (owner?.video === v && v.error) failed(owner);
+      const attempt = attempts.get(v);
+      if (attempt && v.error) failed(attempt);
     });
     v.addEventListener("ended", () => {
-      if (owner?.video === v) stopOwner();
+      stop(attempts.get(v));
       positions.delete(v);
       showButton(v, "重播");
     });
@@ -355,7 +381,7 @@
     (b) =>
       (b.onclick = () => {
         const v = $("#ai");
-        if (owner?.video !== v || owner.kind !== "preview") pauseAll();
+        if (attempts.get(v)?.kind !== "preview") pauseAll();
         select("[data-step]", b);
         positions.set(v, Number(b.dataset.step));
         startPlayback(v, "preview");

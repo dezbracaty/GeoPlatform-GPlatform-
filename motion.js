@@ -4,7 +4,7 @@ const motionPlayback = (() => {
   const iPadDesktopMode = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
   const header = document.querySelector(".topbar");
   const clips = new Map();
-  let owner;
+  const attempts = new Map();
   let candidateTimer;
   let pageReady = document.readyState === "complete";
   let focused = true;
@@ -40,21 +40,21 @@ const motionPlayback = (() => {
     clip.video.controls = false;
     clip.video.removeAttribute("tabindex");
     clip.button.hidden = false;
-    clip.box?.classList.remove("has-frame");
+    clip.frame.classList.remove("has-frame");
     setButton(clip, label, status);
   }
 
-  function stop({ remember = true } = {}) {
-    if (!owner) return;
-    const { clip, ready } = owner;
-    owner = undefined;
-    clearTimeout(clip.timeout);
+  function stop(attempt, { remember = true } = {}) {
+    if (!attempt || attempts.get(attempt.clip) !== attempt) return;
+    const { clip, ready } = attempt;
+    attempts.delete(clip);
+    clearTimeout(attempt.timeout);
     const { video } = clip;
     if (remember && ready && !video.ended && !video.seeking) {
       clip.position = video.currentTime;
     }
     video.pause();
-    // A paused player can still fill its buffer. Release its source before any handoff.
+    // A paused player can still fill its buffer.
     video.removeAttribute("src");
     video.preload = "none";
     video.load();
@@ -63,16 +63,21 @@ const motionPlayback = (() => {
 
   function disarm() {
     clearTimeout(candidateTimer);
-    stop();
+    for (const attempt of attempts.values()) stop(attempt);
+  }
+
+  function canChooseCandidate() {
+    return canAutoPlay() && [...attempts.values()].every((attempt) => attempt.kind === "auto");
   }
 
   function scheduleCandidate() {
     clearTimeout(candidateTimer);
-    if (!canAutoPlay() || (owner && owner.kind !== "auto")) return;
+    if (!canChooseCandidate()) return;
     candidateTimer = setTimeout(() => {
-      if (!canAutoPlay() || (owner && owner.kind !== "auto")) return;
-      if (owner) {
-        const { video } = owner.clip;
+      if (!canChooseCandidate()) return;
+      const current = attempts.values().next().value;
+      if (current) {
+        const { video } = current.clip;
         const bounds = video.getBoundingClientRect();
         if (isFullscreen(video) || visibleArea(video, bounds) >= bounds.width * bounds.height * 0.45) return;
       }
@@ -98,21 +103,21 @@ const motionPlayback = (() => {
   }
 
   function checkViewport() {
-    if (owner) {
-      const { video } = owner.clip;
-      if (video.closest("[hidden]") || (!isFullscreen(video) && !visibleArea(video))) stop();
+    for (const attempt of attempts.values()) {
+      const { video } = attempt.clip;
+      if (video.closest("[hidden]") || (!isFullscreen(video) && !visibleArea(video))) stop(attempt);
     }
     scheduleCandidate();
   }
 
   function fail(attempt, denied = false) {
-    if (owner !== attempt) return;
+    if (attempts.get(attempt.clip) !== attempt) return;
     const { clip, kind } = attempt;
     if (kind === "auto") {
       clip.blocked = true;
       if (denied) autoplayDenied = true;
     }
-    stop();
+    stop(attempt);
     if (denied && kind === "auto") {
       showPlay(clip, "点击播放", "浏览器已阻止自动播放，可以手动播放。");
     } else {
@@ -121,22 +126,22 @@ const motionPlayback = (() => {
   }
 
   function checkReady(attempt) {
-    if (!attempt || owner !== attempt || attempt.ready) return;
+    if (!attempt || attempts.get(attempt.clip) !== attempt || attempt.ready) return;
     const { clip, kind, target } = attempt;
     const { video } = clip;
     if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA || video.seeking) return;
     if (target !== undefined && Math.abs(video.currentTime - target) > 0.35) return;
     if (kind !== "preview" && (!attempt.playing || video.paused)) return;
     if (document.hidden || (!isFullscreen(video) && !visibleArea(video))) {
-      stop();
+      stop(attempt);
       return;
     }
     attempt.ready = true;
-    clearTimeout(clip.timeout);
+    clearTimeout(attempt.timeout);
     const hadFocus = clip.button === document.activeElement;
     video.controls = true;
     video.tabIndex = 0;
-    clip.box?.classList.add("has-frame");
+    clip.frame.classList.add("has-frame");
     if (clip.box) {
       setButton(clip, kind === "preview" ? "播放" : "暂停",
         kind === "preview" ? "已定位，可点击播放。" : "播放中");
@@ -149,18 +154,21 @@ const motionPlayback = (() => {
 
   function start(clip, kind) {
     if (document.hidden || !visibleArea(clip.video)) return;
-    if (owner?.clip === clip && owner.kind === kind) return;
+    const previous = attempts.get(clip);
+    if (previous?.kind === kind) return;
     clearTimeout(candidateTimer);
-    if (owner?.clip === clip) clearTimeout(clip.timeout);
-    else stop();
+    for (const attempt of attempts.values()) {
+      if (attempt === previous) clearTimeout(attempt.timeout);
+      else if (attempt.kind !== "manual" || kind !== "manual") stop(attempt);
+    }
     const { video, position: target } = clip;
     const attempt = { clip, kind, target };
-    owner = attempt;
+    attempts.set(clip, attempt);
     if (kind === "auto") video.muted = true;
     if (kind === "manual") clip.suppressed = true;
     const label = target === undefined ? "正在加载…" : "正在定位…";
     setButton(clip, label, label, kind !== "auto");
-    clip.timeout = setTimeout(() => fail(attempt), kind === "auto" ? 8000 : 18000);
+    attempt.timeout = setTimeout(() => fail(attempt), kind === "auto" ? 8000 : 18000);
     if (!video.hasAttribute("src")) {
       video.preload = kind === "preview" ? "auto" : "none";
       video.src = video.dataset.src;
@@ -172,84 +180,102 @@ const motionPlayback = (() => {
   }
 
   function manualButton(clip) {
-    if (owner?.clip === clip && owner.kind !== "preview") {
-      if (owner.ready) {
+    const attempt = attempts.get(clip);
+    if (attempt && attempt.kind !== "preview") {
+      if (attempt.ready) {
         clip.suppressed = true;
-        stop();
+        stop(attempt);
         return;
       }
-      if (owner.kind === "manual") return;
+      if (attempt.kind === "manual") return;
     }
     start(clip, "manual");
   }
 
   const observe = new IntersectionObserver(checkViewport);
   for (const video of document.querySelectorAll("video[data-src]")) {
+    const rate = Number(video.dataset.playbackRate);
+    if (Number.isFinite(rate) && rate > 0) {
+      video.defaultPlaybackRate = rate;
+      video.playbackRate = rate;
+    }
     const box = video.closest(".motion-player");
+    let frame = box;
     let button = box?.querySelector(".motion-toggle");
     let status = box?.querySelector(".motion-state");
     if (!button) {
-      const frame = document.createElement("div");
+      frame = document.createElement("div");
       frame.className = "deferred-video";
       video.before(frame);
+      const poster = document.createElement("img");
+      poster.className = "motion-poster";
+      poster.alt = "";
+      poster.loading = video.hasAttribute("data-primary-video") ? "eager" : "lazy";
+      poster.src = video.poster;
       button = document.createElement("button");
       button.className = "motion-toggle deferred-video-play";
       button.type = "button";
       status = document.createElement("span");
       status.className = "deferred-video-status";
-      frame.append(video, button, status);
+      frame.append(video, poster, button, status);
     }
     status.setAttribute("role", "status");
-    const clip = { video, box, button, status };
+    const clip = { video, box, frame, button, status };
     clips.set(video, clip);
     showPlay(clip);
     button.addEventListener("click", () => manualButton(clip));
     observe.observe(video);
 
     video.addEventListener("loadedmetadata", () => {
-      if (owner?.clip !== clip || owner.target === undefined) return;
-      if (Math.abs(video.currentTime - owner.target) > 0.08) video.currentTime = owner.target;
+      const target = attempts.get(clip)?.target;
+      if (target !== undefined && Math.abs(video.currentTime - target) > 0.08) video.currentTime = target;
     });
     for (const event of ["seeked", "loadeddata", "playing"]) {
       video.addEventListener(event, () => {
-        if (owner?.clip !== clip) return;
-        if (event === "playing") owner.playing = true;
-        checkReady(owner);
+        const attempt = attempts.get(clip);
+        if (!attempt) return;
+        if (event === "playing") attempt.playing = true;
+        checkReady(attempt);
       });
     }
     video.addEventListener("play", () => {
       if (video.paused) return;
-      if (owner?.clip !== clip || document.hidden) {
+      const attempt = attempts.get(clip);
+      if (!attempt || document.hidden) {
         video.pause();
-      } else if (owner.kind === "preview") {
-        owner.kind = "manual";
+      } else if (attempt.kind === "preview") {
+        attempt.kind = "manual";
         clip.suppressed = true;
         setButton(clip, "暂停");
       }
     });
     function takeNativeControl(event) {
-      if (!event.isTrusted || owner?.clip !== clip || owner.kind !== "auto" || !owner.ready) return;
-      owner.kind = "manual";
+      const attempt = attempts.get(clip);
+      if (!event.isTrusted || attempt?.kind !== "auto" || !attempt.ready) return;
+      attempt.kind = "manual";
       clip.suppressed = true;
     }
     video.addEventListener("pointerdown", takeNativeControl);
     video.addEventListener("keydown", takeNativeControl);
     video.addEventListener("pause", () => {
-      if (owner?.clip !== clip || owner.kind === "preview" || !video.paused || !owner.ready || video.ended) return;
+      const attempt = attempts.get(clip);
+      if (!attempt?.ready || attempt.kind === "preview" || !video.paused || video.ended) return;
       if (!document.hidden && visibleArea(video)) clip.suppressed = true;
       const hadFocus = video === document.activeElement;
-      stop();
+      stop(attempt);
       if (hadFocus && !document.hidden) button.focus({ preventScroll: true });
     });
     video.addEventListener("error", () => {
-      if (owner?.clip === clip && video.error) fail(owner);
+      const attempt = attempts.get(clip);
+      if (attempt && video.error) fail(attempt);
     });
     video.addEventListener("ended", () => {
-      if (owner?.clip !== clip || !video.ended) return;
+      const attempt = attempts.get(clip);
+      if (!attempt || !video.ended) return;
       clip.suppressed = true;
       clip.cued = false;
       clip.position = undefined;
-      stop({ remember: false });
+      stop(attempt, { remember: false });
       showPlay(clip, "重播");
     });
   }
@@ -268,7 +294,10 @@ const motionPlayback = (() => {
   });
   addEventListener("blur", () => {
     focused = false;
-    if (!owner || !isFullscreen(owner.clip.video)) disarm();
+    clearTimeout(candidateTimer);
+    for (const attempt of attempts.values()) {
+      if (!isFullscreen(attempt.clip.video)) stop(attempt);
+    }
   });
   addEventListener("focus", () => {
     focused = true;
@@ -279,7 +308,11 @@ const motionPlayback = (() => {
     else scheduleCandidate();
   });
   function conditionsChanged() {
-    if (owner && owner.kind !== "manual" && !desktopMotion()) stop();
+    if (!desktopMotion()) {
+      for (const attempt of attempts.values()) {
+        if (attempt.kind !== "manual") stop(attempt);
+      }
+    }
     checkViewport();
   }
   desktop.addEventListener("change", conditionsChanged);
@@ -289,7 +322,7 @@ const motionPlayback = (() => {
   addEventListener("hashchange", checkViewport);
 
   function locate(videos, times, preview = false) {
-    if (owner) stop({ remember: !videos.includes(owner.clip.video) });
+    for (const attempt of attempts.values()) stop(attempt, { remember: !videos.includes(attempt.clip.video) });
     videos.forEach((video, index) => {
       const clip = clips.get(video);
       clip.cued = true;
