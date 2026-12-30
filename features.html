@@ -1,350 +1,797 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="light">
-    <meta name="description" content="了解 GeoPlatform 的数据与渲染隔离、文档事务、撤销重做、Journal 与 AI 动作示例。">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="探索 GeoPlatform 的数据渲染分离、事务系统、Journal 回放与验证、渲染后端和 AI 操作。"
+    />
     <title>平台架构 · GeoPlatform</title>
-    <link rel="icon" href="assets/brand/desktop-mark.png">
-    <link rel="stylesheet" href="styles.css?v=vane-06">
-    <link rel="stylesheet" href="motion.css?v=journal-firehorse-1">
-    <link rel="stylesheet" href="transform.css?v=vane-1">
-    <script src="transform.js?v=vane-1" defer></script>
-    <script src="motion.js?v=journal-firehorse-1" defer></script>
+    <link rel="icon" href="assets/brand/desktop-mark.png" />
+    <link rel="stylesheet" href="transform.css?v=vane-1" />
+    <link rel="stylesheet" href="architecture.css?v=journal-1" />
+    <script defer src="transform.js?v=vane-2"></script>
+    <script defer src="architecture.js?v=journal-1"></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
-    <header class="topbar">
-      <div class="wrap head">
-        <a class="brand" href="index.html"><img src="assets/brand/desktop-mark.png" alt="" width="35" height="35">GeoPlatform</a>
-        <nav class="nav" aria-label="主要导航">
-          <a href="index.html">首页</a>
-          <a href="cases.html">3D 打印工作流</a>
-          <a href="features.html" aria-current="page">平台架构</a>
-          <a href="tutorials.html">教程与演示</a>
+    <header>
+      <div class="wrap">
+        <a href="index.html" class="brand"
+          ><img src="assets/brand/desktop-mark.png" width="34" height="34" alt="" />GeoPlatform</a
+        ><button id="menu" aria-controls="nav" aria-expanded="false">
+          章节目录 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>
+        </button>
+        <nav id="nav" aria-label="章节导航">
+          <a href="#isolation">数据渲染分离</a><a href="#transaction">事务系统</a><a href="#journal">Journal 系统</a
+          ><a href="#backend">多渲染后端系统</a><a href="#ai-example">AI 操作程序能力</a>
         </nav>
-        <a class="head-link" href="index.html#contact">联系合作</a>
+        <details id="site-menu">
+          <summary aria-label="站点导航">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18" /></svg>
+          </summary>
+          <nav aria-label="主要导航">
+            <a href="index.html">首页</a><a href="cases.html">3D 打印工作流</a
+            ><a href="features.html" aria-current="page">平台架构</a><a href="tutorials.html">教程与演示</a
+            ><a href="index.html#contact">联系合作</a>
+          </nav>
+        </details>
       </div>
     </header>
     <main id="main">
-<section class="page-intro arch-intro">
-        <div class="wrap intro-grid">
-          <div>
-            <div class="eyebrow">从操作到文档状态</div>
-            <h1>平台架构</h1>
-            <p class="lede">从旋转叶轮到撤销模型导入，了解操作如何改变文档，渲染后端如何更新画面。</p>
-          </div>
-          <aside class="profile">
-            <strong>数据与渲染 · 交互示意</strong>
-            <p>转动一次叶轮，看三个画面如何根据同一份文档重绘。</p>
-            <a class="inline-link" href="#isolation">查看数据与渲染隔离 ↓</a>
-          </aside>
-        </div>
-      </section>
-<section class="section platform-overview" id="platform-overview">
-  <div class="wrap">
-    <div class="section-title">
-      <h2>一次操作如何贯穿平台</h2>
-      <p>通过 Firehorse 的 AI 切片、Vane 06 的旋转和 Cube Gears 的回放，了解界面、文档和视口如何协作。</p>
-    </div>
-    <div class="platform-flow" role="group" aria-label="平台协作关系">
-      <article><h3>操作入口</h3><p>准备工作区、编辑菜单和 AI 助手提交动作。</p></article>
-      <article><h3>文档与事务</h3><p>模型的变换进入文档，编辑菜单可以撤销已提交的变更。</p></article>
-      <article><h3>DBSync 与视口</h3><p>适配器收到变更通知后，读取文档中的最新数据并更新画面。</p></article>
-      <article><h3>Journal</h3><p>录制操作序列，在独立回放会话中复现，再核对结果。</p></article>
-    </div>
-    <nav class="platform-jump" aria-label="平台架构章节">
-      <a href="#ai-example">AI 动作</a><a href="#isolation">数据与渲染</a><a href="#history">事务与撤销</a><a href="#journal">Journal</a>
-    </nav>
-  </div>
-</section>
-<section class="section light ai-block" id="ai-example">
-        <span class="deep-link" id="ai-demo"></span>
+      <div id="platform-overview">
         <div class="wrap">
-          <div class="section-title">
-            <div class="eyebrow">AI 操作 · 实机录屏</div>
-            <h2>从 Firehorse 模型到 327 层刀路</h2>
-            <p>在 GeoPlatform 0.0.7 实机上输入指令，AI 导入历史测试用 Firehorse 模型，将三轴统一缩放至原始尺寸的 50%，然后切片。</p>
+          <div class="mast">
+            <div class="lead">
+              <div class="eyebrow">GeoPlatform <i></i> Architecture</div>
+              <h1>平台架构</h1>
+              <p>
+                GeoPlatform 让多个视口共用一份文档，支持撤销编辑和 AI 操作，还能用 Journal
+                复现操作、验证修复和演示教程。
+              </p>
+            </div>
+            <div class="illustration" role="img" aria-label="同一个叶轮的网格结构与着色外观">
+              <svg viewBox="0 0 600 370" aria-hidden="true" class="draft">
+                <defs>
+                  <pattern id="grid" width="44" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M0 0L44 24M44 0L0 24" stroke="#408d724a" stroke-width=".65" />
+                  </pattern>
+                </defs>
+                <path fill="url(#grid)" d="M0 0H600V370H0Z" />
+                <g fill="none" stroke="#418e79">
+                  <ellipse cx="300" cy="198" rx="247" ry="152" opacity=".6" />
+                  <ellipse cx="300" cy="198" rx="229" ry="141" stroke-dasharray="2 5" />
+                  <path d="M300 2V363M16 198H585" stroke-dasharray="6 6" />
+                  <path d="M110 91l-39-39H9M477 305l28 28h87" />
+                  <g fill="#007c60">
+                    <circle cx="110" cy="91" r="3" />
+                    <circle cx="477" cy="305" r="3" />
+                  </g>
+                </g></svg
+              ><canvas id="wire" width="1120" height="708"></canvas
+              ><canvas id="solid" width="1120" height="708"></canvas><b>模型数据</b><b>渲染画面</b>
+            </div>
           </div>
-          <div class="real-inspect ai-inspect firehorse-inspect">
-            <figure class="manual-demo">
-              <video class="manual-demo-video" controls muted playsinline preload="none" poster="assets/motion/firehorse-assistant.jpg" src="assets/motion/firehorse-assistant.mp4" aria-label="AI 导入 Firehorse、等比缩放至 50% 并生成 327 层刀路"></video>
-              <figcaption class="motion-caption">实机录屏 · 指令、AI 执行、原生读数核对。本地路径已遮盖。</figcaption>
-            </figure>
-            <aside class="lesson-side">
-              <h3>实机读数</h3>
-              <dl class="firehorse-readouts">
-                <div><dt>原始尺寸比例</dt><dd>X／Y／Z 均为 50%</dd></div>
-                <div><dt>已有机型与耗材</dt><dd>AD5X 0.4 mm<br>Generic PLA @Flashforge</dd></div>
-                <div><dt>切片结果</dt><dd>327 层刀路</dd></div>
-              </dl>
-              <p class="support-callout">AI 核对并沿用 AD5X。当前 AI 工具无法读取或切换耗材预设，Generic PLA 由实机面板核对。</p>
-            </aside>
-          </div>
+          <nav class="chapters" aria-label="五个章节总览">
+            <a href="#isolation"
+              ><span
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 7 12 2l9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5" /></svg
+                ><i>01</i></span
+              ><strong>数据渲染分离</strong><small>数据变了，画面怎么变？</small
+              ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" /></svg></a
+            ><a href="#transaction"
+              ><span
+                ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6M12 7v6l3 1" /></svg
+                ><i>02</i></span
+              ><strong>事务系统</strong><small>哪些修改一起撤销？</small
+              ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" /></svg></a
+            ><a href="#journal"
+              ><span
+                ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM10 8l6 4-6 4z" /></svg
+                ><i>03</i></span
+              ><strong>Journal 系统</strong><small>复现、回归与教程</small
+              ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" /></svg></a
+            ><a href="#backend"
+              ><span
+                ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10H4zM12 14v4M5 21v-3h14v3" /></svg
+                ><i>04</i></span
+              ><strong>多渲染后端系统</strong><small>不同视口怎么接入？</small
+              ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" /></svg></a
+            ><a href="#ai-example"
+              ><span
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M10 5q1 8 8 8-7 1-8 8-1-7-8-8 7 0 8-8ZM18 2v6M15 5h6" /></svg
+                ><i>05</i></span
+              ><strong>AI 操作程序能力</strong><small>指令怎样变成动作？</small
+              ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" /></svg
+            ></a>
+          </nav>
         </div>
-      </section>
-<section class="section critical" id="isolation" aria-labelledby="transform-title">
-  <span class="deep-link" id="state-start" aria-hidden="true"></span>
-  <span class="deep-link" id="state-start-tab" aria-hidden="true"></span>
-  <span class="deep-link" id="state-view" aria-hidden="true"></span>
-  <span class="deep-link" id="state-view-tab" aria-hidden="true"></span>
-  <span class="deep-link" id="state-move" aria-hidden="true"></span>
-  <span class="deep-link" id="state-move-tab" aria-hidden="true"></span>
-  <span class="deep-link" id="state-undo" aria-hidden="true"></span>
-  <span class="deep-link" id="state-undo-tab" aria-hidden="true"></span>
-  <div class="wrap">
-    <div class="transform-demo">
-      <div class="intro">
-        <div>
-          <p class="kicker">数据与渲染隔离</p>
-          <h2 id="transform-title">转动叶轮，<span>三路重绘</span></h2>
-        </div>
-        <ol class="overview" aria-label="架构总览">
-          <li class="node">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7 7l14 5-6 2.5L12 21 7 7ZM3 3l1.5 1.5M2 10h2M10 2v2M17 17l4 4" />
-            </svg>
-            <strong>应用交互</strong>
-            <small>处理用户操作</small>
-          </li>
-          <li class="path"><span>写入变换</span></li>
-          <li class="node">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m2 7 10-5 10 5-10 5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5" />
-            </svg>
-            <strong>Data</strong>
-            <small>保存模型与变换</small>
-          </li>
-          <li class="path"><span>变更通知</span></li>
-          <li class="node">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="2" y="3" width="20" height="15" rx="2" />
-              <path d="M12 18v3m-4 0h8m-8-13 4-2 4 2v5l-4 2-4-2V8l4 2 4-2m-4 2v5" />
-            </svg>
-            <strong>渲染后端</strong>
-            <small>读取最新数据并重绘</small>
-          </li>
-        </ol>
       </div>
-      <figure class="demo" aria-label="同一份 Vane 06 模型数据的不同渲染示意">
-        <div class="figure">
-          <h3 id="doc-title">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <ellipse cx="12" cy="5.5" rx="8.5" ry="3.5" />
-              <path d="M3.5 5.5v13C3.5 23 20.5 23 20.5 18.5v-13M3.5 12c0 4.5 17 4.5 17 0" />
-            </svg>
-            <b>Data</b>
-            <span>文档中的模型数据</span>
-          </h3>
-          <div class="doc">
-            <div class="art">
-              <canvas
-                id="mesh"
-                width="1120"
-                height="708"
-                role="img"
-                aria-label="Vane 06 的网格结构，用部分顶点和连线示意模型几何"
-              ></canvas>
+      <section id="isolation" aria-labelledby="h0" tabindex="-1">
+        <span id="state-start" class="legacy-anchor" aria-hidden="true"></span
+        ><span id="state-start-tab" class="legacy-anchor" aria-hidden="true"></span
+        ><span id="state-view" class="legacy-anchor" aria-hidden="true"></span
+        ><span id="state-view-tab" class="legacy-anchor" aria-hidden="true"></span
+        ><span id="state-move" class="legacy-anchor" aria-hidden="true"></span
+        ><span id="state-move-tab" class="legacy-anchor" aria-hidden="true"></span
+        ><span id="state-undo" class="legacy-anchor" aria-hidden="true"></span
+        ><span id="state-undo-tab" class="legacy-anchor" aria-hidden="true"></span
+        ><span id="transform-title" class="legacy-anchor" aria-hidden="true"></span>
+        <div class="wrap">
+          <div class="sectionhead">
+            <div>
+              <div class="label"><em>01</em>数据渲染分离</div>
+              <h2 id="h0">转动叶轮，<span>三路重绘</span></h2>
             </div>
-            <div class="edit">
-              <div class="field">
-                <div class="property">
-                  实例变换
-                  <span>Transform</span>
+            <p>文档保存模型和角度。通知指出哪个对象的哪一项变了，显示端通过只读接口取回最新角度，再重绘画面。</p>
+          </div>
+          <div class="transform-demo">
+            <figure class="demo" aria-label="同一份 Vane 06 模型数据的不同渲染示意">
+              <div class="figure">
+                <h3 id="doc-title">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <ellipse cx="12" cy="5.5" rx="8.5" ry="3.5" />
+                    <path d="M3.5 5.5v13C3.5 23 20.5 23 20.5 18.5v-13M3.5 12c0 4.5 17 4.5 17 0" />
+                  </svg>
+                  <b>Data</b>
+                  <span>文档中的模型数据</span>
+                </h3>
+                <div class="doc">
+                  <div class="art">
+                    <canvas
+                      id="mesh"
+                      width="1120"
+                      height="708"
+                      role="img"
+                      aria-label="Vane 06 的网格结构，用部分顶点和连线示意模型几何"
+                    ></canvas>
+                  </div>
+                  <div class="edit">
+                    <div class="field">
+                      <div class="property">
+                        实例变换
+                        <span>Transform</span>
+                      </div>
+                      <div class="value">
+                        <span>旋转</span>
+                        <span id="before" hidden>0° →</span>
+                        <b id="angle">0°</b>
+                      </div>
+                    </div>
+                    <div class="buttons">
+                      <button disabled id="turn" type="button">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0 0 5m0-11v6h-6" /></svg>
+                        <span>加载模型中</span>
+                      </button>
+                      <button id="reset" type="button" disabled>复位</button>
+                    </div>
+                  </div>
+                  <p class="sr" role="status" aria-atomic="true" id="announce"></p>
+                  <noscript>请启用 JavaScript 查看叶轮旋转和重绘示意。</noscript>
                 </div>
-                <div class="value">
-                  <span>旋转</span>
-                  <span id="before" hidden>0° →</span>
-                  <b id="angle">0°</b>
+                <div class="route" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg">
+                    <path class="stem" />
+                    <path class="branch" data-to="web" />
+                    <path class="branch" data-to="vtk" />
+                    <path class="branch" data-to="filament" />
+                    <circle class="port" r="4" />
+                    <circle class="pulse" data-for="web" r="5" visibility="hidden" />
+                    <circle class="pulse" data-for="vtk" r="5" visibility="hidden" />
+                    <circle class="pulse" data-for="filament" r="5" visibility="hidden" />
+                  </svg>
+                  <span id="notice">变更通知</span>
+                </div>
+                <h3 id="output-title">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5m-9 5v10" />
+                  </svg>
+                  显示端
+                  <small>读取文档，各自重绘</small>
+                </h3>
+                <div class="outputs" role="group" aria-labelledby="output-title">
+                  <div class="result" data-key="web" data-state="ready">
+                    <span class="render-label">
+                      <strong>Web</strong>
+                      <small>浏览器示例</small>
+                      <span class="status">当前 0°</span>
+                    </span>
+                    <span class="art"><canvas id="web" width="1120" height="708" aria-hidden="true"></canvas></span>
+                  </div>
+                  <div class="result" data-key="vtk" data-state="ready">
+                    <span class="render-label">
+                      <strong>VTK</strong>
+                      <small>本地后端</small>
+                      <span class="status">当前 0°</span>
+                    </span>
+                    <span class="art"><canvas id="vtk" width="1120" height="708" aria-hidden="true"></canvas></span>
+                  </div>
+                  <div class="result" data-key="filament" data-state="ready">
+                    <span class="render-label">
+                      <strong>Filament</strong>
+                      <small>本地后端</small>
+                      <span class="status">当前 0°</span>
+                    </span>
+                    <span class="art"
+                      ><canvas id="filament" width="1120" height="708" aria-hidden="true"></canvas
+                    ></span>
+                  </div>
                 </div>
               </div>
-              <div class="buttons">
-                <button disabled id="turn" type="button">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0 0 5m0-11v6h-6" /></svg>
-                  <span>加载模型中</span>
+              <figcaption class="action" id="scope">
+                <div class="tag">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M9 9l9 3-4 2-2 4Z" />
+                  </svg>
+                  架构示意
+                </div>
+                <p><span>网页模拟通知与重绘，未调用本地引擎。</span></p>
+              </figcaption>
+            </figure>
+            <details id="basis">
+              <summary>
+                技术依据 · 通知里有什么？
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg>
+              </summary>
+              <div class="notes">
+                <article>
+                  <h4>通知指出哪里变了</h4>
+                  <p>
+                    旋转操作修改文档里叶轮实例的 Transform。通知标明对象和变更属性。图中的 0° 与 30°
+                    用来解释变换，通知本身不携带新角度、几何或画面。
+                  </p>
+                  <small>ModelOrientationWidgetHandler · ActorDB · DocumentChange · IDocumentReadView</small>
+                </article>
+                <article>
+                  <h4>后端各自读取当前变换</h4>
+                  <p>
+                    VTK 和 Filament 的适配器各自处理变更，读取当前实例并更新场景。Web 仅为浏览器示例。三路使用同一份
+                    Vane 06 几何，颜色、时间间隔和先后顺序仅为讲解设计。
+                  </p>
+                  <small>ModelInstanceDBSync · FilamentModelInstanceDBSync</small>
+                </article>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="transaction" aria-labelledby="h1" tabindex="-1">
+        <span id="history" class="legacy-anchor" aria-hidden="true"></span
+        ><span id="feature-cases" class="legacy-anchor" aria-hidden="true"></span>
+        <div class="wrap">
+          <div class="sectionhead">
+            <div>
+              <div class="label"><em>02</em>事务系统</div>
+              <h2 id="h1">一组变更，<span>一次撤销</span></h2>
+            </div>
+            <p>创建叶轮时，模型对象、部件和盘上的实例一起写入文档。提交后，这组变更在历史中只占一步。</p>
+          </div>
+          <div class="txgrid">
+            <div class="ledger">
+              <div class="row">
+                <h3>创建模型</h3>
+                <small>事务示意</small>
+              </div>
+              <div class="group">
+                <div><b>模型对象</b><span>记录叶轮的名称和来源</span></div>
+                <div><b>部件</b><span>关联叶轮的几何数据</span></div>
+                <div><b>实例</b><span>放到指定盘位</span></div>
+              </div>
+              <div class="historyline"><span>文档历史</span><strong id="historyState">已提交 · 创建模型</strong></div>
+              <div class="controls">
+                <button id="undo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l-6 6 6 6M3 10h12a6 6 0 0 1 6 6v3" /></svg
+                  >撤销</button
+                ><button id="redo" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l6 6-6 6m6-6H9a6 6 0 0 0-6 6v3" /></svg
+                  >重做</button
+                ><button id="restore" disabled>复位</button>
+              </div>
+              <p id="txLive" role="status">已提交这组变更，盘上有 1 个叶轮。</p>
+            </div>
+            <figure>
+              <button type="button" class="zoom" aria-label="放大创建模型后打开编辑菜单">
+                <img src="assets/media/vane-06/edit-undo-menu.jpg" alt="创建模型后打开编辑菜单" id="plate" /><span
+                  ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v6m10-6h6v6M4 14v6h6m10-6v6h-6" /></svg
+                ></span>
+              </button>
+              <figcaption class="row"><span>实机截图 · Vane 06</span><b id="objects">模型对象　1</b></figcaption>
+            </figure>
+          </div>
+          <details>
+            <summary>技术依据 · 哪些变更在同一步里？</summary>
+            <p>
+              本例由 ModelCreationUtil 开启 Create Model 事务，ModelGraphUtil
+              在已有事务内建立模型对象、部件及实例等关联，成功后提交。编辑菜单的 edit.undo 和 edit.redo 通过
+              UndoRedoHandler 调用文档历史。
+            </p>
+            <p>图中归纳了三项主要变更，按钮切换现有实机截图。实际事务范围由具体业务操作决定。</p>
+          </details>
+        </div>
+      </section>
+      <section id="journal" aria-labelledby="h2" tabindex="-1">
+        <div class="wrap">
+          <div class="sectionhead">
+            <div>
+              <div class="label"><em>03</em>Journal 系统</div>
+              <h2 id="h2">操作回放，<span>三种用途</span></h2>
+            </div>
+            <p>Journal 让程序重走操作步骤，既能复盘 Bug、验证修复，也能按课程脚本演示操作。</p>
+          </div>
+          <script type="application/json" id="cue-frames">
+            {
+              "record": {
+                "3.3": "assets/motion/arch-cue-record-3_3.jpg",
+                "7.48": "assets/motion/arch-cue-record-7_48.jpg",
+                "17.95": "assets/motion/arch-cue-record-17_95.jpg"
+              },
+              "replay": {
+                "3.05": "assets/motion/arch-cue-replay-3_05.jpg",
+                "4.22": "assets/motion/arch-cue-replay-4_22.jpg",
+                "16.9": "assets/motion/arch-cue-replay-16_9.jpg"
+              },
+              "lesson": {
+                "0": "assets/motion/arch-cue-lesson-0.jpg",
+                "7.4": "assets/motion/arch-cue-lesson-7_4.jpg",
+                "14.4": "assets/motion/arch-cue-lesson-14_4.jpg",
+                "23.6": "assets/motion/arch-cue-lesson-23_6.jpg"
+              }
+            }
+          </script>
+          <div class="j-tabs" role="tablist" aria-label="Journal 的三种用途">
+            <button
+              type="button"
+              id="reproduce-tab"
+              role="tab"
+              aria-controls="reproduce"
+              aria-selected="true"
+              tabindex="0"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7a9 9 0 1 1-1 8M5 2v6h6M10 8l6 4-6 4Z" /></svg
+              ><span>复现操作<small>复盘难复现的 Bug</small></span></button
+            ><button
+              type="button"
+              id="verify-tab"
+              role="tab"
+              aria-controls="verify"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v16h16V4h-5m-6-2h6v4H9zM8 13l3 3 5-6" /></svg
+              ><span>回归验证<small>修复后与基准比对</small></span></button
+            ><button
+              type="button"
+              id="tutorial-tab"
+              role="tab"
+              aria-controls="tutorial"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v14H3zM9 8l6 3-6 3zM8 22h8m-4-4v4" /></svg
+              ><span>教程演示<small>看软件按脚本操作</small></span>
+            </button>
+          </div>
+          <div id="reproduce" role="tabpanel" aria-labelledby="reproduce-tab" tabindex="0">
+            <div class="transport"><b>录制操作</b><i></i><span>Firehorse.gpjournal</span><i></i><b>独立回放</b></div>
+            <div class="cuebar">
+              <strong>对照步骤</strong>
+              <div class="controls">
+                <button id="journal-camera" data-pair="3.3 3.05" aria-pressed="false">转动视角</button
+                ><button id="journal-profile" data-pair="7.48 4.22" aria-pressed="false">调整层高</button
+                ><button id="journal-result" data-pair="17.95 16.9" aria-pressed="false">核对层位</button>
+              </div>
+              <small>选步骤只定位，点播放才开始</small>
+            </div>
+            <div class="pair">
+              <figure>
+                <figcaption class="row"><b>录制</b><span>实机操作 · Firehorse</span></figcaption>
+                <div class="film">
+                  <video
+                    id="record"
+                    controls
+                    playsinline
+                    muted
+                    preload="none"
+                    poster="assets/motion/arch-record.jpg"
+                    src="assets/motion/arch-journal-firehorse-record.mp4"
+                    aria-label="录制 Firehorse 操作"
+                  ></video
+                  ><button class="launch" aria-label="播放录制实录">
+                    <span
+                      ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l14 9L6 21Z" /></svg
+                      ><span class="launch-label">播放</span></span
+                    >
+                  </button>
+                </div>
+              </figure>
+              <figure>
+                <figcaption class="row"><b>回放</b><span>独立实例 · 保留原生面板</span></figcaption>
+                <div class="film">
+                  <video
+                    id="replay"
+                    controls
+                    playsinline
+                    muted
+                    preload="none"
+                    poster="assets/motion/arch-replay.jpg"
+                    src="assets/motion/arch-journal-firehorse-replay.mp4"
+                    aria-label="回放操作与原生面板"
+                  ></video
+                  ><button class="launch" aria-label="播放回放实录">
+                    <span
+                      ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l14 9L6 21Z" /></svg
+                      ><span class="launch-label">播放</span></span
+                    >
+                  </button>
+                </div>
+              </figure>
+            </div>
+            <p id="cueState" role="status">Firehorse 实录完成了 83 项操作，未设置自动验证点。</p>
+            <div class="readout">
+              <strong>实机结果 · 人工核对</strong>
+              <div>层高 <b>0.16 mm</b></div>
+              <div>总计 <b>548 层</b></div>
+              <div>两边都显示 <b>第 1–322 层</b></div>
+            </div>
+
+            <details>
+              <summary>怎样用行为文件复盘 Bug？</summary>
+              <p>
+                保留触发问题的模型、版本和初始配置。在 Journal Server 工作台选择场景，或在 macOS 的 Finder
+                中双击已关联的 .gpjournal 文件，在独立实例回放，检查从哪一步开始出现差异。
+              </p>
+              <p>
+                上方实录演示正常操作的复现，未配置自动验证点。录制文件包含 1 次导入和 82
+                次鼠标输入，两段视频按操作节点对照，时长不同。回放期间保留原生控制面板。
+              </p>
+            </details>
+          </div>
+          <div id="verify" role="tabpanel" aria-labelledby="verify-tab" tabindex="0" hidden>
+            <div class="j-topic">
+              <div>
+                <div class="j-kicker">回归验证 · 网页示意</div>
+                <h3>修复后，俯视图里的箭头还居中吗？</h3>
+              </div>
+              <div class="controls" role="group" aria-label="选择示例结果">
+                <button data-diff="yes" aria-pressed="true">位置偏移</button
+                ><button data-diff="no" aria-pressed="false">位置一致</button>
+              </div>
+            </div>
+            <div class="vflow">
+              <div class="vstep">
+                <div>
+                  <h4><em>01</em>准备基准</h4>
+                  <p>确认箭头居中，保存标准截图。</p>
+                </div>
+                <svg aria-hidden="true" class="shot-viz" viewBox="0 0 260 144">
+                  <rect x="9" y="4" width="242" height="136" rx="9" stroke="#bfdbcf" stroke-width="1.3" fill="#fff" />
+                  <path d="M9 21h242" stroke="#c4dbd2" />
+                  <path d="M20 13h1m7 0h1m7 0h1" stroke="#83afa2" stroke-width="3" />
+                  <rect x="20" y="30" width="220" height="100" rx="4" fill="#edf7f2" />
+                  <g stroke="#d6e9e0" stroke-width="1">
+                    <path d="M40 30v100" />
+                    <path d="M60 30v100" />
+                    <path d="M80 30v100" />
+                    <path d="M100 30v100" />
+                    <path d="M120 30v100" />
+                    <path d="M140 30v100" />
+                    <path d="M160 30v100" />
+                    <path d="M180 30v100" />
+                    <path d="M200 30v100" />
+                    <path d="M220 30v100" />
+                    <path d="M20 50h220M20 70h220M20 90h220M20 110h220" />
+                  </g>
+                  <path stroke-dasharray="3 3" stroke="#83baaa" stroke-width="1" d="M130 30v100M20 80h220" />
+
+                  <g class="fixed-arrow"><path d="M119 33h22v41h20l-31 39-31-39h20Z" /></g>
+                </svg>
+              </div>
+              <div class="vstep">
+                <div>
+                  <h4><em>02</em>回放到验证点</h4>
+                  <p>切到俯视后，采集当前窗口。</p>
+                </div>
+                <svg aria-hidden="true" class="shot-viz" viewBox="0 0 260 144">
+                  <rect x="9" y="4" width="242" height="136" rx="9" stroke="#bfdbcf" stroke-width="1.3" fill="#fff" />
+                  <path d="M9 21h242" stroke="#c4dbd2" />
+                  <path d="M20 13h1m7 0h1m7 0h1" stroke="#83afa2" stroke-width="3" />
+                  <rect x="20" y="30" width="220" height="100" rx="4" fill="#edf7f2" />
+                  <g stroke="#d6e9e0" stroke-width="1">
+                    <path d="M40 30v100" />
+                    <path d="M60 30v100" />
+                    <path d="M80 30v100" />
+                    <path d="M100 30v100" />
+                    <path d="M120 30v100" />
+                    <path d="M140 30v100" />
+                    <path d="M160 30v100" />
+                    <path d="M180 30v100" />
+                    <path d="M200 30v100" />
+                    <path d="M220 30v100" />
+                    <path d="M20 50h220M20 70h220M20 90h220M20 110h220" />
+                  </g>
+                  <path stroke-dasharray="3 3" stroke="#83baaa" stroke-width="1" d="M130 30v100M20 80h220" />
+
+                  <g class="offset-arrow"><path d="M119 33h22v41h20l-31 39-31-39h20Z" /></g>
+                </svg>
+              </div>
+              <div class="vstep">
+                <div>
+                  <h4><em>03</em>比对并报告差异</h4>
+                  <p id="diffCopy">两张整图不同，标出差异位置。</p>
+                </div>
+                <svg aria-hidden="true" class="shot-viz" viewBox="0 0 260 144">
+                  <rect x="9" y="4" width="242" height="136" rx="9" stroke="#bfdbcf" stroke-width="1.3" fill="#fff" />
+                  <path d="M9 21h242" stroke="#c4dbd2" />
+                  <path d="M20 13h1m7 0h1m7 0h1" stroke="#83afa2" stroke-width="3" />
+                  <rect x="20" y="30" width="220" height="100" rx="4" fill="#edf7f2" />
+                  <g stroke="#d6e9e0" stroke-width="1">
+                    <path d="M40 30v100" />
+                    <path d="M60 30v100" />
+                    <path d="M80 30v100" />
+                    <path d="M100 30v100" />
+                    <path d="M120 30v100" />
+                    <path d="M140 30v100" />
+                    <path d="M160 30v100" />
+                    <path d="M180 30v100" />
+                    <path d="M200 30v100" />
+                    <path d="M220 30v100" />
+                    <path d="M20 50h220M20 70h220M20 90h220M20 110h220" />
+                  </g>
+                  <path stroke-dasharray="3 3" stroke="#83baaa" stroke-width="1" d="M130 30v100M20 80h220" />
+                  <g class="diff-shape" fill="#fee1c7" stroke="#a95723" stroke-dasharray="4 3">
+                    <path d="M119 33h22v41h20l-31 39-31-39h20Z" />
+                  </g>
+                  <g class="offset-arrow"><path d="M119 33h22v41h20l-31 39-31-39h20Z" /></g>
+                  <path
+                    class="diff-shape"
+                    d="M131 123h38l-5-4m5 4-5 4"
+                    fill="none"
+                    stroke="#a54b18"
+                    stroke-width="2"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div class="verdict" role="status">
+              <b id="diffTitle">发现差异</b
+              ><span id="diffReason">回放图中的箭头向右偏移，可查看差异图排查原因。</span>
+            </div>
+            <p class="j-note">
+              这里用简图解释截图验证。正式验收需预先确认标准，再实际回放并逐像素比对整张截图。示例未运行自动回归。
+            </p>
+            <details>
+              <summary>技术依据 · 还可以验证对象数据吗？</summary>
+              <p>
+                可以。verify.db 按对象 ID
+                读取该对象完整的序列化属性，与标准数据比较。例如，移动模型后，可以核对该实例的属性存储是否与预期一致。检查多个对象需要分别设置验证点。
+              </p>
+              <p>
+                verify.screenshot 采集窗口原图。正式验收要求图像尺寸一致，逐像素比较整图的 RGBA
+                值，并记录差异。自动检查结果需以实际验收报告为准。
+              </p>
+            </details>
+          </div>
+          <div id="tutorial" role="tabpanel" aria-labelledby="tutorial-tab" tabindex="0" hidden>
+            <div class="course-layout">
+              <figure>
+                <div class="film">
+                  <video
+                    id="lesson"
+                    controls
+                    playsinline
+                    muted
+                    preload="none"
+                    poster="assets/motion/arch-native-camera-course.jpg"
+                    src="assets/motion/native-camera-course.mp4"
+                    aria-label="多角度查看模型，GeoPlatform 原生教程完整实录"
+                  ></video
+                  ><button class="launch" aria-label="播放多角度查看模型教程实录">
+                    <span
+                      ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l14 9L6 21Z" /></svg
+                      ><span class="launch-label">播放</span></span
+                    >
+                  </button>
+                </div>
+                <figcaption class="row"><b>GeoPlatform 0.0.7 · 原生课程实录</b><span>约 25 秒</span></figcaption>
+              </figure>
+              <div class="lesson-text">
+                <div class="j-kicker">教程演示 · 内置课程</div>
+                <h3>多角度查看模型</h3>
+                <p>从使用向导启动课程，应用按 Journal 脚本导入箭头模型，再用视角方块切换观察角度。</p>
+                <div class="lesson-cues" role="group" aria-label="定位教程实录">
+                  <button id="course-menu" data-course="0" aria-pressed="false">
+                    <time>0:00</time><span>从教程目录开始</span
+                    ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button
+                  ><button id="course-import" data-course="7.4" aria-pressed="false">
+                    <time>0:07</time><span>自动添加箭头模型</span
+                    ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button
+                  ><button id="course-view" data-course="14.4" aria-pressed="false">
+                    <time>0:14</time><span>用视角方块切换观察角度</span
+                    ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button
+                  ><button id="course-end" data-course="23.6" aria-pressed="false">
+                    <time>0:24</time><span>查看「演示完成」</span
+                    ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+                  </button>
+                </div>
+                <p class="j-note" id="lesson-status" role="status">选择步骤只定位画面，点击播放才开始。</p>
+              </div>
+            </div>
+            <details>
+              <summary>技术依据 · 教程如何按脚本演示？</summary>
+              <p>
+                教程目录将这门课关联到 camera-views.gpjournal。应用准备配套模型和独立配置，在教程模式下启动 Journal
+                回放，按脚本执行输入并显示操作提示。录屏中的课程执行了 18 项原生输入，最后显示「演示完成」。
+              </p>
+              <p>本例使用专门准备的内置课程。网页播放的是实机录屏，不会在本机启动应用。</p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="backend" aria-labelledby="h3" tabindex="-1">
+        <span id="mechanism" class="legacy-anchor" aria-hidden="true"></span
+        ><span id="threading" class="legacy-anchor" aria-hidden="true"></span>
+        <div class="wrap">
+          <div class="sectionhead">
+            <div>
+              <div class="label"><em>04</em>多渲染后端系统</div>
+              <h2 id="h3">一套接口，<span>两种后端</span></h2>
+            </div>
+            <p>
+              应用按视口用途选择后端，由对应的工厂创建渲染会话。每个后端管理自己的场景和 GPU
+              资源，界面通过统一接口取得画面。
+            </p>
+          </div>
+          <div class="branchmap">
+            <div class="roles" aria-label="查看视口接入路径" role="group">
+              <button aria-pressed="true" data-role="0">准备</button
+              ><button aria-pressed="false" data-role="1">预览</button
+              ><button aria-pressed="false" data-role="2">真实渲染</button>
+            </div>
+            <div class="contract">统一渲染接口 <small>创建会话　·　取帧　·　归还帧</small></div>
+            <div class="fork" aria-hidden="true"></div>
+            <div class="engines">
+              <article>
+                <div class="row">
+                  <h3>VTK</h3>
+                  <span>准备、预览</span>
+                </div>
+                <p>场景对象、渲染器、帧缓冲</p>
+              </article>
+              <article>
+                <div class="row">
+                  <h3>Filament</h3>
+                  <span>真实渲染</span>
+                </div>
+                <p>场景、材质、渲染目标</p>
+              </article>
+            </div>
+            <p id="pathText" role="status"></p>
+          </div>
+          <div class="pair viewports">
+            <figure>
+              <button type="button" class="zoom" aria-label="放大准备视口实机画面">
+                <img src="assets/motion/arch-ready-start.jpg" alt="准备视口实机画面" id="readyView" /><span
+                  ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v6m10-6h6v6M4 14v6h6m10-6v6h-6" /></svg
+                ></span>
+              </button>
+              <figcaption>准备视口 · VTK</figcaption>
+            </figure>
+            <figure>
+              <button type="button" class="zoom" aria-label="放大真实渲染视口实机画面">
+                <img src="assets/motion/arch-render-start.jpg" alt="真实渲染视口实机画面" id="realView" /><span
+                  ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v6m10-6h6v6M4 14v6h6m10-6v6h-6" /></svg
+                ></span>
+              </button>
+              <figcaption>真实渲染视口 · Filament</figcaption>
+            </figure>
+          </div>
+          <p class="aside">上方按钮只高亮接入路径。两张实机画面取自同一文档的不同视口，先后采集。</p>
+          <details>
+            <summary>技术依据 · 谁选择后端，谁创建会话？</summary>
+            <p>
+              RenderViewBindingService 根据角色绑定窗口和相机。appRendererBackendId 将 Prepare、Preview 映射到 VTK，将
+              Realistic 映射到 Filament，后者需构建时启用。视口通过工厂调用 createSession，使用 IRendererSession
+              取得和归还帧。
+            </p>
+            <p>
+              两种实现各自维护场景与渲染资源。此处展示视口绑定关系，不代表任意视口可实时切换或功能完全相同。第一节的
+              Web 仅为网页示例。
+            </p>
+          </details>
+        </div>
+      </section>
+      <section id="ai-example" aria-labelledby="h4" tabindex="-1">
+        <span id="ai-demo" class="legacy-anchor" aria-hidden="true"></span>
+        <div class="wrap">
+          <div class="sectionhead">
+            <div>
+              <div class="label"><em>05</em>AI 操作程序能力</div>
+              <h2 id="h4">一句指令，<span>程序逐步执行</span></h2>
+            </div>
+            <p>AI 把请求拆成应用已开放的动作。程序检查参数，交给对应工具执行，再把执行结果返回给助手。</p>
+          </div>
+          <div class="quote">
+            <strong>用户指令 · 摘要</strong>
+            <p>导入 Firehorse，等比缩到原尺寸的 50%，绕 Z 轴转 30°，适配视角，再沿 X 轴移动 18 mm，最后切片。</p>
+          </div>
+          <div class="aiGrid">
+            <figure>
+              <div class="film">
+                <video
+                  id="ai"
+                  controls
+                  playsinline
+                  muted
+                  preload="none"
+                  poster="assets/motion/arch-ai.jpg"
+                  src="assets/motion/arch-firehorse-ai-six-actions.mp4"
+                  aria-label="AI 操作程序的六项真实动作"
+                ></video
+                ><button class="launch" aria-label="播放AI 操作实录">
+                  <span
+                    ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l14 9L6 21Z" /></svg
+                    ><span class="launch-label">播放</span></span
+                  >
                 </button>
-                <button id="reset" type="button" disabled>复位</button>
               </div>
-            </div>
-            <p class="sr" role="status" aria-atomic="true" id="announce"></p>
-            <noscript>请启用 JavaScript 查看叶轮旋转和重绘示意。</noscript>
-          </div>
-          <div class="route" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg">
-              <path class="stem" />
-              <path class="branch" data-to="web" />
-              <path class="branch" data-to="vtk" />
-              <path class="branch" data-to="filament" />
-              <circle class="port" r="4" />
-              <circle class="pulse" data-for="web" r="5" visibility="hidden" />
-              <circle class="pulse" data-for="vtk" r="5" visibility="hidden" />
-              <circle class="pulse" data-for="filament" r="5" visibility="hidden" />
-            </svg>
-            <span id="notice">变更通知</span>
-          </div>
-          <h3 id="output-title">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5m-9 5v10" />
-            </svg>
-            不同渲染后端
-            <small>读取文档，各自重绘</small>
-          </h3>
-          <div class="outputs" role="group" aria-labelledby="output-title">
-            <div class="result" data-key="web" data-state="ready">
-              <span class="render-label">
-                <strong>Web</strong>
-                <small>浏览器示例</small>
-                <span class="status">当前 0°</span>
-              </span>
-              <span class="art"><canvas id="web" width="1120" height="708" aria-hidden="true"></canvas></span>
-            </div>
-            <div class="result" data-key="vtk" data-state="ready">
-              <span class="render-label">
-                <strong>VTK</strong>
-                <small>本地后端</small>
-                <span class="status">当前 0°</span>
-              </span>
-              <span class="art"><canvas id="vtk" width="1120" height="708" aria-hidden="true"></canvas></span>
-            </div>
-            <div class="result" data-key="filament" data-state="ready">
-              <span class="render-label">
-                <strong>Filament</strong>
-                <small>本地后端</small>
-                <span class="status">当前 0°</span>
-              </span>
-              <span class="art"><canvas id="filament" width="1120" height="708" aria-hidden="true"></canvas></span>
+              <figcaption class="row"><b>GeoPlatform 0.0.7 · 实机录屏</b><span>点击播放</span></figcaption>
+            </figure>
+            <div class="steps">
+              <div class="row">
+                <h3>AI 发起动作</h3>
+                <small>程序执行结果</small>
+              </div>
+              <button data-step="7" aria-pressed="false">
+                <em>01</em><b>导入模型</b><span>Firehorse 出现在盘上</span
+                ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l10 7-10 7z" /></svg></button
+              ><button data-step="11.7" aria-pressed="false">
+                <em>02</em><b>等比缩放</b><span>三轴均为 50%</span
+                ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l10 7-10 7z" /></svg></button
+              ><button data-step="14.8" aria-pressed="false">
+                <em>03</em><b>旋转模型</b><span>绕 Z 轴 30°</span
+                ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l10 7-10 7z" /></svg></button
+              ><button data-step="14.8" aria-pressed="false">
+                <em>04</em><b>适配视角</b><span>镜头对准场景</span
+                ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l10 7-10 7z" /></svg></button
+              ><button data-step="14.8" aria-pressed="false">
+                <em>05</em><b>移动模型</b><span>沿 X 轴 +18 mm</span
+                ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l10 7-10 7z" /></svg></button
+              ><button data-step="24" aria-pressed="false">
+                <em>06</em><b>执行切片</b><span>生成 327 层</span
+                ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l10 7-10 7z" /></svg>
+              </button>
+              <p id="aiState" role="status">点击一行定位实录。旋转、适配与移动在同一段操作清单中核对。</p>
             </div>
           </div>
-        </div>
-        <figcaption class="action" id="scope">
-          <div class="tag">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M9 9l9 3-4 2-2 4Z" />
-            </svg>
-            架构示意
-          </div>
-          <p><span>网页模拟通知和重绘，未调用本地引擎。</span></p>
-        </figcaption>
-      </figure>
-      <details id="basis">
-        <summary>
-          技术依据与演示范围
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg>
-        </summary>
-        <div class="notes">
-          <article>
-            <h4>通知指出哪里变了</h4>
+          <details>
+            <summary>技术依据 · AI 怎样调用原生操作？</summary>
             <p>
-              旋转操作修改文档里叶轮实例的 Transform。通知标明对象和变更属性。图中的 0° 与 30°
-              用来解释变换，通知本身不携带新角度、几何或画面。
+              助手通过 action_invoke 提交动作名和参数。AIChatBridge 调用
+              ActionManager::invokeActionByAI，再分派给原生处理器的 onEnterForAI。若返回 pending，仍需等待完成回执。
             </p>
-            <small>ModelOrientationWidgetHandler · ActorDB · DocumentChange · IDocumentReadView</small>
-          </article>
-          <article>
-            <h4>后端各自读取当前变换</h4>
             <p>
-              VTK 和 Filament 的适配器各自处理变更，读取当前实例并更新场景。Web 仅为浏览器示例。三路使用同一份 Vane
-              06 几何，颜色、时间间隔和先后顺序仅为讲解设计。
+              本例的操作入口包括 file.import、model.scale、model.rotate、camera.fitScene 和
+              model.translate。参数取自本次指令与执行记录，最终结果由实机预览核对。网页只定位已有实录。
             </p>
-            <small>ModelInstanceDBSync · FilamentModelInstanceDBSync</small>
-          </article>
-        </div>
-      </details>
-    </div>
-    <details class="stage-map" id="threading">
-      <summary>早期多线程渲染资料</summary>
-      <a class="inline-link" href="assets/media/multithreadrender.mp4">打开早期演示（MP4） →</a>
-    </details>
-  </div>
-</section>
-<section class="arch-evidence" id="history">
-        <span class="deep-link" id="transaction" aria-hidden="true"></span><span class="deep-link" id="feature-cases" aria-hidden="true"></span>
-        <div class="wrap">
-          <div class="section-title">
-            <h2>样件如何回到原盘位</h2>
-            <p>在编辑菜单触发 Undo 与 Redo。这里对照的是「创建模型」事务的前后状态。</p>
-          </div>
-          <div class="state-grid">
-            <figure class="state">
-              <h3><span class="num">01</span>导入后</h3>
-              <a class="app-image" href="assets/media/vane-06/edit-undo-menu.jpg" target="_blank" rel="noopener" aria-label="查看完整截图：Vane 06 在打印盘上，编辑菜单打开"><img src="assets/media/vane-06/edit-undo-menu.jpg" alt="Vane 06 在打印盘上，编辑菜单打开" width="1440" height="960" loading="lazy" decoding="async"></a>
-              <figcaption>打印盘显示 1 个模型。</figcaption>
-            </figure>
-            <figure class="state">
-              <h3><span class="num">02</span>撤销后</h3>
-              <a class="app-image" href="assets/media/vane-06/undo-empty.jpg" target="_blank" rel="noopener" aria-label="查看完整截图：撤销创建模型后的空打印盘"><img src="assets/media/vane-06/undo-empty.jpg" alt="撤销创建模型后的空打印盘" width="1440" height="960" loading="lazy" decoding="async"></a>
-              <figcaption>样件移除，打印盘为空。</figcaption>
-            </figure>
-            <figure class="state">
-              <h3><span class="num">03</span>重做后</h3>
-              <a class="app-image" href="assets/media/vane-06/redo-restored.jpg" target="_blank" rel="noopener" aria-label="查看完整截图：重做后同一旋叶样件回到打印盘"><img src="assets/media/vane-06/redo-restored.jpg" alt="重做后同一旋叶样件回到打印盘" width="1440" height="960" loading="lazy" decoding="async"></a>
-              <figcaption>同一模型回到原盘位。</figcaption>
-            </figure>
-          </div>
+          </details>
         </div>
       </section>
-<section class="system" id="mechanism">
-        <div class="wrap">
-          <div class="eyebrow">实现说明</div>
-          <h2>动作如何进入文档并更新视口</h2>
-          <p>应用动作 → 文档事务 → DBSync → 视口</p>
-          <div class="mechanism-grid">
-            <article class="mechanism">
-              <h3>应用动作</h3>
-              <p>菜单动作由交互层分派。编辑菜单的撤销、重做进入文档历史。</p>
-            </article>
-            <article class="mechanism">
-              <h3>文档与事务</h3>
-              <p>文档管理模型对象。创建模型写入事务，历史负责恢复前后状态。</p>
-            </article>
-            <article class="mechanism" id="backend">
-              <h3>DBSync</h3>
-              <p>应用的 DBSync 将对象变化同步给渲染后端。视口呈现盘位与几何。</p>
-            </article>
-            <article class="mechanism">
-              <h3>视口</h3>
-              <p>接收渲染帧并呈现模型和刀路。镜头操作改变观察方式。</p>
-            </article>
-          </div>
-          <a class="inline-link" href="cases.html#slice">回到「切当前盘」实机演示 →</a>
-        </div>
-      </section>
-<section class="section light" id="journal">
- <span class="deep-link" id="replay"></span>
- <div class="wrap">
-   <div class="section-title"><div class="eyebrow">Journal · 实机录屏</div>
-   <h2>从空盘录制，在独立实例复现</h2>
-   <p>记录 Cube Gears 的导入、视角操作、工艺选择和切片。用同一份 Journal 在空白实例回放，复现 0.16 mm 工艺和 210 层刀路。右侧保留原生回放面板。</p></div>
-   <div class="journal-pair">
-     <nav class="journal-cues" aria-label="Journal 对照步骤">
-       <a id="journal-camera" href="#journal-camera" data-journal-cue="5.7 2.15">拖动视角</a>
-       <a id="journal-profile" href="#journal-profile" data-journal-cue="8.8 3.48">层高 0.20 → 0.16 mm</a>
-       <a id="journal-result" href="#journal-result" data-journal-cue="32 23">210 层刀路</a>
-     </nav>
-     <div class="journal-players">
-       <figure>
-         <figcaption>录制</figcaption>
-         <video class="manual-demo-video" controls muted playsinline preload="none" poster="assets/motion/journal-cube-gears-record.jpg" src="assets/motion/journal-cube-gears-record.mp4" aria-label="Cube Gears Journal 录制"></video>
-       </figure>
-       <figure>
-         <figcaption>回放 · 原生控制面板</figcaption>
-         <video class="manual-demo-video" controls muted playsinline preload="none" poster="assets/motion/journal-cube-gears-replay.jpg" src="assets/motion/journal-cube-gears-replay.mp4" aria-label="Cube Gears Journal 回放，画面右侧有原生控制面板"></video>
-       </figure>
-     </div>
-   </div>
-   <p class="seven-more"><a class="btn" href="tutorials.html#journal-story">查看回放入口和控件 →</a></p>
- </div>
-</section>
-</main>
-    <footer class="foot">
-      <div class="wrap">
-        <p>© GeoPlatform</p>
+    </main>
+    <footer>
+      <div class="wrap row">
+        <b>© GeoPlatform</b>
         <nav aria-label="站点链接">
-          <a href="assets/media/vane-06/Vane-06.stl" download>下载样件 STL</a>
-          <a href="index.html#contact">联系合作</a>
+          <a href="assets/media/vane-06/Vane-06.stl" download>下载样件 STL</a><a href="index.html#contact">联系合作</a
+          ><a href="#main">回到总览 ↑</a>
         </nav>
       </div>
     </footer>
+    <dialog aria-label="查看实机原图">
+      <form method="dialog"><button>关闭原图 ×</button></form>
+      <img alt="" />
+    </dialog>
   </body>
 </html>

@@ -528,6 +528,11 @@
       }
     });
     resetScene();
+    // The overview uses the initial pose, independent of later interaction.
+    for (const [id, source] of [["solid", "web"], ["wire", "mesh"]]) {
+      const canvas = document.getElementById(id);
+      canvas.getContext("2d").drawImage(document.getElementById(source), 0, 0);
+    }
     route();
     turn.disabled = false;
     window.addEventListener("resize", route);
