@@ -4,53 +4,262 @@
     all = (s) => [...document.querySelectorAll(s)];
   const videos = all("video"),
     sections = all("main section");
-  function pauseAll() {
-    videos.forEach((v) => v.pause());
+  const desktop = matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const iPadDesktopMode = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  const suppressed = new WeakSet();
+  const blocked = new WeakSet();
+  const positions = new WeakMap();
+  const statuses = new WeakMap();
+  const header = $("header");
+  let owner;
+  let candidateTimer;
+  let focused = true;
+  let pageReady = false;
+  let autoplayDenied = false;
+
+  function showButton(v, label = "播放", message = "") {
+    const button = v.nextElementSibling;
+    button.hidden = false;
+    button.removeAttribute("aria-disabled");
+    button.querySelector(".launch-label").textContent = label;
+    statuses.get(v).textContent = message;
+    v.controls = false;
   }
-  window.addEventListener("pagehide", pauseAll);
-  window.addEventListener("blur", () => {
-    if (!document.fullscreenElement && !videos.some((v) => v.webkitDisplayingFullscreen)) pauseAll();
+  function unload(v) {
+    if (!v.hasAttribute("src")) return;
+    if (!positions.has(v) && !v.ended && v.currentTime > 0) positions.set(v, v.currentTime);
+    v.removeAttribute("src");
+    v.preload = "none";
+    v.load();
+  }
+  function stopOwner(release = false) {
+    if (!owner) return;
+    const { video, timeout, started, kind } = owner;
+    owner = undefined;
+    clearTimeout(timeout);
+    video.pause();
+    if (release || video.networkState === HTMLMediaElement.NETWORK_LOADING || !started) unload(video);
+    if (kind !== "manual" || !started || !video.hasAttribute("src")) showButton(video);
+    else statuses.get(video).textContent = "";
+  }
+  function stopOtherLoads(video) {
+    for (const v of videos) {
+      if (v === video || v.networkState !== HTMLMediaElement.NETWORK_LOADING) continue;
+      unload(v);
+      showButton(v);
+    }
+  }
+  function pauseAll() {
+    stopOwner();
+    videos.forEach((v) => { if (!v.paused) v.pause(); });
+    stopOtherLoads();
+    scheduleCandidate();
+  }
+  function isFullscreen(v) {
+    return v.webkitDisplayingFullscreen || document.fullscreenElement;
+  }
+  function visibleArea(r, top) {
+    return Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0))
+      * Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, top));
+  }
+  function canAutoPlay() {
+    return pageReady && focused && !autoplayDenied && document.visibilityState === "visible"
+      && desktop.matches && !iPadDesktopMode && !reducedMotion.matches && !$("dialog[open]");
+  }
+  function scheduleCandidate() {
+    clearTimeout(candidateTimer);
+    if (owner || !canAutoPlay()) return;
+    candidateTimer = setTimeout(() => {
+      if (owner || !canAutoPlay() || videos.some((v) => v.networkState === HTMLMediaElement.NETWORK_LOADING)) return;
+      const top = header.getBoundingClientRect().bottom;
+      let selected;
+      let largest = 0;
+      for (const v of videos) {
+        if (suppressed.has(v) || blocked.has(v) || v.ended || v.error) continue;
+        const bounds = v.getBoundingClientRect();
+        const visible = visibleArea(bounds, top);
+        if (visible > largest && visible >= bounds.width * bounds.height * 0.45) {
+          selected = v;
+          largest = visible;
+        }
+      }
+      if (selected) startPlayback(selected, "auto");
+    }, 320);
+  }
+  function checkViewport() {
+    if (owner && !isFullscreen(owner.video)
+      && !visibleArea(owner.video.getBoundingClientRect(), header.getBoundingClientRect().bottom)) stopOwner();
+    scheduleCandidate();
+  }
+  function assignSource(v, preview = false) {
+    if (!v.poster) v.poster = v.dataset.poster;
+    if (!v.hasAttribute("src")) {
+      v.preload = preview ? "auto" : "none";
+      v.src = v.dataset.src;
+    }
+  }
+  function failed(attempt, denied = false) {
+    if (owner !== attempt) return;
+    const { video, kind } = attempt;
+    if (kind === "auto") {
+      blocked.add(video);
+      if (denied) autoplayDenied = true;
+    }
+    stopOwner(true);
+    if (denied && kind === "auto") return;
+    showButton(video, "重试播放", "视频暂时无法播放，请重试。");
+  }
+  function checkReady(attempt) {
+    if (!attempt || owner !== attempt || attempt.started) return;
+    const { video, kind, target } = attempt;
+    if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA || video.seeking) return;
+    if (target !== undefined && Math.abs(video.currentTime - target) > 0.3) return;
+    if (kind !== "preview" && !attempt.playing) return;
+    if (kind === "auto" && (!canAutoPlay() || !visibleArea(video.getBoundingClientRect(), header.getBoundingClientRect().bottom))) {
+      stopOwner();
+      return;
+    }
+    attempt.started = true;
+    clearTimeout(attempt.timeout);
+    if (kind === "preview") {
+      showButton(video, "播放", "视频已定位，点击播放。");
+      return;
+    }
+    positions.delete(video);
+    const button = video.nextElementSibling;
+    const hadFocus = button === document.activeElement;
+    button.hidden = true;
+    button.removeAttribute("aria-disabled");
+    button.querySelector("img")?.remove();
+    statuses.get(video).textContent = "";
+    video.controls = true;
+    if (hadFocus && kind === "manual") video.focus({ preventScroll: true });
+  }
+  function startPlayback(video, kind) {
+    if (kind === "manual" && owner?.video === video && owner.kind === "manual") return;
+    clearTimeout(candidateTimer);
+    if (owner?.video === video) clearTimeout(owner.timeout);
+    else stopOwner();
+    stopOtherLoads(video);
+    if (video.error) unload(video);
+    const target = positions.get(video);
+    const attempt = { video, kind, target };
+    owner = attempt;
+    if (kind === "auto") video.muted = true;
+    else suppressed.add(video);
+    const label = target === undefined ? "正在加载视频…" : "正在定位视频…";
+    showButton(video, label, label);
+    if (kind === "manual") video.nextElementSibling.setAttribute("aria-disabled", "true");
+    attempt.timeout = setTimeout(() => failed(attempt), kind === "auto" ? 8000 : 18000);
+    assignSource(video, kind === "preview");
+    // The media element accepts a start position before metadata. Keep play() inside
+    // the click handler so Safari still sees the trusted gesture.
+    if (target !== undefined && Math.abs(video.currentTime - target) > 0.01) video.currentTime = target;
+    if (kind === "preview") checkReady(attempt);
+    else video.play().catch((error) => failed(attempt, error.name === "NotAllowedError"));
+  }
+
+  addEventListener("load", () => {
+    pageReady = true;
+    scheduleCandidate();
+  }, { once: true });
+  addEventListener("pagehide", () => {
+    pageReady = false;
+    pauseAll();
+  });
+  addEventListener("pageshow", () => {
+    pageReady = document.readyState === "complete";
+    scheduleCandidate();
+  });
+  addEventListener("blur", () => {
+    focused = false;
+    if (!videos.some(isFullscreen)) pauseAll();
+  });
+  addEventListener("focus", () => {
+    focused = true;
+    scheduleCandidate();
   });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) pauseAll();
+    else scheduleCandidate();
   });
-  const observer = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries)
-      if (!isIntersecting && !target.webkitDisplayingFullscreen && !document.fullscreenElement) target.pause();
-  });
-  videos.forEach((v) => {
-    observer.observe(v);
-    const launch = v.nextElementSibling;
-    v.controls = false;
-    launch.onclick = () => {
-      launch.hidden = true;
-      launch.querySelector("img")?.remove();
-      v.controls = true;
-      v.focus({ preventScroll: true });
-      v.play().catch(() => {
-        if (v.error) {
-          launch.hidden = false;
-          launch.querySelector(".launch-label").textContent = "无法解码，请用支持 H.264 的浏览器打开";
-        }
-      });
-    };
-    v.addEventListener("ended", () => {
-      launch.hidden = false;
-      v.controls = false;
-      launch.querySelector(".launch-label").textContent = "重播";
+  function environmentChange() {
+    if (owner?.kind === "auto" && !canAutoPlay()) stopOwner();
+    checkViewport();
+  }
+  desktop.addEventListener("change", environmentChange);
+  reducedMotion.addEventListener("change", environmentChange);
+  const inViewport = new IntersectionObserver(checkViewport);
+  const nearViewport = new IntersectionObserver((entries, observer) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      if (!target.poster) target.poster = target.dataset.poster;
+      observer.unobserve(target);
+    }
+  }, { rootMargin: "240px 0px" });
+  for (const v of videos) {
+    const button = v.nextElementSibling;
+    const status = document.createElement("span");
+    status.className = "media-status";
+    status.setAttribute("role", "status");
+    v.parentElement.append(status);
+    statuses.set(v, status);
+    showButton(v);
+    button.onclick = () => startPlayback(v, "manual");
+    inViewport.observe(v);
+    nearViewport.observe(v);
+    v.addEventListener("loadedmetadata", () => {
+      if (owner?.video !== v || owner.target === undefined) return;
+      if (Math.abs(v.currentTime - owner.target) > 0.08) v.currentTime = owner.target;
     });
-  });
-  addEventListener(
-    "scroll",
-    () => {
-      for (const v of videos) {
-        if (v.paused || v.webkitDisplayingFullscreen || document.fullscreenElement) continue;
-        const rect = v.getBoundingClientRect();
-        if (rect.top >= innerHeight || rect.bottom <= $("header").offsetHeight) v.pause();
+    for (const event of ["seeked", "loadeddata", "playing"]) {
+      v.addEventListener(event, () => {
+        if (owner?.video !== v) return;
+        if (event === "playing") {
+          owner.playing = true;
+          statuses.get(v).textContent = "";
+        }
+        checkReady(owner);
+      });
+    }
+    v.addEventListener("play", () => {
+      if (v.paused || owner?.video === v) return;
+      // Native controls can start a previously opened video without the overlay.
+      stopOwner();
+      stopOtherLoads(v);
+      suppressed.add(v);
+      owner = { video: v, kind: "manual", started: true };
+    });
+    function takeNativeControl(e) {
+      if (e.isTrusted && owner?.video === v && owner.kind === "auto" && owner.started) {
+        owner.kind = "manual";
+        suppressed.add(v);
       }
-    },
-    { passive: true },
-  );
+    }
+    v.addEventListener("pointerdown", takeNativeControl);
+    v.addEventListener("keydown", takeNativeControl);
+    v.addEventListener("pause", () => {
+      if (owner?.video !== v || !v.paused || owner.kind === "preview" || !owner.started) return;
+      suppressed.add(v);
+      owner = undefined;
+      statuses.get(v).textContent = "";
+    });
+    v.addEventListener("waiting", () => {
+      if (owner?.video === v && owner.started) statuses.get(v).textContent = "正在缓冲视频…";
+    });
+    v.addEventListener("error", () => {
+      if (owner?.video === v && v.error) failed(owner);
+    });
+    v.addEventListener("ended", () => {
+      if (owner?.video === v) stopOwner();
+      positions.delete(v);
+      showButton(v, "重播");
+    });
+    for (const event of ["suspend", "canplaythrough"]) v.addEventListener(event, scheduleCandidate);
+  }
+  addEventListener("scroll", checkViewport, { passive: true });
+  addEventListener("resize", checkViewport);
   const menu = $("#menu"),
     nav = $("#nav");
   function closeMenu() {
@@ -124,6 +333,7 @@
   modal.onclick = (e) => {
     if (e.target === modal) modal.close();
   };
+  modal.addEventListener("close", scheduleCandidate);
   function select(selector, b) {
     all(selector).forEach((n) => n.setAttribute("aria-pressed", String(n === b)));
   }
@@ -137,40 +347,26 @@
   }
   all("[data-role]").forEach((b) => (b.onclick = () => route(b)));
   route($("[data-role]"));
-  // Show the approved source frame while the paused player seeks.
+  // Journal stills are previews. Request the matching video only when that side plays.
   const stills = JSON.parse(document.getElementById("cue-frames").textContent);
-  function seek(v, t) {
-    v.pause();
-    if (v.closest("#journal")) {
-      const button = v.nextElementSibling;
-      let freeze = button.querySelector("img");
-      if (!freeze) {
-        freeze = document.createElement("img");
-        freeze.alt = "";
-        button.prepend(freeze);
-      }
-      freeze.src = stills[v.id][String(t)];
+  function previewCue(v, t) {
+    suppressed.add(v);
+    positions.set(v, t);
+    const button = v.nextElementSibling;
+    let freeze = button.querySelector("img");
+    if (!freeze) {
+      freeze = document.createElement("img");
+      freeze.alt = "";
+      button.prepend(freeze);
     }
-    v.controls = false;
-    v.nextElementSibling.hidden = false;
-    v.nextElementSibling.querySelector(".launch-label").textContent = "播放";
-    if (v.onloadedmetadata) v.onloadedmetadata = null;
-    if (v.readyState >= 1) {
-      v.currentTime = t;
-      return;
-    }
-    v.onloadedmetadata = () => {
-      v.currentTime = t;
-      v.onloadedmetadata = null;
-    };
-    v.preload = "auto";
-    v.load();
+    freeze.src = stills[v.id][String(t)];
+    showButton(v);
   }
   function cue(b) {
     pauseAll();
     select("[data-pair]", b);
     const times = b.dataset.pair.split(" ").map(Number);
-    [$("#record"), $("#replay")].forEach((v, i) => seek(v, times[i]));
+    [$("#record"), $("#replay")].forEach((v, i) => previewCue(v, times[i]));
     $("#cueState").textContent = [
       "观察模型导入后，两边视角如何转动。",
       "对照工艺选择，层高从 0.20 mm 调至 0.16 mm。",
@@ -187,14 +383,16 @@
   all("[data-step]").forEach(
     (b) =>
       (b.onclick = () => {
-        pauseAll();
+        const v = $("#ai");
+        if (owner?.video !== v || owner.kind !== "preview") pauseAll();
         select("[data-step]", b);
-        seek($("#ai"), Number(b.dataset.step));
+        positions.set(v, Number(b.dataset.step));
+        startPlayback(v, "preview");
         $("#aiState").textContent =
           b.dataset.step === "14.8"
             ? "三项操作在同一段快速完成。请查看助手面板中的执行清单。"
-            : "已定位到「" + b.querySelector("b").textContent + "」的实录画面，点击播放可继续。";
-        if ($("#ai").getBoundingClientRect().top < 60) $("#ai").scrollIntoView({ block: "start" });
+            : "所选步骤为「" + b.querySelector("b").textContent + "」，可点击播放实录。";
+        if (v.getBoundingClientRect().top < 60) v.scrollIntoView({ block: "start" });
       }),
   );
   const tabs = all(".j-tabs [role=tab]");
@@ -243,8 +441,8 @@
   function lessonCue(b) {
     pauseAll();
     select("[data-course]", b);
-    seek($("#lesson"), Number(b.dataset.course));
-    $("#lesson-status").textContent = "已定位到 " + b.querySelector("time").textContent + "，点播放继续观看。";
+    previewCue($("#lesson"), Number(b.dataset.course));
+    $("#lesson-status").textContent = "预览 " + b.querySelector("time").textContent + " 的画面，点击播放对应实录。";
   }
   all("[data-course]").forEach(
     (b) =>

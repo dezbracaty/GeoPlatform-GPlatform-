@@ -10,9 +10,9 @@
     <title>平台架构 · GeoPlatform</title>
     <link rel="icon" href="assets/brand/desktop-mark.png" />
     <link rel="stylesheet" href="transform.css?v=vane-1" />
-    <link rel="stylesheet" href="architecture.css?v=journal-1" />
+    <link rel="stylesheet" href="architecture.css?v=video-1" />
     <script defer src="transform.js?v=vane-2"></script>
-    <script defer src="architecture.js?v=journal-1"></script>
+    <script defer src="architecture.js?v=video-1"></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -294,7 +294,7 @@
             </div>
             <figure>
               <button type="button" class="zoom" aria-label="放大创建模型后打开编辑菜单">
-                <img src="assets/media/vane-06/edit-undo-menu.jpg" alt="创建模型后打开编辑菜单" id="plate" /><span
+                <img src="assets/media/vane-06/edit-undo-menu.jpg" width="1440" height="960" loading="lazy" decoding="async" alt="创建模型后打开编辑菜单" id="plate" /><span
                   ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v6m10-6h6v6M4 14v6h6m10-6v6h-6" /></svg
                 ></span>
               </button>
@@ -383,7 +383,7 @@
                 ><button id="journal-profile" data-pair="7.48 4.22" aria-pressed="false">调整层高</button
                 ><button id="journal-result" data-pair="17.95 16.9" aria-pressed="false">核对层位</button>
               </div>
-              <small>选步骤只定位，点播放才开始</small>
+              <small>选步骤预览，点播放看实录</small>
             </div>
             <div class="pair">
               <figure>
@@ -391,20 +391,20 @@
                 <div class="film">
                   <video
                     id="record"
-                    controls
                     playsinline
                     muted
                     preload="none"
-                    poster="assets/motion/arch-record.jpg"
-                    src="assets/motion/arch-journal-firehorse-record.mp4"
+                    data-poster="assets/motion/arch-record.jpg"
+                    data-src="assets/motion/arch-journal-firehorse-record.mp4"
                     aria-label="录制 Firehorse 操作"
                   ></video
-                  ><button class="launch" aria-label="播放录制实录">
+                  ><button type="button" class="launch" aria-label="播放录制实录" hidden>
                     <span
                       ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l14 9L6 21Z" /></svg
                       ><span class="launch-label">播放</span></span
                     >
                   </button>
+                  <noscript><a href="assets/motion/arch-journal-firehorse-record.mp4">打开录制实录</a></noscript>
                 </div>
               </figure>
               <figure>
@@ -412,20 +412,20 @@
                 <div class="film">
                   <video
                     id="replay"
-                    controls
                     playsinline
                     muted
                     preload="none"
-                    poster="assets/motion/arch-replay.jpg"
-                    src="assets/motion/arch-journal-firehorse-replay.mp4"
+                    data-poster="assets/motion/arch-replay.jpg"
+                    data-src="assets/motion/arch-journal-firehorse-replay.mp4"
                     aria-label="回放操作与原生面板"
                   ></video
-                  ><button class="launch" aria-label="播放回放实录">
+                  ><button type="button" class="launch" aria-label="播放回放实录" hidden>
                     <span
                       ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l14 9L6 21Z" /></svg
                       ><span class="launch-label">播放</span></span
                     >
                   </button>
+                  <noscript><a href="assets/motion/arch-journal-firehorse-replay.mp4">打开回放实录</a></noscript>
                 </div>
               </figure>
             </div>
@@ -580,20 +580,20 @@
                 <div class="film">
                   <video
                     id="lesson"
-                    controls
                     playsinline
                     muted
                     preload="none"
-                    poster="assets/motion/arch-native-camera-course.jpg"
-                    src="assets/motion/native-camera-course.mp4"
+                    data-poster="assets/motion/arch-native-camera-course.jpg"
+                    data-src="assets/motion/native-camera-course.mp4"
                     aria-label="多角度查看模型，GeoPlatform 原生教程完整实录"
                   ></video
-                  ><button class="launch" aria-label="播放多角度查看模型教程实录">
+                  ><button type="button" class="launch" aria-label="播放多角度查看模型教程实录" hidden>
                     <span
                       ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l14 9L6 21Z" /></svg
                       ><span class="launch-label">播放</span></span
                     >
                   </button>
+                  <noscript><a href="assets/motion/native-camera-course.mp4">打开教程实录</a></noscript>
                 </div>
                 <figcaption class="row"><b>GeoPlatform 0.0.7 · 原生课程实录</b><span>约 25 秒</span></figcaption>
               </figure>
@@ -616,7 +616,7 @@
                     ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
                   </button>
                 </div>
-                <p class="j-note" id="lesson-status" role="status">选择步骤只定位画面，点击播放才开始。</p>
+                <p class="j-note" id="lesson-status" role="status">选择步骤可预览对应画面，点击播放实录。</p>
               </div>
             </div>
             <details>
@@ -673,7 +673,7 @@
           <div class="pair viewports">
             <figure>
               <button type="button" class="zoom" aria-label="放大准备视口实机画面">
-                <img src="assets/motion/arch-ready-start.jpg" alt="准备视口实机画面" id="readyView" /><span
+                <img src="assets/motion/arch-ready-start.jpg" width="1050" height="700" loading="lazy" decoding="async" alt="准备视口实机画面" id="readyView" /><span
                   ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v6m10-6h6v6M4 14v6h6m10-6v6h-6" /></svg
                 ></span>
               </button>
@@ -681,7 +681,7 @@
             </figure>
             <figure>
               <button type="button" class="zoom" aria-label="放大真实渲染视口实机画面">
-                <img src="assets/motion/arch-render-start.jpg" alt="真实渲染视口实机画面" id="realView" /><span
+                <img src="assets/motion/arch-render-start.jpg" width="1050" height="700" loading="lazy" decoding="async" alt="真实渲染视口实机画面" id="realView" /><span
                   ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v6m10-6h6v6M4 14v6h6m10-6v6h-6" /></svg
                 ></span>
               </button>
@@ -722,20 +722,20 @@
               <div class="film">
                 <video
                   id="ai"
-                  controls
                   playsinline
                   muted
                   preload="none"
-                  poster="assets/motion/arch-ai.jpg"
-                  src="assets/motion/arch-firehorse-ai-six-actions.mp4"
+                  data-poster="assets/motion/arch-ai.jpg"
+                  data-src="assets/motion/arch-firehorse-ai-six-actions.mp4"
                   aria-label="AI 操作程序的六项真实动作"
                 ></video
-                ><button class="launch" aria-label="播放AI 操作实录">
+                ><button type="button" class="launch" aria-label="播放AI 操作实录" hidden>
                   <span
                     ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l14 9L6 21Z" /></svg
                     ><span class="launch-label">播放</span></span
                   >
                 </button>
+                <noscript><a href="assets/motion/arch-firehorse-ai-six-actions.mp4">打开 AI 操作实录</a></noscript>
               </div>
               <figcaption class="row"><b>GeoPlatform 0.0.7 · 实机录屏</b><span>点击播放</span></figcaption>
             </figure>

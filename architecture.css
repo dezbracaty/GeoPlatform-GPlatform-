@@ -543,6 +543,7 @@ dialog button {
 }
 .zoom img {
   width: 100%;
+  height: auto;
 }
 .zoom span {
   position: absolute;
@@ -1679,6 +1680,15 @@ footer a {
 }
 #journal .launch > span {
   position: relative;
+}
+
+.media-status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .legacy-anchor {
