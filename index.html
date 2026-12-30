@@ -8,7 +8,7 @@
     <title>首页 · GeoPlatform</title>
     <link rel="icon" href="assets/brand/desktop-mark.png">
     <link rel="stylesheet" href="styles.css?v=vane-06">
-    <link rel="stylesheet" href="motion.css?v=firehorse-hero-1">
+    <link rel="stylesheet" href="motion.css?v=home-demos-3">
     <script src="motion.js?v=journal-firehorse-1" defer></script>
   </head>
   <body>
@@ -32,6 +32,9 @@
             <div class="eyebrow">GeoPlatform 桌面端</div>
             <h1><span>面向专业 3D 应用的</span><span>桌面软件平台</span></h1>
             <p class="lede">在一个 3D 打印工作区里，从模型准备走到切片，再逐层检查生成的刀路。</p>
+            <span class="deep-link" id="workspace" aria-hidden="true"></span>
+            <span class="deep-link" id="architecture" aria-hidden="true"></span>
+            <span class="deep-link" id="features" aria-hidden="true"></span>
             <div class="actions"><a class="btn" href="#demo">查看实机演示 <span aria-hidden="true">↓</span></a><a class="btn secondary" href="features.html">了解平台架构 <span aria-hidden="true">↗</span></a>
             </div>
           </div>
@@ -54,16 +57,49 @@
               <div class="eyebrow">GeoPlatform 0.0.7 实拍</div>
               <h2>选择一个演示</h2>
             </div>
-            <p>录制与回放、AI 操作由你点击播放。其他演示在进入视野时静音播放。</p>
+            <p>AI 与录制回放需点击播放。教程进入视野时静音播放。</p>
           </div>
           <div data-tabset>
             <div class="tabs" role="tablist" aria-label="实机演示主题">
-<button class="tab" id="demo-journal-tab" type="button" role="tab" aria-controls="demo-journal" aria-selected="true">录制与回放</button>
-<button class="tab" id="demo-isolate-tab" type="button" role="tab" aria-controls="demo-isolate" aria-selected="false" tabindex="-1">数据与渲染隔离</button>
-<button class="tab" id="demo-lesson-tab" type="button" role="tab" aria-controls="demo-lesson" aria-selected="false" tabindex="-1">教程演示</button>
-<button class="tab" id="demo-ai-tab" type="button" role="tab" aria-controls="demo-ai" aria-selected="false" tabindex="-1">AI 操作</button>
-</div>
-            <div class="demo-panel motion-tile journal-demo" role="tabpanel" id="demo-journal" aria-labelledby="demo-journal-tab">
+              <button class="tab" id="demo-ai-tab" type="button" role="tab" aria-controls="demo-ai" aria-selected="true">AI 操作演示</button>
+              <button class="tab" id="demo-lesson-tab" type="button" role="tab" aria-controls="demo-lesson" aria-selected="false" tabindex="-1">教程演示</button>
+              <button class="tab" id="demo-journal-tab" type="button" role="tab" aria-controls="demo-journal" aria-selected="false" tabindex="-1">录制与回放</button>
+            </div>
+            <div class="demo-panel motion-tile" role="tabpanel" id="demo-ai" aria-labelledby="demo-ai-tab">
+              <div class="demo-frame">
+                <figure class="manual-demo">
+                  <video class="manual-demo-video" controls muted playsinline preload="none" poster="assets/motion/firehorse-assistant.jpg" src="assets/motion/firehorse-assistant.mp4" aria-label="AI 导入 Firehorse、等比缩放至 50% 并生成 327 层刀路"></video>
+                  <figcaption class="motion-caption">实机录屏 · 指令、AI 执行、原生读数核对。本地路径已遮盖。</figcaption>
+                </figure>
+              </div>
+              <div class="demo-copy">
+                <span class="label live">实机录屏</span>
+                <h3>用 AI 从 Firehorse 模型走到刀路</h3>
+                <p>AI 导入模型、统一缩放至原始尺寸的 50%，沿用已配置的 AD5X 与 PLA，切出 327 层刀路。</p>
+                <a class="btn" href="features.html#ai-example">查看执行与预设读数 →</a>
+              </div>
+            </div>
+            <div class="demo-panel motion-tile" role="tabpanel" id="demo-lesson" aria-labelledby="demo-lesson-tab" hidden>
+              <div class="demo-frame"><figure class="motion-player">
+      <div class="motion-frame">
+        <video muted playsinline loop preload="none" poster="assets/motion/native-guide-full.jpg" data-src="assets/motion/native-guide-full.mp4" aria-label="教程目录中的认识切片设置"></video>
+        <img class="motion-poster" src="assets/motion/native-guide-full.jpg" loading="lazy" decoding="async" alt="">
+      </div>
+      <div class="motion-toolbar">
+        <button class="motion-toggle" type="button" aria-label="播放或暂停：教程目录中的认识切片设置">播放</button>
+        <span class="motion-state">静音 · 进入视野播放</span>
+        <a class="inline-link" href="assets/motion/native-guide-full.mp4">打开完整 MP4 ↗</a>
+      </div>
+      <figcaption class="motion-caption">真实教程目录与连续执行片段。点击「认识切片设置」一行的「播放演示」后，程序自动开始。</figcaption>
+    </figure></div>
+              <div class="demo-copy">
+                <span class="label">实机录屏</span>
+                <h3>从教程目录启动原生演示</h3>
+                <p>点击「认识切片设置」的播放入口，看程序自动开始操作。</p>
+                <a class="btn" href="tutorials.html#native-guide">查看原生教程与网页第一课 →</a>
+              </div>
+            </div>
+            <div class="demo-panel motion-tile journal-demo" role="tabpanel" id="demo-journal" aria-labelledby="demo-journal-tab" hidden>
               <div class="demo-copy">
                 <span class="label">实机录屏</span>
                 <h3>同一个 Cube Gears，录制与回放</h3>
@@ -88,60 +124,6 @@
                 </div>
               </div>
             </div>
-            <div class="demo-panel motion-tile" role="tabpanel" id="demo-isolate" aria-labelledby="demo-isolate-tab" hidden>
-              <div class="demo-frame"><figure class="motion-player architecture-film">
-      <div class="motion-frame">
-        <video muted playsinline loop preload="none" poster="assets/motion/document-two-views.jpg" data-src="assets/motion/document-two-views.mp4" aria-label="准备与真实渲染切换、模型移动和撤销"></video>
-        <img class="motion-poster" src="assets/motion/document-two-views.jpg" loading="lazy" decoding="async" alt="">
-      </div>
-      <div class="motion-toolbar">
-        <button class="motion-toggle" type="button" aria-label="播放或暂停：准备与真实渲染切换、模型移动和撤销">播放</button>
-        <span class="motion-state">静音 · 进入视野播放</span>
-        <a class="inline-link" href="assets/motion/document-two-views.mp4">打开完整 MP4 ↗</a>
-      </div>
-      <figcaption class="motion-caption">同一文档连续切换视图。真渲染展示视口，世界坐标在准备页读取。</figcaption>
-    </figure></div>
-              <div class="demo-copy">
-                <span class="label">实机录屏</span>
-                <h3>同一文档的准备与真实渲染</h3>
-                <p>只转镜头时核对世界坐标。移动样件后在两个视图中核对位置，再撤销。</p>
-                <a class="btn" href="features.html#isolation">查看读数与同步关系 →</a>
-              </div>
-            </div>
-            <div class="demo-panel motion-tile" role="tabpanel" id="demo-lesson" aria-labelledby="demo-lesson-tab" hidden>
-              <div class="demo-frame"><figure class="motion-player">
-      <div class="motion-frame">
-        <video muted playsinline loop preload="none" poster="assets/motion/native-guide-full.jpg" data-src="assets/motion/native-guide-full.mp4" aria-label="教程目录中的认识切片设置"></video>
-        <img class="motion-poster" src="assets/motion/native-guide-full.jpg" loading="lazy" decoding="async" alt="">
-      </div>
-      <div class="motion-toolbar">
-        <button class="motion-toggle" type="button" aria-label="播放或暂停：教程目录中的认识切片设置">播放</button>
-        <span class="motion-state">静音 · 进入视野播放</span>
-        <a class="inline-link" href="assets/motion/native-guide-full.mp4">打开完整 MP4 ↗</a>
-      </div>
-      <figcaption class="motion-caption">真实教程目录与连续执行片段。点击「认识切片设置」一行的「播放演示」后，程序自动开始。</figcaption>
-    </figure></div>
-              <div class="demo-copy">
-                <span class="label">实机录屏</span>
-                <h3>从教程目录启动原生演示</h3>
-                <p>点击「认识切片设置」的播放入口，看程序自动开始操作。</p>
-                <a class="btn" href="tutorials.html#native-guide">查看原生教程与网页第一课 →</a>
-              </div>
-            </div>
-            <div class="demo-panel motion-tile" role="tabpanel" id="demo-ai" aria-labelledby="demo-ai-tab" hidden>
-              <div class="demo-frame">
-                <figure class="manual-demo">
-                  <video class="manual-demo-video" controls muted playsinline preload="none" poster="assets/motion/firehorse-assistant.jpg" src="assets/motion/firehorse-assistant.mp4" aria-label="AI 导入 Firehorse、等比缩放至 50% 并生成 327 层刀路"></video>
-                  <figcaption class="motion-caption">实机录屏 · 指令、AI 执行、原生读数核对。本地路径已遮盖。</figcaption>
-                </figure>
-              </div>
-              <div class="demo-copy">
-                <span class="label live">实机录屏</span>
-                <h3>用 AI 从 Firehorse 模型走到刀路</h3>
-                <p>AI 导入模型、统一缩放至原始尺寸的 50%，沿用已配置的 AD5X 与 PLA，切出 327 层刀路。</p>
-                <a class="btn" href="features.html#ai-example">查看执行与预设读数 →</a>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -154,27 +136,6 @@
             <a class="evidence-card" href="cases.html#inspect">
             <div><h3>检查单层走线</h3><p>把范围收至第 40 层，查看截面轮廓与填充。</p><span class="inline-link">查看刀路检查 →</span>
             </div><img src="assets/media/vane-06/layer-40.jpg" alt="旋叶样件第 40 层的刀路" width="1440" height="960" loading="lazy"></a>
-          </div>
-        </div>
-      </section>
-      <section class="section arch-teaser" id="workspace">
-        <span class="deep-link" id="architecture" aria-hidden="true"></span><span class="deep-link" id="features" aria-hidden="true"></span>
-        <div class="wrap split">
-          <div>
-            <div class="eyebrow">平台架构</div>
-            <h2>一次编辑，工作区如何恢复</h2>
-            <p>撤销导入时，样件离开打印盘；重做时，样件回到原盘位。沿这次操作了解文档事务、视图同步和 Journal。</p>
-            <a class="inline-link" href="features.html#history">查看实机前后状态与技术说明 <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="compare">
-            <figure>
-              <a class="app-image" href="assets/media/vane-06/undo-empty.jpg" target="_blank" rel="noopener" aria-label="查看完整截图：撤销创建模型后打印盘为空"><img src="assets/media/vane-06/undo-empty.jpg" alt="撤销创建模型后打印盘为空" width="1440" height="960" loading="lazy" decoding="async"></a>
-              <figcaption>撤销 · 打印盘清空</figcaption>
-            </figure>
-            <figure>
-              <a class="app-image" href="assets/media/vane-06/redo-restored.jpg" target="_blank" rel="noopener" aria-label="查看完整截图：重做创建模型后旋叶样件恢复"><img src="assets/media/vane-06/redo-restored.jpg" alt="重做创建模型后旋叶样件恢复" width="1440" height="960" loading="lazy" decoding="async"></a>
-              <figcaption>重做 · 样件恢复</figcaption>
-            </figure>
           </div>
         </div>
       </section>
