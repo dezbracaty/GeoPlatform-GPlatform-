@@ -8,7 +8,7 @@
     <title>首页 · GeoPlatform</title>
     <link rel="icon" href="assets/brand/desktop-mark.png">
     <link rel="stylesheet" href="styles.css?v=vane-06">
-    <link rel="stylesheet" href="motion.css?v=journal-firehorse-1">
+    <link rel="stylesheet" href="motion.css?v=firehorse-hero-1">
     <script src="motion.js?v=journal-firehorse-1" defer></script>
   </head>
   <body>
@@ -35,31 +35,15 @@
             <div class="actions"><a class="btn" href="#demo">查看实机演示 <span aria-hidden="true">↓</span></a><a class="btn secondary" href="features.html">了解平台架构 <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <figure class="app-stage">
-            <a class="app-image" href="assets/media/vane-06/preview-76.jpg" target="_blank" rel="noopener" aria-label="查看完整截图：GeoPlatform 0.0.7 中 Vane 06 的 76 层刀路与线型面板"><img src="assets/media/vane-06/preview-76.jpg" alt="GeoPlatform 0.0.7 中 Vane 06 的 76 层刀路与线型面板" width="1440" height="960" fetchpriority="high" decoding="async"></a>
-            <figcaption class="caption"><span>实机全窗 · Vane 06 · 第 1–76 层</span><a class="inline-link" href="assets/media/vane-06/preview-76.jpg" target="_blank" rel="noopener">查看截图 ↗</a>
+          <figure class="app-stage hero-demo" id="demo">
+            <video class="manual-demo-video" controls muted playsinline preload="none"
+              poster="assets/motion/firehorse-hero.jpg" src="assets/motion/firehorse-hero.mp4"
+              aria-label="Firehorse 的真实渲染、切片与刀路预览"></video>
+            <figcaption class="caption">
+              <span>Firehorse · 实机录屏</span>
+              <a class="inline-link" href="cases.html#slice">查看完整工作流 →</a>
             </figcaption>
           </figure>
-        </div>
-      </section>
-      <section class="section home-clip" id="demo">
-        <div class="wrap">
-          <div class="split">
-            <div>
-              <div class="eyebrow">3D 打印工作流</div>
-              <h2>从模型到可检查的刀路</h2>
-              <p>以原创旋叶样件 Vane 06 为例。切当前盘后，GeoPlatform 打开预览，可按层检查外墙、填充等线型。</p>
-              <a class="inline-link" href="cases.html">查看完整工作流 <span aria-hidden="true">→</span></a>
-            </div>
-            <figure class="motion-player">
-              <div class="motion-frame">
-                <video muted playsinline loop preload="none" poster="assets/motion/slice-and-layers.jpg" data-src="assets/motion/slice-and-layers.mp4" aria-label="切片当前盘并检查层位"></video>
-                <img class="motion-poster" src="assets/motion/slice-and-layers.jpg" loading="lazy" decoding="async" alt="">
-              </div>
-              <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：切片当前盘">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link" href="assets/motion/slice-and-layers.mp4">打开 MP4 ↗</a></div>
-              <figcaption class="motion-caption">切片完成后原速拖动层位滑块，观察刀路随层位变化。</figcaption>
-            </figure>
-          </div>
         </div>
       </section>
       <section class="showcase" id="showcase">
