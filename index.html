@@ -8,8 +8,8 @@
     <title>首页 · GeoPlatform</title>
     <link rel="icon" href="assets/brand/desktop-mark.png">
     <link rel="stylesheet" href="styles.css?v=vane-06">
-    <link rel="stylesheet" href="motion.css?v=seven-1">
-    <script src="motion.js?v=seven-1" defer></script>
+    <link rel="stylesheet" href="motion.css?v=journal-firehorse-1">
+    <script src="motion.js?v=journal-firehorse-1" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -70,7 +70,7 @@
               <div class="eyebrow">GeoPlatform 0.0.7 实拍</div>
               <h2>选择一个演示</h2>
             </div>
-            <p>可见的视频静音起播。切换主题或离开画面时，上一条会暂停。</p>
+            <p>录制与回放、AI 操作由你点击播放。其他演示在进入视野时静音播放。</p>
           </div>
           <div data-tabset>
             <div class="tabs" role="tablist" aria-label="实机演示主题">
@@ -79,24 +79,29 @@
 <button class="tab" id="demo-lesson-tab" type="button" role="tab" aria-controls="demo-lesson" aria-selected="false" tabindex="-1">教程演示</button>
 <button class="tab" id="demo-ai-tab" type="button" role="tab" aria-controls="demo-ai" aria-selected="false" tabindex="-1">AI 操作</button>
 </div>
-            <div class="demo-panel motion-tile" role="tabpanel" id="demo-journal" aria-labelledby="demo-journal-tab">
-              <div class="demo-frame"><figure class="motion-player journal-film">
-      <div class="motion-frame">
-        <video muted playsinline loop preload="none" poster="assets/motion/journal-compare.jpg" data-src="assets/motion/journal-compare.mp4" data-mobile-src="assets/motion/journal-compare-390.mp4" data-mobile-poster="assets/motion/journal-compare-390.jpg" aria-label="Journal 录制与回放对照"></video>
-        <picture><source media="(max-width:570px)" srcset="assets/motion/journal-compare-390.jpg"><img class="motion-poster" src="assets/motion/journal-compare.jpg" loading="lazy" decoding="async" alt=""></picture>
-      </div>
-      <div class="motion-toolbar">
-        <button class="motion-toggle" type="button" aria-label="播放或暂停：Journal 录制与回放对照">播放</button>
-        <span class="motion-state">静音 · 进入视野播放</span>
-        <a class="inline-link" href="assets/motion/journal-compare.mp4">打开完整 MP4 ↗</a>
-      </div>
-      <figcaption class="motion-caption">两段真实录屏在拖动开始处对齐。窄屏播放回放侧放大版，完整 MP4 保留左右对照。</figcaption>
-    </figure></div>
+            <div class="demo-panel motion-tile journal-demo" role="tabpanel" id="demo-journal" aria-labelledby="demo-journal-tab">
               <div class="demo-copy">
                 <span class="label">实机录屏</span>
-                <h3>同一拖动，录制与回放</h3>
-                <p>左侧录制把样件沿 X 轴移动，右侧用同一份 Journal 回放。两边最终读数均为 X 142.53 mm。</p>
+                <h3>同一个 Cube Gears，录制与回放</h3>
+                <p>拖动视角、选择 0.16 mm 工艺并切当前盘。独立回放用同一份行为文件复现操作，两边都生成 210 层刀路。</p>
                 <a class="btn" href="tutorials.html#journal-story">查看回放控件与入口 →</a>
+              </div>
+              <div class="journal-pair">
+                <nav class="journal-cues" aria-label="Journal 对照步骤">
+                  <a id="journal-camera" href="#journal-camera" data-journal-cue="5.7 2.15">拖动视角</a>
+                  <a id="journal-profile" href="#journal-profile" data-journal-cue="8.8 3.48">层高 0.20 → 0.16 mm</a>
+                  <a id="journal-result" href="#journal-result" data-journal-cue="32 23">210 层刀路</a>
+                </nav>
+                <div class="journal-players">
+                  <figure>
+                    <figcaption>录制</figcaption>
+                    <video class="manual-demo-video" controls muted playsinline preload="none" poster="assets/motion/journal-cube-gears-record.jpg" src="assets/motion/journal-cube-gears-record.mp4" aria-label="Cube Gears Journal 录制"></video>
+                  </figure>
+                  <figure>
+                    <figcaption>回放 · 原生控制面板</figcaption>
+                    <video class="manual-demo-video" controls muted playsinline preload="none" poster="assets/motion/journal-cube-gears-replay.jpg" src="assets/motion/journal-cube-gears-replay.mp4" aria-label="Cube Gears Journal 回放，画面右侧有原生控制面板"></video>
+                  </figure>
+                </div>
               </div>
             </div>
             <div class="demo-panel motion-tile" role="tabpanel" id="demo-isolate" aria-labelledby="demo-isolate-tab" hidden>
@@ -141,23 +146,16 @@
             </div>
             <div class="demo-panel motion-tile" role="tabpanel" id="demo-ai" aria-labelledby="demo-ai-tab" hidden>
               <div class="demo-frame">
-                <figure class="motion-player ai-player">
-                  <div class="motion-frame">
-                    <video muted playsinline loop preload="none" poster="assets/motion/ai-rotate.jpg" data-src="assets/motion/ai-rotate.mp4" data-mobile-src="assets/motion/ai-rotate-390.mp4" data-mobile-poster="assets/motion/ai-rotate-390.jpg" aria-label="AI 旋转 Vane 06 并撤销"></video>
-                    <picture>
-                      <source media="(max-width: 570px)" srcset="assets/motion/ai-rotate-390.jpg">
-                      <img class="motion-poster" src="assets/motion/ai-rotate.jpg" decoding="async" loading="lazy" alt="AI 助手操作回执、Vane 06 与旋转面板的真实录屏画面">
-                    </picture>
-                  </div>
-                  <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：AI 旋转 Vane 06 并撤销">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link ai-direct" href="assets/motion/ai-rotate.mp4">打开完整画面 MP4 ↗</a></div>
-                  <figcaption class="motion-caption">实机录屏剪辑 · 提交指令、核对世界坐标角度，再从编辑菜单撤销。</figcaption>
+                <figure class="manual-demo">
+                  <video class="manual-demo-video" controls muted playsinline preload="none" poster="assets/motion/firehorse-assistant.jpg" src="assets/motion/firehorse-assistant.mp4" aria-label="AI 导入 Firehorse、等比缩放至 50% 并生成 327 层刀路"></video>
+                  <figcaption class="motion-caption">实机录屏 · 指令、AI 执行、原生读数核对。本地路径已遮盖。</figcaption>
                 </figure>
               </div>
               <div class="demo-copy">
                 <span class="label live">实机录屏</span>
-                <h3>用指令让 Vane 06 旋转 30°</h3>
-                <p>在 AI 助手提交指令，核对旋转面板的 Z 轴读数，再从编辑菜单撤销。</p>
-                <a class="btn" href="features.html#ai-example">查看动作和角度对照 →</a>
+                <h3>用 AI 从 Firehorse 模型走到刀路</h3>
+                <p>AI 导入模型、统一缩放至原始尺寸的 50%，沿用已配置的 AD5X 与 PLA，切出 327 层刀路。</p>
+                <a class="btn" href="features.html#ai-example">查看执行与预设读数 →</a>
               </div>
             </div>
           </div>

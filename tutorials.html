@@ -8,8 +8,8 @@
     <title>教程与演示 · GeoPlatform</title>
     <link rel="icon" href="assets/brand/desktop-mark.png">
     <link rel="stylesheet" href="styles.css?v=vane-06">
-    <link rel="stylesheet" href="motion.css?v=seven-1">
-    <script src="motion.js?v=seven-1" defer></script>
+    <link rel="stylesheet" href="motion.css?v=journal-firehorse-1">
+    <script src="motion.js?v=journal-firehorse-1" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -93,20 +93,25 @@
     <div class="section-title">
       <div class="eyebrow">Journal · 实机录屏</div>
       <h2>录制与回放对照</h2>
-      <p>同一份行为文件保留真实拖动，并带上独立回放所需的样件准备步骤。原生回放里使用了右侧的「单步」与「继续」。</p>
+      <p>同一份行为文件录下 Cube Gears 的导入、拖动视角、选择 0.16 mm 工艺和切片。独立回放复现了这些步骤，两边最终都得到 210 层刀路。</p>
     </div>
-    <figure class="motion-player journal-film">
-      <div class="motion-frame">
-        <video muted playsinline loop preload="none" poster="assets/motion/journal-compare.jpg" data-src="assets/motion/journal-compare.mp4" data-mobile-src="assets/motion/journal-compare-390.mp4" data-mobile-poster="assets/motion/journal-compare-390.jpg" aria-label="Journal 录制与回放对照"></video>
-        <picture><source media="(max-width:570px)" srcset="assets/motion/journal-compare-390.jpg"><img class="motion-poster" src="assets/motion/journal-compare.jpg" loading="lazy" decoding="async" alt=""></picture>
+    <div class="journal-pair">
+      <nav class="journal-cues" aria-label="Journal 对照步骤">
+        <a id="journal-camera" href="#journal-camera" data-journal-cue="5.7 2.15">拖动视角</a>
+        <a id="journal-profile" href="#journal-profile" data-journal-cue="8.8 3.48">层高 0.20 → 0.16 mm</a>
+        <a id="journal-result" href="#journal-result" data-journal-cue="32 23">210 层刀路</a>
+      </nav>
+      <div class="journal-players">
+        <figure>
+          <figcaption>录制</figcaption>
+          <video class="manual-demo-video" controls muted playsinline preload="none" poster="assets/motion/journal-cube-gears-record.jpg" src="assets/motion/journal-cube-gears-record.mp4" aria-label="Cube Gears Journal 录制"></video>
+        </figure>
+        <figure>
+          <figcaption>回放 · 原生控制面板</figcaption>
+          <video class="manual-demo-video" controls muted playsinline preload="none" poster="assets/motion/journal-cube-gears-replay.jpg" src="assets/motion/journal-cube-gears-replay.mp4" aria-label="Cube Gears Journal 回放，画面右侧有原生控制面板"></video>
+        </figure>
       </div>
-      <div class="motion-toolbar">
-        <button class="motion-toggle" type="button" aria-label="播放或暂停：Journal 录制与回放对照">播放</button>
-        <span class="motion-state">静音 · 进入视野播放</span>
-        <a class="inline-link" href="assets/motion/journal-compare.mp4">打开完整 MP4 ↗</a>
-      </div>
-      <figcaption class="motion-caption">两段真实录屏在拖动开始处对齐。窄屏播放回放侧放大版，完整 MP4 保留左右对照。</figcaption>
-    </figure>
+    </div>
     <div class="motion-grid seven-journal-entries">
       <article class="motion-card" id="journal-server">
         <h3>入口一 · Journal 工作台</h3>
@@ -120,13 +125,12 @@
         <span class="motion-state">静音 · 进入视野播放</span>
         <a class="inline-link" href="assets/motion/journal-workbench.mp4">打开完整 MP4 ↗</a>
       </div>
-      <figcaption class="motion-caption">真实 Journal 工作台选中这份录制并启动回放。执行已完成，诊断报告为待复查。</figcaption>
+      <figcaption class="motion-caption">较早的 Vane 06 实录。Journal 工作台选中行为文件并启动回放，执行已完成，诊断报告为待复查。</figcaption>
     </figure>
       </article>
       <article class="motion-card" id="journal-finder">
         <h3>入口二 · Finder 双击</h3>
-        <p>Finder 双击取决于系统文件关联。采集电脑将 .gpjournal 交给 0.0.6，因此尚未验证双击进入指定的 0.0.7。</p>
-        <p>上方右侧视频来自指定构建启动的独立原生回放窗口。</p>
+        <p>Finder 按系统的文件关联打开行为文件。上方的 Cube Gears 录屏从独立原生回放窗口开始。</p>
       </article>
     </div>
   </div>

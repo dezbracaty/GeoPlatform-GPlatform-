@@ -118,7 +118,9 @@ document.querySelectorAll("[data-tabset]").forEach((group) => {
       const on = entry === tab;
       entry.setAttribute("aria-selected", String(on));
       entry.tabIndex = on ? 0 : -1;
-      document.getElementById(entry.getAttribute("aria-controls")).hidden = !on;
+      const panel = document.getElementById(entry.getAttribute("aria-controls"));
+      panel.hidden = !on;
+      if (!on) panel.querySelectorAll(".manual-demo-video").forEach((video) => video.pause());
     }
     preferred = null;
     choose();
@@ -151,9 +153,13 @@ document.querySelectorAll("[data-tabset]").forEach((group) => {
     });
   });
   const ai = tabs.find((entry) => entry.id === "demo-ai-tab");
+  const journal = tabs.find((entry) => entry.id === "demo-journal-tab");
   if (ai) {
     const restoreAnchor = () => {
       if (location.hash === "#ai-control") select(ai);
+      if (journal && /^#journal-(camera|profile|result)$/.test(location.hash)) {
+        select(journal);
+      }
     };
     restoreAnchor();
     addEventListener("hashchange", restoreAnchor);
@@ -200,4 +206,46 @@ if (lesson) {
     const chapter = [...chapters].reverse().find((item) => lesson.video.currentTime + .035 >= Number(item.dataset.lessonTime));
     if (chapter) markChapter(chapter);
   });
+}
+
+// These clips use the browser's controls and never enter the visibility autoplay queue.
+const manualClips = document.querySelectorAll(".manual-demo-video");
+if (manualClips.length) {
+  const pauseOffscreen = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting && document.fullscreenElement !== entry.target) entry.target.pause();
+    }
+  });
+  manualClips.forEach((video) => pauseOffscreen.observe(video));
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) manualClips.forEach((video) => video.pause());
+  });
+}
+
+for (const comparison of document.querySelectorAll(".journal-pair")) {
+  const cues = [...comparison.querySelectorAll("[data-journal-cue]")];
+  const clips = comparison.querySelectorAll(".manual-demo-video");
+
+  function seek(cue) {
+    if (!cue) return;
+    const times = cue.dataset.journalCue.split(" ").map(Number);
+    clips.forEach((video, index) => {
+      video.pause();
+      video.currentTime = times[index];
+    });
+    for (const link of cues) {
+      if (link === cue) link.setAttribute("aria-current", "step");
+      else link.removeAttribute("aria-current");
+    }
+  }
+
+  function restoreCue() {
+    seek(cues.find((cue) => cue.hash === location.hash));
+  }
+
+  cues.forEach((cue) => cue.addEventListener("click", () => {
+    if (cue.hash === location.hash) seek(cue);
+  }));
+  addEventListener("hashchange", restoreCue);
+  restoreCue();
 }

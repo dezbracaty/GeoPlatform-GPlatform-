@@ -8,8 +8,8 @@
     <title>平台架构 · GeoPlatform</title>
     <link rel="icon" href="assets/brand/desktop-mark.png">
     <link rel="stylesheet" href="styles.css?v=vane-06">
-    <link rel="stylesheet" href="motion.css?v=seven-1">
-    <script src="motion.js?v=seven-1" defer></script>
+    <link rel="stylesheet" href="motion.css?v=journal-firehorse-1">
+    <script src="motion.js?v=journal-firehorse-1" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -44,7 +44,7 @@
   <div class="wrap">
     <div class="section-title">
       <h2>一次操作如何贯穿平台</h2>
-      <p>用 Vane 06 的旋转、摆盘与回放，看清当前构建里的界面、文档和视口如何协作。</p>
+      <p>通过 Firehorse 的 AI 切片、Vane 06 的摆盘和 Cube Gears 的回放，了解界面、文档和视口如何协作。</p>
     </div>
     <div class="platform-flow" role="group" aria-label="平台协作关系">
       <article><h3>操作入口</h3><p>准备工作区、编辑菜单和 AI 助手提交动作。</p></article>
@@ -62,29 +62,22 @@
         <div class="wrap">
           <div class="section-title">
             <div class="eyebrow">AI 操作 · 实机录屏</div>
-            <h2>旋转样件并用撤销恢复</h2>
-            <p>在 GeoPlatform 0.0.7 的 AI 助手发送「把选中的样件绕 Z 轴旋转 30°」。应用完成旋转后，从「编辑 → Undo」恢复初始姿态。</p>
+            <h2>从 Firehorse 模型到 327 层刀路</h2>
+            <p>在 GeoPlatform 0.0.7 实机上输入指令，AI 导入历史测试用 Firehorse 模型，将三轴统一缩放至原始尺寸的 50%，然后切片。</p>
           </div>
-          <div class="real-inspect ai-inspect">
-            <figure class="motion-player ai-player">
-                  <div class="motion-frame">
-                    <video muted playsinline loop preload="none" poster="assets/motion/ai-rotate.jpg" data-src="assets/motion/ai-rotate.mp4" data-mobile-src="assets/motion/ai-rotate-390.mp4" data-mobile-poster="assets/motion/ai-rotate-390.jpg" aria-label="AI 旋转 Vane 06 并撤销"></video>
-                    <picture>
-                      <source media="(max-width: 570px)" srcset="assets/motion/ai-rotate-390.jpg">
-                      <img class="motion-poster" src="assets/motion/ai-rotate.jpg" decoding="async" loading="lazy" alt="AI 助手操作回执、Vane 06 与旋转面板的真实录屏画面">
-                    </picture>
-                  </div>
-                  <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：AI 旋转 Vane 06 并撤销">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link ai-direct" href="assets/motion/ai-rotate.mp4">打开完整画面 MP4 ↗</a></div>
-                  <figcaption class="motion-caption">实机录屏剪辑 · 提交指令、核对世界坐标角度，再从编辑菜单撤销。</figcaption>
-                </figure>
+          <div class="real-inspect ai-inspect firehorse-inspect">
+            <figure class="manual-demo">
+              <video class="manual-demo-video" controls muted playsinline preload="none" poster="assets/motion/firehorse-assistant.jpg" src="assets/motion/firehorse-assistant.mp4" aria-label="AI 导入 Firehorse、等比缩放至 50% 并生成 327 层刀路"></video>
+              <figcaption class="motion-caption">实机录屏 · 指令、AI 执行、原生读数核对。本地路径已遮盖。</figcaption>
+            </figure>
             <aside class="lesson-side">
-              <h3>旋转面板 · 世界坐标</h3>
-              <ol class="ai-readouts">
-                <li><span>执行前</span><strong>Z 0°</strong></li>
-                <li><span>AI 执行后</span><strong>Z 30°</strong></li>
-                <li><span>菜单撤销后</span><strong>Z 0°</strong></li>
-              </ol>
-              <p class="support-callout">读数来自同一份 Vane 06 测试文档。撤销由操作人从编辑菜单触发。</p>
+              <h3>实机读数</h3>
+              <dl class="firehorse-readouts">
+                <div><dt>原始尺寸比例</dt><dd>X／Y／Z 均为 50%</dd></div>
+                <div><dt>已有机型与耗材</dt><dd>AD5X 0.4 mm<br>Generic PLA @Flashforge</dd></div>
+                <div><dt>切片结果</dt><dd>327 层刀路</dd></div>
+              </dl>
+              <p class="support-callout">AI 核对并沿用 AD5X。当前 AI 工具无法读取或切换耗材预设，Generic PLA 由实机面板核对。</p>
             </aside>
           </div>
         </div>
@@ -182,20 +175,25 @@
  <span class="deep-link" id="replay"></span>
  <div class="wrap">
    <div class="section-title"><div class="eyebrow">Journal · 实机录屏</div>
-   <h2>把一次编辑带回另一个实例</h2>
-   <p>把实际鼠标拖动保存为 Journal，用同一公开样件复现。左侧和右侧的最终世界坐标 X 均为 142.53 mm。</p></div>
-   <figure class="motion-player journal-film">
-      <div class="motion-frame">
-        <video muted playsinline loop preload="none" poster="assets/motion/journal-compare.jpg" data-src="assets/motion/journal-compare.mp4" data-mobile-src="assets/motion/journal-compare-390.mp4" data-mobile-poster="assets/motion/journal-compare-390.jpg" aria-label="Journal 录制与回放对照"></video>
-        <picture><source media="(max-width:570px)" srcset="assets/motion/journal-compare-390.jpg"><img class="motion-poster" src="assets/motion/journal-compare.jpg" loading="lazy" decoding="async" alt=""></picture>
-      </div>
-      <div class="motion-toolbar">
-        <button class="motion-toggle" type="button" aria-label="播放或暂停：Journal 录制与回放对照">播放</button>
-        <span class="motion-state">静音 · 进入视野播放</span>
-        <a class="inline-link" href="assets/motion/journal-compare.mp4">打开完整 MP4 ↗</a>
-      </div>
-      <figcaption class="motion-caption">两段真实录屏在拖动开始处对齐。窄屏播放回放侧放大版，完整 MP4 保留左右对照。</figcaption>
-    </figure>
+   <h2>从空盘录制，在独立实例复现</h2>
+   <p>记录 Cube Gears 的导入、视角操作、工艺选择和切片。用同一份 Journal 在空白实例回放，复现 0.16 mm 工艺和 210 层刀路。右侧保留原生回放面板。</p></div>
+   <div class="journal-pair">
+     <nav class="journal-cues" aria-label="Journal 对照步骤">
+       <a id="journal-camera" href="#journal-camera" data-journal-cue="5.7 2.15">拖动视角</a>
+       <a id="journal-profile" href="#journal-profile" data-journal-cue="8.8 3.48">层高 0.20 → 0.16 mm</a>
+       <a id="journal-result" href="#journal-result" data-journal-cue="32 23">210 层刀路</a>
+     </nav>
+     <div class="journal-players">
+       <figure>
+         <figcaption>录制</figcaption>
+         <video class="manual-demo-video" controls muted playsinline preload="none" poster="assets/motion/journal-cube-gears-record.jpg" src="assets/motion/journal-cube-gears-record.mp4" aria-label="Cube Gears Journal 录制"></video>
+       </figure>
+       <figure>
+         <figcaption>回放 · 原生控制面板</figcaption>
+         <video class="manual-demo-video" controls muted playsinline preload="none" poster="assets/motion/journal-cube-gears-replay.jpg" src="assets/motion/journal-cube-gears-replay.mp4" aria-label="Cube Gears Journal 回放，画面右侧有原生控制面板"></video>
+       </figure>
+     </div>
+   </div>
    <p class="seven-more"><a class="btn" href="tutorials.html#journal-story">查看回放入口和控件 →</a></p>
  </div>
 </section>
