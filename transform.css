@@ -1,0 +1,1040 @@
+/* Three render paths, scoped to the isolation chapter on features.html. */
+#isolation {
+  padding-block: 20px 34px;
+}
+#isolation > .wrap {
+  width: min(100% - 36px, 1248px);
+}
+#isolation .deep-link {
+  position: absolute;
+  margin-top: -20px;
+}
+.transform-demo {
+  --pine: #102f28;
+  --grey: #4b625c;
+  --green: #007354;
+  --line: #d8e5df;
+  color: var(--pine);
+  background: white;
+  line-height: 1.6;
+}
+.transform-demo ol,
+.transform-demo h4 {
+  margin: 0;
+}
+.transform-demo p {
+  color: inherit;
+}
+.transform-demo .notes h4 {
+  margin-top: 0;
+}
+.transform-demo .notes p {
+  color: var(--grey);
+}
+.transform-demo button:disabled {
+  cursor: default;
+}
+@media (max-width: 700px) {
+  #isolation {
+    padding-top: 9px;
+  }
+  #isolation .deep-link {
+    margin-top: -9px;
+  }
+}
+.transform-demo svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+}
+.transform-demo .kicker,
+.transform-demo .overview,
+.transform-demo .node,
+.transform-demo .tag,
+.transform-demo .action,
+.transform-demo summary,
+.transform-demo .figure h3 {
+  display: flex;
+  align-items: center;
+}
+.transform-demo .intro {
+  margin: 0 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 1.09fr;
+  align-items: center;
+  gap: 4%;
+}
+.transform-demo .kicker {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  color: var(--green);
+  gap: 10px;
+  margin-bottom: 13px;
+}
+.transform-demo .kicker:before {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: #069c72;
+}
+.transform-demo #transform-title {
+  font-size: clamp(33px, 3.78vw, 54px);
+  line-height: 1.23;
+  letter-spacing: -0.047em;
+  font-weight: 720;
+}
+.transform-demo #transform-title span {
+  color: var(--green);
+}
+.transform-demo .overview {
+  padding: 0;
+  justify-content: space-between;
+  list-style: none;
+  gap: 12px;
+  margin-top: 14px;
+}
+.transform-demo .node {
+  flex-direction: column;
+  text-align: center;
+  flex-shrink: 0;
+}
+.transform-demo .node svg {
+  color: var(--green);
+  width: 29px;
+  height: 29px;
+  stroke-width: 1.55;
+  margin-bottom: 7px;
+}
+.transform-demo .node strong {
+  font-size: 17px;
+  letter-spacing: 0.02em;
+}
+.transform-demo .node small {
+  font-size: 14px;
+  color: var(--grey);
+}
+.transform-demo .path {
+  position: relative;
+  flex: 1;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #4b6c61;
+  font-size: 13px;
+  padding-bottom: 7px;
+  border-bottom: 1.5px solid #6d9c8d;
+}
+.transform-demo .path:after {
+  position: absolute;
+  content: "";
+  bottom: -4px;
+  right: 0;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid #6d9c8d;
+  border-top: 1.5px solid #6d9c8d;
+  transform: rotate(45deg);
+}
+.transform-demo :focus-visible {
+  outline: 3px solid #14a77f;
+  outline-offset: 4px;
+}
+.transform-demo details {
+  margin: 26px 0 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.transform-demo summary {
+  list-style: none;
+  padding: 16px 2px;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 560;
+  color: #37594e;
+}
+.transform-demo summary::-webkit-details-marker {
+  display: none;
+}
+.transform-demo summary:hover {
+  color: #006d4e;
+}
+.transform-demo summary svg {
+  width: 18px;
+  height: 18px;
+}
+.transform-demo details[open] summary svg {
+  transform: rotate(45deg);
+}
+.transform-demo .notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 40px;
+  padding: 6px 2px 24px;
+  font-size: 15px;
+  color: var(--grey);
+  line-height: 1.8;
+}
+.transform-demo .notes h4 {
+  font-size: 16px;
+  color: var(--pine);
+  margin-bottom: 6px;
+}
+.transform-demo .notes small {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  color: #516960;
+}
+.transform-demo .overview .node:nth-child(3) {
+  color: var(--green);
+}
+.transform-demo .overview .node:nth-child(3) strong {
+  font-size: 20px;
+  font-weight: 730;
+  line-height: 1.35;
+}
+.transform-demo .doc {
+  background: radial-gradient(ellipse at 50% 44%, #f7fffb 0%, #ebf5f0 68%, #e4f0ea 100%);
+}
+.transform-demo .doc:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#508c7736 0.9px, transparent 1.1px);
+  background-size: 15px 15px;
+  mask-image: radial-gradient(ellipse 56% 40%, black 48%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 56% 40%, black 48%, transparent 100%);
+}
+.transform-demo button,
+.transform-demo summary {
+  font: inherit;
+  cursor: pointer;
+}
+.transform-demo .figure {
+  --panel: clamp(435px, 34vw, 482px);
+  display: grid;
+  position: relative;
+  grid-template-columns: 38% 16% 46%;
+  grid-template-rows: auto var(--panel);
+  grid-template-areas: "source . target" "doc route outputs";
+  row-gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.transform-demo #doc-title {
+  grid-area: source;
+}
+.transform-demo #output-title {
+  grid-area: target;
+}
+.transform-demo .figure h3 {
+  font-size: 20px;
+  line-height: 1.35;
+  gap: 9px;
+  letter-spacing: 0.01em;
+  font-weight: 650;
+}
+.transform-demo .figure h3 svg {
+  width: 23px;
+  height: 23px;
+  color: var(--green);
+}
+.transform-demo .figure h3 b {
+  font-size: 24px;
+  letter-spacing: -0.03em;
+  color: var(--green);
+}
+.transform-demo .figure h3 span {
+  font-size: 16px;
+  font-weight: 550;
+  line-height: 1.2;
+  padding-left: 13px;
+  border-left: 1px solid #9bbfb2;
+  margin-left: 4px;
+}
+.transform-demo .figure h3 small {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 480;
+  color: var(--grey);
+}
+.transform-demo .doc {
+  grid-area: doc;
+  position: relative;
+  border: 1px solid #cfe5da;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  padding: 0 18px 30px;
+  min-width: 0;
+}
+.transform-demo .doc .art {
+  position: absolute;
+  left: 1%;
+  right: 1%;
+  top: 5%;
+  bottom: 21%;
+}
+.transform-demo .art {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+.transform-demo .art canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.transform-demo .outputs {
+  grid-area: outputs;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+.transform-demo .result {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 0 0 0 8%;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  border: 0;
+  color: white;
+  border-radius: 14px;
+  background: radial-gradient(ellipse 52% 117% at 67% 37%, #245b52, #103a33 61%, #0a302a 99%);
+  isolation: isolate;
+}
+.transform-demo .result:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(26deg, transparent 0 22px, #c3ffe727 22.5px 23px),
+    repeating-linear-gradient(-26deg, transparent 0 22px, #c3ffe727 22.5px 23px);
+  -webkit-mask-image: radial-gradient(ellipse 63% 110% at 72% 111%, black, transparent);
+  mask-image: radial-gradient(ellipse 63% 110% at 72% 111%, black, transparent);
+}
+.transform-demo .result .art {
+  position: absolute;
+  left: 35%;
+  right: 4%;
+  top: 2%;
+  bottom: 2%;
+}
+.transform-demo .result .render-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  line-height: 1.35;
+}
+.transform-demo .result strong {
+  font-size: clamp(21px, 1.85vw, 26px);
+  letter-spacing: -0.025em;
+  font-weight: 640;
+}
+.transform-demo .result small {
+  font-size: 15px;
+  color: #b8d9d1;
+}
+.transform-demo .route {
+  grid-area: route;
+  position: relative;
+  pointer-events: none;
+  color: #228568;
+}
+.transform-demo .route svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  stroke-width: 2.15;
+}
+.transform-demo .route .port {
+  fill: #007354;
+  stroke: none;
+}
+.transform-demo .route span {
+  position: absolute;
+  top: calc(50% - 33px);
+  left: 0;
+  width: 45%;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 630;
+}
+.transform-demo .action {
+  justify-content: flex-start;
+  gap: 15px;
+  margin-top: 17px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--grey);
+}
+.transform-demo .tag {
+  gap: 7px;
+  font-weight: 630;
+  white-space: nowrap;
+  color: var(--green);
+}
+.transform-demo .tag svg {
+  width: 18px;
+  height: 18px;
+}
+.transform-demo .action p {
+  border-left: 1px solid #c7d9d1;
+  padding-left: 15px;
+}
+.transform-demo details {
+  margin-top: 15px;
+}
+@media (max-width: 1060px) {
+  .transform-demo .intro {
+    margin: 0 0 24px;
+    grid-template-columns: 0.94fr 1.1fr;
+    gap: 3%;
+  }
+  .transform-demo .overview {
+    gap: 9px;
+  }
+  .transform-demo .path {
+    font-size: 12px;
+  }
+  .transform-demo .node strong {
+    font-size: 16px;
+  }
+  .transform-demo .node small {
+    font-size: 13px;
+  }
+  .transform-demo .figure {
+    grid-template-columns: 39% 14% 47%;
+    padding-top: 16px;
+  }
+  .transform-demo .doc {
+    padding: 0 10px 31px;
+  }
+  .transform-demo .doc .art {
+    top: 6%;
+    bottom: 24%;
+  }
+  .transform-demo .result {
+    padding-left: 7%;
+  }
+  .transform-demo .result small {
+    font-size: 14px;
+  }
+  .transform-demo .result .art {
+    left: 33%;
+    right: 1%;
+  }
+}
+@media (max-width: 880px) {
+  .transform-demo .intro {
+    display: block;
+    margin: 0 0 22px;
+  }
+  .transform-demo .overview {
+    gap: 14px;
+    margin: 20px 0 0;
+  }
+  .transform-demo .node {
+    flex-direction: row;
+    gap: 8px;
+  }
+  .transform-demo .node svg {
+    margin: 0;
+  }
+  .transform-demo .node small {
+    display: none;
+  }
+  .transform-demo .path {
+    margin: 0;
+    border: 0;
+    display: grid;
+    align-items: center;
+    padding: 0;
+  }
+  .transform-demo .path:before {
+    content: "";
+    height: 1px;
+    background: #82ad9c;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+  }
+  .transform-demo .path span {
+    z-index: 1;
+    background: white;
+    padding: 0 6px;
+    justify-self: center;
+  }
+  .transform-demo .path:after {
+    bottom: calc(50% - 4px);
+  }
+  .transform-demo .figure {
+    --panel: 398px;
+    grid-template-columns: 39% 13% 48%;
+    row-gap: 10px;
+  }
+  .transform-demo .figure h3 {
+    font-size: 17px;
+    gap: 7px;
+  }
+  .transform-demo .figure h3 svg {
+    width: 19px;
+    height: 19px;
+  }
+  .transform-demo .figure h3 b {
+    font-size: 20px;
+  }
+  .transform-demo .figure h3 span {
+    font-size: 14px;
+    padding-left: 8px;
+  }
+  .transform-demo .figure h3 small {
+    font-size: 12px;
+  }
+  .transform-demo .result strong {
+    font-size: 19px;
+  }
+  .transform-demo .result small {
+    font-size: 13px;
+  }
+  .transform-demo .route span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 700px) {
+  .transform-demo .intro {
+    margin: 0 0 11px;
+  }
+  .transform-demo .kicker {
+    font-size: 12px;
+    margin-bottom: 5px;
+  }
+  .transform-demo .kicker:before {
+    width: 20px;
+  }
+  .transform-demo #transform-title {
+    font-size: clamp(28px, 8vw, 38px);
+  }
+  .transform-demo .overview {
+    gap: 7px;
+    margin-top: 13px;
+  }
+  .transform-demo .node {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .transform-demo .node svg {
+    width: 21px;
+    height: 21px;
+  }
+  .transform-demo .node strong {
+    font-size: 14px;
+  }
+  .transform-demo .node small {
+    display: none;
+  }
+  .transform-demo .path {
+    font-size: 12px;
+    border-bottom: 1px solid #82ad9c;
+    padding-bottom: 4px;
+    margin: 0 0 8px;
+  }
+  .transform-demo .path span {
+    padding: 0;
+  }
+  .transform-demo .path:before {
+    display: none;
+  }
+  .transform-demo .path:after {
+    bottom: -3.5px;
+  }
+  .transform-demo .overview .node:nth-child(3) strong {
+    font-size: 16px;
+  }
+  .transform-demo .figure {
+    --row: clamp(100px, 26vw, 150px);
+    grid-template-columns: clamp(41px, 12vw, 62px) 1fr;
+    grid-template-rows: auto clamp(134px, 35vw, 197px) auto auto;
+    grid-template-areas: "source source" "doc doc" "route target" "route outputs";
+    row-gap: 9px;
+    padding-top: 11px;
+  }
+  .transform-demo .doc {
+    border-radius: 13px;
+    display: flex;
+    justify-content: center;
+    padding: 0 0 0 19px;
+  }
+  .transform-demo .doc .art {
+    left: 33%;
+    right: 1%;
+    top: 1%;
+    bottom: 1%;
+  }
+  .transform-demo #output-title {
+    margin: 9px 0 2px;
+  }
+  .transform-demo .figure h3 {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .transform-demo .figure h3 small {
+    font-size: 12px;
+  }
+  .transform-demo .outputs {
+    grid-template-rows: repeat(3, var(--row));
+    gap: 8px;
+  }
+  .transform-demo .result {
+    border-radius: 11px;
+    padding-left: 6%;
+  }
+  .transform-demo .result strong {
+    font-size: 19px;
+  }
+  .transform-demo .result small {
+    font-size: 13px;
+  }
+  .transform-demo .result .art {
+    top: 2%;
+    bottom: 2%;
+    left: 37%;
+    right: 2%;
+  }
+  .transform-demo .route {
+    margin-top: -9px;
+  }
+  .transform-demo .route span {
+    display: none;
+  }
+  .transform-demo .route svg {
+    stroke-width: 1.9;
+  }
+  .transform-demo .action {
+    display: block;
+    font-size: 13px;
+    margin: 11px 0 0;
+    line-height: 1.65;
+  }
+  .transform-demo .tag {
+    font-size: 12px;
+    gap: 5px;
+    display: inline-flex;
+    vertical-align: middle;
+    margin-right: 7px;
+  }
+  .transform-demo .tag svg {
+    width: 15px;
+    height: 15px;
+  }
+  .transform-demo .action p {
+    display: inline;
+    border: 0;
+    padding: 0;
+    vertical-align: middle;
+  }
+  .transform-demo details {
+    margin-top: 10px;
+  }
+  .transform-demo summary {
+    font-size: 14px;
+    padding: 13px 1px;
+  }
+  .transform-demo .notes {
+    display: block;
+    font-size: 14px;
+  }
+  .transform-demo .notes article + article {
+    margin-top: 17px;
+  }
+}
+@media (max-width: 365px) {
+  .transform-demo .node strong {
+    font-size: 13px;
+  }
+  .transform-demo .overview {
+    gap: 5px;
+  }
+  .transform-demo .figure h3 small {
+    font-size: 11px;
+  }
+  .transform-demo #output-title svg {
+    display: none;
+  }
+  .transform-demo .doc {
+    padding-left: 13px;
+  }
+  .transform-demo .doc .art {
+    left: 36%;
+  }
+  .transform-demo .result strong {
+    font-size: 17px;
+  }
+  .transform-demo .result small {
+    font-size: 12px;
+  }
+}
+.transform-demo .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.transform-demo .doc {
+  padding: 0 24px 25px;
+}
+.transform-demo .doc .art {
+  inset: 4% 1% 26%;
+}
+.transform-demo .edit {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0 0;
+  border-top: 1px solid #c0dbce;
+  position: relative;
+}
+.transform-demo .field {
+  padding: 7px 10px;
+  border-radius: 9px;
+  margin-left: -8px;
+  color: #183e32;
+}
+.transform-demo .property {
+  font-weight: 610;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.transform-demo .property span {
+  font-size: 13px;
+  color: #407363;
+  margin-left: 4px;
+  font-weight: 520;
+}
+.transform-demo .value {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  line-height: 1.45;
+  font-size: 15px;
+  color: #46645b;
+  margin-top: 3px;
+}
+.transform-demo .value b {
+  color: var(--green);
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.transform-demo #before {
+  white-space: nowrap;
+  font-size: 17px;
+}
+.transform-demo .figure:not([data-phase="ready"]) .field {
+  background: #c6f4dd;
+  box-shadow: inset 0 0 0 1px #8fd9ba;
+}
+.transform-demo .buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.transform-demo .buttons button {
+  border: 0;
+  border-radius: 9px;
+  white-space: nowrap;
+  font-size: 15px;
+  line-height: 1.3;
+  min-height: 44px;
+}
+.transform-demo #turn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  background: #007453;
+  color: white;
+  padding: 13px 16px;
+}
+.transform-demo #turn:hover {
+  background: #005e45;
+}
+.transform-demo #turn svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+}
+.transform-demo #turn[aria-disabled="true"] {
+  background: #377662;
+  cursor: default;
+}
+.transform-demo #reset {
+  color: var(--green);
+  background: none;
+  padding: 4px;
+}
+.transform-demo #reset:disabled {
+  visibility: hidden;
+}
+.transform-demo #reset:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.transform-demo .route .pulse {
+  fill: #0ddc94;
+  stroke: #006a4b;
+  stroke-width: 2.5;
+}
+.transform-demo .route span {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.45;
+  top: auto;
+  bottom: calc(50% + 10px);
+  width: 44%;
+  left: 0;
+  text-align: center;
+  font-weight: 600;
+}
+.transform-demo .route .branch {
+  stroke: #659e8e;
+}
+.transform-demo .figure[data-phase="notify"] .branch,
+.transform-demo .branch.arrived {
+  stroke: #028861;
+  stroke-width: 2.7;
+}
+.transform-demo .route .branch.arrived {
+  stroke: #028861;
+}
+.transform-demo .figure[data-phase="done"] .branch {
+  stroke: #05805e;
+}
+.transform-demo .result {
+  padding-left: 7%;
+}
+.transform-demo .result .render-label {
+  gap: 3px;
+  position: relative;
+  z-index: 1;
+}
+.transform-demo .result .status {
+  color: #c7e6da;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 9px;
+  white-space: nowrap;
+}
+.transform-demo .result[data-state="received"],
+.transform-demo .result[data-state="reading"] {
+  box-shadow: inset 0 0 0 3px #20cc98;
+}
+.transform-demo .result[data-state="received"] .status,
+.transform-demo .result[data-state="reading"] .status {
+  color: #9fffe0;
+}
+.transform-demo .result[data-state="done"] .status {
+  color: #8ef1ca;
+}
+.transform-demo .result[data-state="done"] .status:before {
+  content: "✓ ";
+  font-weight: 680;
+}
+.transform-demo .result .art {
+  left: 37%;
+  right: 2%;
+}
+@media (max-width: 1110px) and (min-width: 701px) {
+  .transform-demo .doc {
+    padding: 0 14px 19px;
+  }
+  .transform-demo .edit {
+    gap: 5px;
+  }
+  .transform-demo .field {
+    padding: 6px;
+    margin-left: -4px;
+  }
+  .transform-demo .property {
+    font-size: 14px;
+  }
+  .transform-demo .property span {
+    display: block;
+    font-size: 12px;
+    margin: 1px 0 0;
+  }
+  .transform-demo .buttons {
+    gap: 4px;
+  }
+  .transform-demo .buttons button {
+    font-size: 14px;
+  }
+  .transform-demo #turn {
+    padding: 12px 10px;
+    gap: 6px;
+  }
+  .transform-demo .route span {
+    font-size: 12px;
+    word-break: normal;
+  }
+  .transform-demo .value {
+    gap: 5px;
+  }
+  .transform-demo .value b {
+    font-size: 18px;
+  }
+  .transform-demo #before {
+    font-size: 15px;
+  }
+  .transform-demo .doc .art {
+    bottom: 30%;
+  }
+}
+@media (max-width: 940px) and (min-width: 701px) {
+  .transform-demo .buttons {
+    flex-direction: column;
+    gap: 0;
+  }
+  .transform-demo #reset {
+    min-height: 30px;
+  }
+  .transform-demo .doc {
+    padding-bottom: 14px;
+  }
+  .transform-demo .route span {
+    font-size: 12px;
+  }
+  .transform-demo .result .status {
+    font-size: 12px;
+  }
+  .transform-demo .result {
+    padding-left: 5%;
+  }
+}
+@media (max-width: 700px) {
+  .transform-demo .doc {
+    padding: 0 0 0 12px;
+  }
+  .transform-demo .doc .art {
+    inset: 2% 0 2% 42%;
+  }
+  .transform-demo .edit {
+    margin: 0;
+    display: grid;
+    gap: 5px;
+    width: fit-content;
+    padding: 0;
+    border: 0;
+  }
+  .transform-demo .property {
+    font-size: 13px;
+  }
+  .transform-demo .property span {
+    font-size: 11px;
+    margin-left: 1px;
+  }
+  .transform-demo .value {
+    font-size: 13px;
+    line-height: 1.25;
+    gap: 6px;
+  }
+  .transform-demo .value b {
+    font-size: 18px;
+  }
+  .transform-demo #before {
+    font-size: 15px;
+  }
+  .transform-demo .buttons {
+    gap: 3px;
+  }
+  .transform-demo .buttons button {
+    font-size: 13px;
+  }
+  .transform-demo #turn {
+    padding: 10px 9px;
+    gap: 5px;
+  }
+  .transform-demo #turn svg {
+    width: 16px;
+    height: 16px;
+  }
+  .transform-demo .field {
+    margin-left: -4px;
+    padding: 4px 5px;
+  }
+  .transform-demo .route span {
+    display: none;
+  }
+  .transform-demo .result .render-label {
+    gap: 1px;
+  }
+  .transform-demo .result {
+    padding-left: 5%;
+  }
+  .transform-demo .result .status {
+    font-size: 12px;
+    margin-top: 7px;
+  }
+  .transform-demo .result .art {
+    left: 39%;
+    right: 1%;
+  }
+  .transform-demo #output-title small {
+    font-size: 12px;
+    color: #076549;
+    font-weight: 540;
+  }
+  .transform-demo .action p span {
+    display: inline;
+  }
+}
+@media (max-width: 370px) {
+  .transform-demo #turn {
+    padding: 9px 7px;
+  }
+  .transform-demo #turn svg {
+    display: none;
+  }
+  .transform-demo .property span {
+    display: block;
+    margin-top: 1px;
+  }
+  .transform-demo .buttons button {
+    font-size: 13px;
+  }
+  .transform-demo .result .status {
+    font-size: 11px;
+  }
+  .transform-demo .doc .art {
+    left: 43%;
+  }
+  .transform-demo #output-title small {
+    font-size: 11px;
+  }
+}

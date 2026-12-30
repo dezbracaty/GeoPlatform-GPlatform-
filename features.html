@@ -9,6 +9,8 @@
     <link rel="icon" href="assets/brand/desktop-mark.png">
     <link rel="stylesheet" href="styles.css?v=vane-06">
     <link rel="stylesheet" href="motion.css?v=journal-firehorse-1">
+    <link rel="stylesheet" href="transform.css?v=vane-1">
+    <script src="transform.js?v=vane-1" defer></script>
     <script src="motion.js?v=journal-firehorse-1" defer></script>
   </head>
   <body>
@@ -31,11 +33,11 @@
           <div>
             <div class="eyebrow">从操作到文档状态</div>
             <h1>平台架构</h1>
-            <p class="lede">用一次模型导入的撤销与重做，理解交互如何写入文档，视图如何随文档状态更新。</p>
+            <p class="lede">从旋转叶轮到撤销模型导入，了解操作如何改变文档，渲染后端如何更新画面。</p>
           </div>
           <aside class="profile">
-            <strong>视口和文档 · 先对照再操作</strong>
-            <p>跟随视口变化、移动与撤销，核对文档位置和角度。</p>
+            <strong>数据与渲染 · 交互示意</strong>
+            <p>转动一次叶轮，看三个画面如何根据同一份文档重绘。</p>
             <a class="inline-link" href="#isolation">查看数据与渲染隔离 ↓</a>
           </aside>
         </div>
@@ -44,12 +46,12 @@
   <div class="wrap">
     <div class="section-title">
       <h2>一次操作如何贯穿平台</h2>
-      <p>通过 Firehorse 的 AI 切片、Vane 06 的摆盘和 Cube Gears 的回放，了解界面、文档和视口如何协作。</p>
+      <p>通过 Firehorse 的 AI 切片、Vane 06 的旋转和 Cube Gears 的回放，了解界面、文档和视口如何协作。</p>
     </div>
     <div class="platform-flow" role="group" aria-label="平台协作关系">
       <article><h3>操作入口</h3><p>准备工作区、编辑菜单和 AI 助手提交动作。</p></article>
       <article><h3>文档与事务</h3><p>模型的变换进入文档，编辑菜单可以撤销已提交的变更。</p></article>
-      <article><h3>DBSync 与视口</h3><p>对象变化经同步层进入渲染。准备看盘位，真实渲染看外观。</p></article>
+      <article><h3>DBSync 与视口</h3><p>适配器收到变更通知后，读取文档中的最新数据并更新画面。</p></article>
       <article><h3>Journal</h3><p>录制操作序列，在独立回放会话中复现，再核对结果。</p></article>
     </div>
     <nav class="platform-jump" aria-label="平台架构章节">
@@ -82,42 +84,179 @@
           </div>
         </div>
       </section>
-<section class="section critical" id="isolation">
+<section class="section critical" id="isolation" aria-labelledby="transform-title">
   <span class="deep-link" id="state-start" aria-hidden="true"></span>
   <span class="deep-link" id="state-start-tab" aria-hidden="true"></span>
+  <span class="deep-link" id="state-view" aria-hidden="true"></span>
+  <span class="deep-link" id="state-view-tab" aria-hidden="true"></span>
+  <span class="deep-link" id="state-move" aria-hidden="true"></span>
+  <span class="deep-link" id="state-move-tab" aria-hidden="true"></span>
+  <span class="deep-link" id="state-undo" aria-hidden="true"></span>
+  <span class="deep-link" id="state-undo-tab" aria-hidden="true"></span>
   <div class="wrap">
-    <div class="section-title">
-      <h2>视角变了，模型数据什么时候才变</h2>
-      <p>在同一文档里切换「准备」和「真实渲染」。改变镜头后回准备页复读坐标；实际移动模型后，两种视图都出现位置变化。</p>
-    </div>
-    <div class="real-inspect ai-inspect">
-      <figure class="motion-player architecture-film">
-      <div class="motion-frame">
-        <video muted playsinline loop preload="none" poster="assets/motion/document-two-views.jpg" data-src="assets/motion/document-two-views.mp4" aria-label="准备与真实渲染切换、模型移动和撤销"></video>
-        <img class="motion-poster" src="assets/motion/document-two-views.jpg" loading="lazy" decoding="async" alt="">
+    <div class="transform-demo">
+      <div class="intro">
+        <div>
+          <p class="kicker">数据与渲染隔离</p>
+          <h2 id="transform-title">转动叶轮，<span>三路重绘</span></h2>
+        </div>
+        <ol class="overview" aria-label="架构总览">
+          <li class="node">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 7l14 5-6 2.5L12 21 7 7ZM3 3l1.5 1.5M2 10h2M10 2v2M17 17l4 4" />
+            </svg>
+            <strong>应用交互</strong>
+            <small>处理用户操作</small>
+          </li>
+          <li class="path"><span>写入变换</span></li>
+          <li class="node">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m2 7 10-5 10 5-10 5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5" />
+            </svg>
+            <strong>Data</strong>
+            <small>保存模型与变换</small>
+          </li>
+          <li class="path"><span>变更通知</span></li>
+          <li class="node">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="15" rx="2" />
+              <path d="M12 18v3m-4 0h8m-8-13 4-2 4 2v5l-4 2-4-2V8l4 2 4-2m-4 2v5" />
+            </svg>
+            <strong>渲染后端</strong>
+            <small>读取最新数据并重绘</small>
+          </li>
+        </ol>
       </div>
-      <div class="motion-toolbar">
-        <button class="motion-toggle" type="button" aria-label="播放或暂停：准备与真实渲染切换、模型移动和撤销">播放</button>
-        <span class="motion-state">静音 · 进入视野播放</span>
-        <a class="inline-link" href="assets/motion/document-two-views.mp4">打开完整 MP4 ↗</a>
-      </div>
-      <figcaption class="motion-caption">同一文档连续切换视图。真渲染展示视口，世界坐标在准备页读取。</figcaption>
-    </figure>
-      <aside class="lesson-side">
-        <h3>准备页世界坐标</h3>
-        <dl class="native-values seven-readings">
-          <div id="state-view"><span class="deep-link" id="state-view-tab" aria-hidden="true"></span><dt>只变镜头前后</dt><dd>X 110 / Y 110 / Z 7.6 mm</dd></div>
-          <div id="state-move"><span class="deep-link" id="state-move-tab" aria-hidden="true"></span><dt>沿 X 轴移动后</dt><dd>X 151.856 / Y 110 / Z 7.6 mm</dd></div>
-          <div id="state-undo"><span class="deep-link" id="state-undo-tab" aria-hidden="true"></span><dt>编辑菜单撤销后</dt><dd>X 回到 110 mm</dd></div>
-        </dl>
-        <p class="support-callout">视角片段与变换片段均取自同一测试文档。网页读数摘自准备页的原生移动面板。</p>
-      </aside>
+      <figure class="demo" aria-label="同一份 Vane 06 模型数据的不同渲染示意">
+        <div class="figure">
+          <h3 id="doc-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <ellipse cx="12" cy="5.5" rx="8.5" ry="3.5" />
+              <path d="M3.5 5.5v13C3.5 23 20.5 23 20.5 18.5v-13M3.5 12c0 4.5 17 4.5 17 0" />
+            </svg>
+            <b>Data</b>
+            <span>文档中的模型数据</span>
+          </h3>
+          <div class="doc">
+            <div class="art">
+              <canvas
+                id="mesh"
+                width="1120"
+                height="708"
+                role="img"
+                aria-label="Vane 06 的网格结构，用部分顶点和连线示意模型几何"
+              ></canvas>
+            </div>
+            <div class="edit">
+              <div class="field">
+                <div class="property">
+                  实例变换
+                  <span>Transform</span>
+                </div>
+                <div class="value">
+                  <span>旋转</span>
+                  <span id="before" hidden>0° →</span>
+                  <b id="angle">0°</b>
+                </div>
+              </div>
+              <div class="buttons">
+                <button disabled id="turn" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0 0 5m0-11v6h-6" /></svg>
+                  <span>加载模型中</span>
+                </button>
+                <button id="reset" type="button" disabled>复位</button>
+              </div>
+            </div>
+            <p class="sr" role="status" aria-atomic="true" id="announce"></p>
+            <noscript>请启用 JavaScript 查看叶轮旋转和重绘示意。</noscript>
+          </div>
+          <div class="route" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg">
+              <path class="stem" />
+              <path class="branch" data-to="web" />
+              <path class="branch" data-to="vtk" />
+              <path class="branch" data-to="filament" />
+              <circle class="port" r="4" />
+              <circle class="pulse" data-for="web" r="5" visibility="hidden" />
+              <circle class="pulse" data-for="vtk" r="5" visibility="hidden" />
+              <circle class="pulse" data-for="filament" r="5" visibility="hidden" />
+            </svg>
+            <span id="notice">变更通知</span>
+          </div>
+          <h3 id="output-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5m-9 5v10" />
+            </svg>
+            不同渲染后端
+            <small>读取文档，各自重绘</small>
+          </h3>
+          <div class="outputs" role="group" aria-labelledby="output-title">
+            <div class="result" data-key="web" data-state="ready">
+              <span class="render-label">
+                <strong>Web</strong>
+                <small>浏览器示例</small>
+                <span class="status">当前 0°</span>
+              </span>
+              <span class="art"><canvas id="web" width="1120" height="708" aria-hidden="true"></canvas></span>
+            </div>
+            <div class="result" data-key="vtk" data-state="ready">
+              <span class="render-label">
+                <strong>VTK</strong>
+                <small>本地后端</small>
+                <span class="status">当前 0°</span>
+              </span>
+              <span class="art"><canvas id="vtk" width="1120" height="708" aria-hidden="true"></canvas></span>
+            </div>
+            <div class="result" data-key="filament" data-state="ready">
+              <span class="render-label">
+                <strong>Filament</strong>
+                <small>本地后端</small>
+                <span class="status">当前 0°</span>
+              </span>
+              <span class="art"><canvas id="filament" width="1120" height="708" aria-hidden="true"></canvas></span>
+            </div>
+          </div>
+        </div>
+        <figcaption class="action" id="scope">
+          <div class="tag">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M9 9l9 3-4 2-2 4Z" />
+            </svg>
+            架构示意
+          </div>
+          <p><span>网页模拟通知和重绘，未调用本地引擎。</span></p>
+        </figcaption>
+      </figure>
+      <details id="basis">
+        <summary>
+          技术依据与演示范围
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg>
+        </summary>
+        <div class="notes">
+          <article>
+            <h4>通知指出哪里变了</h4>
+            <p>
+              旋转操作修改文档里叶轮实例的 Transform。通知标明对象和变更属性。图中的 0° 与 30°
+              用来解释变换，通知本身不携带新角度、几何或画面。
+            </p>
+            <small>ModelOrientationWidgetHandler · ActorDB · DocumentChange · IDocumentReadView</small>
+          </article>
+          <article>
+            <h4>后端各自读取当前变换</h4>
+            <p>
+              VTK 和 Filament 的适配器各自处理变更，读取当前实例并更新场景。Web 仅为浏览器示例。三路使用同一份 Vane
+              06 几何，颜色、时间间隔和先后顺序仅为讲解设计。
+            </p>
+            <small>ModelInstanceDBSync · FilamentModelInstanceDBSync</small>
+          </article>
+        </div>
+      </details>
     </div>
-  <details class="stage-map" id="threading">
-            <summary>早期多线程渲染资料</summary>
-            <a class="inline-link" href="assets/media/multithreadrender.mp4">打开早期演示（MP4） →</a>
-          </details>
-</div>
+    <details class="stage-map" id="threading">
+      <summary>早期多线程渲染资料</summary>
+      <a class="inline-link" href="assets/media/multithreadrender.mp4">打开早期演示（MP4） →</a>
+    </details>
+  </div>
 </section>
 <section class="arch-evidence" id="history">
         <span class="deep-link" id="transaction" aria-hidden="true"></span><span class="deep-link" id="feature-cases" aria-hidden="true"></span>
