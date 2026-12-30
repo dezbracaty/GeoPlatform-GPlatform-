@@ -1,56 +1,41 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta
-      name="description"
-      content="探索 GeoPlatform 的数据渲染分离、事务系统、Journal 回放与验证、渲染后端和 AI 操作。"
-    />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="探索 GeoPlatform 的数据渲染分离、事务系统、Journal 回放与验证、渲染后端和 AI 操作。">
     <title>平台架构 · GeoPlatform</title>
-    <link rel="icon" href="assets/brand/desktop-mark.png" />
-    <link rel="stylesheet" href="transform.css?v=vane-1" />
-    <link rel="stylesheet" href="architecture.css?v=video-1" />
+    <link rel="icon" href="assets/brand/desktop-mark.png">
+    <link rel="stylesheet" href="styles.css?v=vane-06">
+    <link rel="stylesheet" href="transform.css?v=site-nav-1">
+    <link rel="stylesheet" href="architecture.css?v=site-nav-1">
     <script defer src="transform.js?v=vane-2"></script>
-    <script defer src="architecture.js?v=video-1"></script>
+    <script defer src="architecture.js?v=site-nav-1"></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
-    <header>
-      <div class="wrap">
-        <a href="index.html" class="brand"
-          ><img src="assets/brand/desktop-mark.png" width="34" height="34" alt="" />GeoPlatform</a
-        ><button id="menu" aria-controls="nav" aria-expanded="false">
-          章节目录 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>
-        </button>
-        <nav id="nav" aria-label="章节导航">
-          <a href="#isolation">数据渲染分离</a><a href="#transaction">事务系统</a><a href="#journal">Journal 系统</a
-          ><a href="#backend">多渲染后端系统</a><a href="#ai-example">AI 操作程序能力</a>
+    <header class="topbar">
+      <div class="wrap head">
+        <a class="brand" href="index.html"><img src="assets/brand/desktop-mark.png" alt="" width="35" height="35">GeoPlatform</a>
+        <nav class="nav" aria-label="主要导航">
+          <a href="index.html">首页</a>
+          <a href="cases.html">3D 打印工作流</a>
+          <a href="features.html" aria-current="page">平台架构</a>
+          <a href="tutorials.html">教程与演示</a>
         </nav>
-        <details id="site-menu">
-          <summary aria-label="站点导航">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18" /></svg>
-          </summary>
-          <nav aria-label="主要导航">
-            <a href="index.html">首页</a><a href="cases.html">3D 打印工作流</a
-            ><a href="features.html" aria-current="page">平台架构</a><a href="tutorials.html">教程与演示</a
-            ><a href="index.html#contact">联系合作</a>
-          </nav>
-        </details>
+        <a class="head-link" href="index.html#contact">联系合作</a>
       </div>
     </header>
-    <main id="main">
-      <div id="platform-overview">
-        <div class="wrap">
-          <div class="mast">
-            <div class="lead">
-              <div class="eyebrow">GeoPlatform <i></i> Architecture</div>
-              <h1>平台架构</h1>
-              <p>
-                GeoPlatform 让多个视口共用一份文档，支持撤销编辑和 AI 操作，还能用 Journal
-                复现操作、验证修复和演示教程。
-              </p>
-            </div>
+    <main class="architecture" id="main">
+      <div class="page-intro" id="platform-overview">
+        <div class="wrap intro-grid">
+          <div>
+            <div class="eyebrow">GeoPlatform · 技术原理</div>
+            <h1>平台架构</h1>
+            <p class="lede">GeoPlatform 让多个视口共用一份文档，支持撤销编辑和 AI 操作，还能用 Journal 复现操作、验证修复和演示教程。</p>
+          </div>
+          <div class="model-art">
             <div class="illustration" role="img" aria-label="同一个叶轮的网格结构与着色外观">
               <svg viewBox="0 0 600 370" aria-hidden="true" class="draft">
                 <defs>
@@ -73,42 +58,16 @@
               ><canvas id="solid" width="1120" height="708"></canvas><b>模型数据</b><b>渲染画面</b>
             </div>
           </div>
-          <nav class="chapters" aria-label="五个章节总览">
-            <a href="#isolation"
-              ><span
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3 7 12 2l9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5" /></svg
-                ><i>01</i></span
-              ><strong>数据渲染分离</strong><small>数据变了，画面怎么变？</small
-              ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" /></svg></a
-            ><a href="#transaction"
-              ><span
-                ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6M12 7v6l3 1" /></svg
-                ><i>02</i></span
-              ><strong>事务系统</strong><small>哪些修改一起撤销？</small
-              ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" /></svg></a
-            ><a href="#journal"
-              ><span
-                ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM10 8l6 4-6 4z" /></svg
-                ><i>03</i></span
-              ><strong>Journal 系统</strong><small>复现、回归与教程</small
-              ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" /></svg></a
-            ><a href="#backend"
-              ><span
-                ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10H4zM12 14v4M5 21v-3h14v3" /></svg
-                ><i>04</i></span
-              ><strong>多渲染后端系统</strong><small>不同视口怎么接入？</small
-              ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" /></svg></a
-            ><a href="#ai-example"
-              ><span
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M10 5q1 8 8 8-7 1-8 8-1-7-8-8 7 0 8-8ZM18 2v6M15 5h6" /></svg
-                ><i>05</i></span
-              ><strong>AI 操作程序能力</strong><small>指令怎样变成动作？</small
-              ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" /></svg
-            ></a>
-          </nav>
         </div>
+      </div>
+      <div class="wrap">
+        <nav class="rail chapters" aria-label="五个章节总览">
+          <a href="#isolation"><span class="num">01</span><strong>数据渲染分离</strong><small>数据变了，画面怎么变？</small></a>
+          <a href="#transaction"><span class="num">02</span><strong>事务系统</strong><small>哪些修改一起撤销？</small></a>
+          <a href="#journal"><span class="num">03</span><strong>Journal 系统</strong><small>复现、回归与教程</small></a>
+          <a href="#backend"><span class="num">04</span><strong>多渲染后端系统</strong><small>不同视口怎么接入？</small></a>
+          <a href="#ai-example"><span class="num">05</span><strong>AI 操作程序能力</strong><small>指令怎样变成动作？</small></a>
+        </nav>
       </div>
       <section id="isolation" aria-labelledby="h0" tabindex="-1">
         <span id="state-start" class="legacy-anchor" aria-hidden="true"></span
@@ -123,7 +82,7 @@
         <div class="wrap">
           <div class="sectionhead">
             <div>
-              <div class="label"><em>01</em>数据渲染分离</div>
+              <div class="chapter-label"><em>01</em>数据渲染分离</div>
               <h2 id="h0">转动叶轮，<span>三路重绘</span></h2>
             </div>
             <p>文档保存模型和角度。通知指出哪个对象的哪一项变了，显示端通过只读接口取回最新角度，再重绘画面。</p>
@@ -264,7 +223,7 @@
         <div class="wrap">
           <div class="sectionhead">
             <div>
-              <div class="label"><em>02</em>事务系统</div>
+              <div class="chapter-label"><em>02</em>事务系统</div>
               <h2 id="h1">一组变更，<span>一次撤销</span></h2>
             </div>
             <p>创建叶轮时，模型对象、部件和盘上的实例一起写入文档。提交后，这组变更在历史中只占一步。</p>
@@ -316,7 +275,7 @@
         <div class="wrap">
           <div class="sectionhead">
             <div>
-              <div class="label"><em>03</em>Journal 系统</div>
+              <div class="chapter-label"><em>03</em>Journal 系统</div>
               <h2 id="h2">操作回放，<span>三种用途</span></h2>
             </div>
             <p>Journal 让程序重走操作步骤，既能复盘 Bug、验证修复，也能按课程脚本演示操作。</p>
@@ -636,7 +595,7 @@
         <div class="wrap">
           <div class="sectionhead">
             <div>
-              <div class="label"><em>04</em>多渲染后端系统</div>
+              <div class="chapter-label"><em>04</em>多渲染后端系统</div>
               <h2 id="h3">一套接口，<span>两种后端</span></h2>
             </div>
             <p>
@@ -708,7 +667,7 @@
         <div class="wrap">
           <div class="sectionhead">
             <div>
-              <div class="label"><em>05</em>AI 操作程序能力</div>
+              <div class="chapter-label"><em>05</em>AI 操作程序能力</div>
               <h2 id="h4">一句指令，<span>程序逐步执行</span></h2>
             </div>
             <p>AI 把请求拆成应用已开放的动作。程序检查参数，交给对应工具执行，再把执行结果返回给助手。</p>
@@ -779,19 +738,20 @@
           </details>
         </div>
       </section>
-    </main>
-    <footer>
-      <div class="wrap row">
-        <b>© GeoPlatform</b>
-        <nav aria-label="站点链接">
-          <a href="assets/media/vane-06/Vane-06.stl" download>下载样件 STL</a><a href="index.html#contact">联系合作</a
-          ><a href="#main">回到总览 ↑</a>
-        </nav>
-      </div>
-    </footer>
     <dialog aria-label="查看实机原图">
       <form method="dialog"><button>关闭原图 ×</button></form>
       <img alt="" />
     </dialog>
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <p>© GeoPlatform</p>
+        <nav aria-label="站点链接">
+          <a href="assets/media/vane-06/Vane-06.stl" download>下载样件 STL</a>
+          <a href="index.html#contact">联系合作</a>
+          <a href="#main">回到总览 ↑</a>
+        </nav>
+      </div>
+    </footer>
   </body>
 </html>

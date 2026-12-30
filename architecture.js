@@ -260,36 +260,7 @@
   }
   addEventListener("scroll", checkViewport, { passive: true });
   addEventListener("resize", checkViewport);
-  const menu = $("#menu"),
-    nav = $("#nav");
-  function closeMenu() {
-    menu.setAttribute("aria-expanded", "false");
-  }
-  menu.onclick = () => menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
-      closeMenu();
-      menu.focus();
-    }
-  });
-  document.addEventListener("click", (e) => {
-    if (!menu.contains(e.target)) closeMenu();
-  });
-  document.addEventListener("focusin", (e) => {
-    if (!e.target.closest("header")) closeMenu();
-  });
-  const siteMenu = $("#site-menu");
-  function closeSiteMenu(e) {
-    if (!siteMenu.contains(e.target)) siteMenu.open = false;
-  }
-  document.addEventListener("click", closeSiteMenu);
-  document.addEventListener("focusin", closeSiteMenu);
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && siteMenu.open) {
-      siteMenu.open = false;
-      siteMenu.querySelector("summary").focus();
-    }
-  });
+  const nav = $(".chapters");
   function mark() {
     const active = sections.filter((s) => s.getBoundingClientRect().top < innerHeight * 0.35).pop();
     for (const a of nav.children) {
@@ -392,7 +363,7 @@
           b.dataset.step === "14.8"
             ? "三项操作在同一段快速完成。请查看助手面板中的执行清单。"
             : "所选步骤为「" + b.querySelector("b").textContent + "」，可点击播放实录。";
-        if (v.getBoundingClientRect().top < 60) v.scrollIntoView({ block: "start" });
+        if (v.getBoundingClientRect().top < header.offsetHeight) v.scrollIntoView({ block: "start" });
       }),
   );
   const tabs = all(".j-tabs [role=tab]");
@@ -469,9 +440,13 @@
   };
   function jump() {
     pauseAll();
-    closeMenu();
-    siteMenu.open = false;
     const hash = location.hash.slice(1);
+    // Back restores the original scroll position. Keep Tab on that same menu.
+    if (!hash) {
+      const link = [...nav.children].find((item) => item.hash === history.state?.chapterLink);
+      link?.focus({ preventScroll: true });
+      return;
+    }
     const t = document.getElementById(aliases[hash] || (/^state-/.test(hash) ? "isolation" : hash));
     if (!t) return;
     if (t.id === "journal") useJournal("reproduce");
@@ -497,6 +472,9 @@
     a.addEventListener("click", (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
+      if (!location.hash && nav.contains(a)) {
+        history.replaceState({ ...history.state, chapterLink: a.hash }, "");
+      }
       if (location.hash !== a.hash) history.pushState(null, "", a.hash);
       jump();
     }),
