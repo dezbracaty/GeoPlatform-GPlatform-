@@ -161,8 +161,7 @@ const motionPlayback = (() => {
       if (attempt === previous) clearTimeout(attempt.timeout);
       else if (attempt.kind !== "manual" || kind !== "manual") stop(attempt);
     }
-    const { video } = clip;
-    const target = clip.position ?? clip.startTime;
+    const { video, position: target } = clip;
     const attempt = { clip, kind, target };
     attempts.set(clip, attempt);
     if (kind === "auto") video.muted = true;
@@ -221,8 +220,7 @@ const motionPlayback = (() => {
       frame.append(video, poster, button, status);
     }
     status.setAttribute("role", "status");
-    const startTime = Number(video.dataset.startTime);
-    const clip = { video, box, frame, button, status, startTime: startTime > 0 && Number.isFinite(startTime) ? startTime : undefined };
+    const clip = { video, box, frame, button, status };
     clips.set(video, clip);
     showPlay(clip);
     button.addEventListener("click", () => manualButton(clip));
