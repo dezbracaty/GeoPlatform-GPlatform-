@@ -1,116 +1,309 @@
-const running = new Set();
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-const narrow = matchMedia("(max-width: 570px)");
-const players = Array.from(document.querySelectorAll(".motion-player"), (box) => {
-  const video = box.querySelector("video");
-  video.muted = true;
-  return {
-    box, video, toggle: box.querySelector(".motion-toggle"),
-    state: box.querySelector(".motion-state"), ratio: 0, userPaused: false, blocked: false
-  };
-});
-let current = null;
-let preferred = null;
+const motionPlayback = (() => {
+  const desktop = matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const iPadDesktopMode = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  const header = document.querySelector(".topbar");
+  const clips = new Map();
+  let owner;
+  let candidateTimer;
+  let pageReady = document.readyState === "complete";
+  let focused = true;
+  let autoplayDenied = false;
 
-function findVisible() {
-  const candidates = players.filter((item) => item.ratio >= .48 && !item.box.closest("[hidden]"));
-  if (preferred && candidates.includes(preferred)) return preferred;
-  const center = innerHeight / 2;
-  return candidates.sort((a, b) => {
-    const middle = (item) => {
-      const bounds = item.video.getBoundingClientRect();
-      return Math.abs((bounds.top + bounds.bottom) / 2 - center);
-    };
-    return middle(a) - middle(b);
-  })[0] || null;
-}
-
-function status(item, text) {
-  item.state.textContent = text;
-}
-
-function choose() {
-  const next = document.hidden ? null : findVisible();
-  current = next;
-  for (const item of players) {
-    if (item !== next && (!item.video.paused || running.has(item))) item.video.pause();
+  function visibleArea(video, bounds = video.getBoundingClientRect()) {
+    const top = header?.getBoundingClientRect().bottom ?? 0;
+    return Math.max(0, Math.min(bounds.right, innerWidth) - Math.max(bounds.left, 0))
+      * Math.max(0, Math.min(bounds.bottom, innerHeight) - Math.max(bounds.top, top));
   }
-  if (!next || next.userPaused || next.blocked || (reduced.matches && preferred !== next)) return;
-  if (!next.video.getAttribute("src")) {
-    const { src, mobileSrc, mobilePoster } = next.video.dataset;
-    if (narrow.matches && mobileSrc) {
-      next.video.poster = mobilePoster;
-      next.video.src = mobileSrc;
+
+  function isFullscreen(video) {
+    return video.webkitDisplayingFullscreen || document.fullscreenElement === video;
+  }
+
+  function desktopMotion() {
+    return desktop.matches && !iPadDesktopMode && !reducedMotion.matches;
+  }
+
+  function canAutoPlay() {
+    return pageReady && focused && !document.hidden && desktopMotion() && !autoplayDenied;
+  }
+
+  function setButton(clip, label, status = "", busy = false) {
+    clip.button.textContent = label;
+    clip.button.setAttribute("aria-label", label + "：" + clip.video.getAttribute("aria-label"));
+    if (busy) clip.button.setAttribute("aria-disabled", "true");
+    else clip.button.removeAttribute("aria-disabled");
+    clip.status.textContent = status;
+  }
+
+  function showPlay(clip, label = clip.cued ? "播放定位片段" : "播放", status = "") {
+    clip.video.controls = false;
+    clip.video.removeAttribute("tabindex");
+    clip.button.hidden = false;
+    clip.box?.classList.remove("has-frame");
+    setButton(clip, label, status);
+  }
+
+  function stop({ remember = true } = {}) {
+    if (!owner) return;
+    const { clip, ready } = owner;
+    owner = undefined;
+    clearTimeout(clip.timeout);
+    const { video } = clip;
+    if (remember && ready && !video.ended && !video.seeking) {
+      clip.position = video.currentTime;
+    }
+    video.pause();
+    // A paused player can still fill its buffer. Release its source before any handoff.
+    video.removeAttribute("src");
+    video.preload = "none";
+    video.load();
+    showPlay(clip);
+  }
+
+  function disarm() {
+    clearTimeout(candidateTimer);
+    stop();
+  }
+
+  function scheduleCandidate() {
+    clearTimeout(candidateTimer);
+    if (!canAutoPlay() || (owner && owner.kind !== "auto")) return;
+    candidateTimer = setTimeout(() => {
+      if (!canAutoPlay() || (owner && owner.kind !== "auto")) return;
+      if (owner) {
+        const { video } = owner.clip;
+        const bounds = video.getBoundingClientRect();
+        if (isFullscreen(video) || visibleArea(video, bounds) >= bounds.width * bounds.height * 0.45) return;
+      }
+      let best;
+      let largest = 0;
+      for (const clip of clips.values()) {
+        if (clip.suppressed || clip.blocked) continue;
+        const { video } = clip;
+        const bounds = video.getBoundingClientRect();
+        const visible = visibleArea(video, bounds);
+        if (!visible || visible < bounds.width * bounds.height * 0.45) continue;
+        if (video.hasAttribute("data-primary-video") && scrollY <= 1) {
+          best = clip;
+          break;
+        }
+        if (visible > largest) {
+          best = clip;
+          largest = visible;
+        }
+      }
+      if (best) start(best, "auto");
+    }, 320);
+  }
+
+  function checkViewport() {
+    if (owner) {
+      const { video } = owner.clip;
+      if (video.closest("[hidden]") || (!isFullscreen(video) && !visibleArea(video))) stop();
+    }
+    scheduleCandidate();
+  }
+
+  function fail(attempt, denied = false) {
+    if (owner !== attempt) return;
+    const { clip, kind } = attempt;
+    if (kind === "auto") {
+      clip.blocked = true;
+      if (denied) autoplayDenied = true;
+    }
+    stop();
+    if (denied && kind === "auto") {
+      showPlay(clip, "点击播放", "浏览器已阻止自动播放，可以手动播放。");
     } else {
-      next.video.src = src;
+      showPlay(clip, "重试播放", "视频暂时无法播放。");
     }
   }
-  if (!next.video.paused || running.has(next)) return;
-  running.add(next);
-  status(next, "正在缓冲…");
-  next.video.play().then(() => {
-    if (current !== next || next.userPaused) next.video.pause();
-  }).catch((error) => {
-    if (error.name === "AbortError") return;
-    next.blocked = true;
-    status(next, "可点播放");
-  }).finally(() => {
-    running.delete(next);
-    if (current === next && next.video.paused && !next.blocked && !next.userPaused) requestAnimationFrame(choose);
-  });
-}
 
-const observer = new IntersectionObserver((entries) => {
-  for (const entry of entries) {
-    const item = players.find(({ video }) => video === entry.target);
-    item.ratio = entry.intersectionRatio;
-  }
-  choose();
-}, { threshold: [0, .48, .55, .7, .9, 1] });
-
-for (const item of players) {
-  observer.observe(item.video);
-  item.toggle.addEventListener("click", () => {
-    if (item.toggle.textContent === "暂停") {
-      item.userPaused = true;
-      item.video.pause();
-      status(item, "已暂停");
-    } else {
-      item.userPaused = false;
-      item.blocked = false;
-      preferred = item;
-      choose();
-    }
-  });
-  item.video.addEventListener("playing", () => {
-    if (current !== item || item.userPaused) {
-      item.video.pause();
+  function checkReady(attempt) {
+    if (!attempt || owner !== attempt || attempt.ready) return;
+    const { clip, kind, target } = attempt;
+    const { video } = clip;
+    if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA || video.seeking) return;
+    if (target !== undefined && Math.abs(video.currentTime - target) > 0.35) return;
+    if (kind !== "preview" && (!attempt.playing || video.paused)) return;
+    if (document.hidden || (!isFullscreen(video) && !visibleArea(video))) {
+      stop();
       return;
     }
-    if (!item.box.hasAttribute("data-first-activation")) {
-      item.box.dataset.firstActivation = String(navigator.userActivation?.hasBeenActive ?? "unavailable");
+    attempt.ready = true;
+    clearTimeout(clip.timeout);
+    const hadFocus = clip.button === document.activeElement;
+    video.controls = true;
+    video.tabIndex = 0;
+    clip.box?.classList.add("has-frame");
+    if (clip.box) {
+      setButton(clip, kind === "preview" ? "播放" : "暂停",
+        kind === "preview" ? "已定位，可点击播放。" : "播放中");
+    } else {
+      clip.button.hidden = true;
+      clip.status.textContent = kind === "preview" ? "已定位，可点击播放。" : "";
+      if (hadFocus) video.focus({ preventScroll: true });
     }
-    const reveal = () => item.box.classList.add("has-frame");
-    if ("requestVideoFrameCallback" in item.video) item.video.requestVideoFrameCallback(reveal);
-    else reveal();
-    item.toggle.textContent = "暂停";
-    status(item, "静音播放");
-  });
-  item.video.addEventListener("pause", () => {
-    item.toggle.textContent = "播放";
-    status(item, item.userPaused ? "已暂停" : "静音 · 进入视野播放");
-  });
-  item.video.addEventListener("error", () => {
-    item.blocked = true;
-    status(item, "可打开 MP4");
-  });
-}
-document.addEventListener("visibilitychange", choose);
-reduced.addEventListener("change", () => {
-  if (reduced.matches && current && preferred !== current) current.video.pause();
-  choose();
-});
+  }
 
+  function start(clip, kind) {
+    if (document.hidden || !visibleArea(clip.video)) return;
+    if (owner?.clip === clip && owner.kind === kind) return;
+    clearTimeout(candidateTimer);
+    if (owner?.clip === clip) clearTimeout(clip.timeout);
+    else stop();
+    const { video, position: target } = clip;
+    const attempt = { clip, kind, target };
+    owner = attempt;
+    if (kind === "auto") video.muted = true;
+    if (kind === "manual") clip.suppressed = true;
+    const label = target === undefined ? "正在加载…" : "正在定位…";
+    setButton(clip, label, label, kind !== "auto");
+    clip.timeout = setTimeout(() => fail(attempt), kind === "auto" ? 8000 : 18000);
+    if (!video.hasAttribute("src")) {
+      video.preload = kind === "preview" ? "auto" : "none";
+      video.src = video.dataset.src;
+      // Set a default start before metadata while the manual play call still has user activation.
+      if (target !== undefined) video.currentTime = target;
+    }
+    if (kind === "preview") checkReady(attempt);
+    else video.play().catch((error) => fail(attempt, error.name === "NotAllowedError"));
+  }
+
+  function manualButton(clip) {
+    if (owner?.clip === clip && owner.kind !== "preview") {
+      if (owner.ready) {
+        clip.suppressed = true;
+        stop();
+        return;
+      }
+      if (owner.kind === "manual") return;
+    }
+    start(clip, "manual");
+  }
+
+  const observe = new IntersectionObserver(checkViewport);
+  for (const video of document.querySelectorAll("video[data-src]")) {
+    const box = video.closest(".motion-player");
+    let button = box?.querySelector(".motion-toggle");
+    let status = box?.querySelector(".motion-state");
+    if (!button) {
+      const frame = document.createElement("div");
+      frame.className = "deferred-video";
+      video.before(frame);
+      button = document.createElement("button");
+      button.className = "motion-toggle deferred-video-play";
+      button.type = "button";
+      status = document.createElement("span");
+      status.className = "deferred-video-status";
+      frame.append(video, button, status);
+    }
+    status.setAttribute("role", "status");
+    const clip = { video, box, button, status };
+    clips.set(video, clip);
+    showPlay(clip);
+    button.addEventListener("click", () => manualButton(clip));
+    observe.observe(video);
+
+    video.addEventListener("loadedmetadata", () => {
+      if (owner?.clip !== clip || owner.target === undefined) return;
+      if (Math.abs(video.currentTime - owner.target) > 0.08) video.currentTime = owner.target;
+    });
+    for (const event of ["seeked", "loadeddata", "playing"]) {
+      video.addEventListener(event, () => {
+        if (owner?.clip !== clip) return;
+        if (event === "playing") owner.playing = true;
+        checkReady(owner);
+      });
+    }
+    video.addEventListener("play", () => {
+      if (video.paused) return;
+      if (owner?.clip !== clip || document.hidden) {
+        video.pause();
+      } else if (owner.kind === "preview") {
+        owner.kind = "manual";
+        clip.suppressed = true;
+        setButton(clip, "暂停");
+      }
+    });
+    function takeNativeControl(event) {
+      if (!event.isTrusted || owner?.clip !== clip || owner.kind !== "auto" || !owner.ready) return;
+      owner.kind = "manual";
+      clip.suppressed = true;
+    }
+    video.addEventListener("pointerdown", takeNativeControl);
+    video.addEventListener("keydown", takeNativeControl);
+    video.addEventListener("pause", () => {
+      if (owner?.clip !== clip || owner.kind === "preview" || !video.paused || !owner.ready || video.ended) return;
+      if (!document.hidden && visibleArea(video)) clip.suppressed = true;
+      const hadFocus = video === document.activeElement;
+      stop();
+      if (hadFocus && !document.hidden) button.focus({ preventScroll: true });
+    });
+    video.addEventListener("error", () => {
+      if (owner?.clip === clip && video.error) fail(owner);
+    });
+    video.addEventListener("ended", () => {
+      if (owner?.clip !== clip || !video.ended) return;
+      clip.suppressed = true;
+      clip.cued = false;
+      clip.position = undefined;
+      stop({ remember: false });
+      showPlay(clip, "重播");
+    });
+  }
+
+  addEventListener("load", () => {
+    pageReady = true;
+    scheduleCandidate();
+  }, { once: true });
+  addEventListener("pagehide", () => {
+    pageReady = false;
+    disarm();
+  });
+  addEventListener("pageshow", () => {
+    pageReady = document.readyState === "complete";
+    scheduleCandidate();
+  });
+  addEventListener("blur", () => {
+    focused = false;
+    if (!owner || !isFullscreen(owner.clip.video)) disarm();
+  });
+  addEventListener("focus", () => {
+    focused = true;
+    scheduleCandidate();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) disarm();
+    else scheduleCandidate();
+  });
+  function conditionsChanged() {
+    if (owner && owner.kind !== "manual" && !desktopMotion()) stop();
+    checkViewport();
+  }
+  desktop.addEventListener("change", conditionsChanged);
+  reducedMotion.addEventListener("change", conditionsChanged);
+  addEventListener("scroll", checkViewport, { passive: true });
+  addEventListener("resize", checkViewport);
+  addEventListener("hashchange", checkViewport);
+
+  function locate(videos, times, preview = false) {
+    if (owner) stop({ remember: !videos.includes(owner.clip.video) });
+    videos.forEach((video, index) => {
+      const clip = clips.get(video);
+      clip.cued = true;
+      clip.position = times[index];
+      clip.suppressed = true;
+      showPlay(clip);
+    });
+    if (preview && desktopMotion() && focused) start(clips.get(videos[0]), "preview");
+  }
+
+  return { checkViewport, locate };
+})();
+
+// The existing tab selection and fragment routes run before the first candidate is chosen.
 document.querySelectorAll("[data-tabset]").forEach((group) => {
   const tabs = [...group.querySelectorAll(":scope > [role=tablist] [role=tab]")];
   function select(tab) {
@@ -120,10 +313,8 @@ document.querySelectorAll("[data-tabset]").forEach((group) => {
       entry.tabIndex = on ? 0 : -1;
       const panel = document.getElementById(entry.getAttribute("aria-controls"));
       panel.hidden = !on;
-      if (!on) panel.querySelectorAll(".manual-demo-video").forEach((video) => video.pause());
     }
-    preferred = null;
-    choose();
+    motionPlayback.checkViewport();
   }
   tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => select(tab));
@@ -157,82 +348,21 @@ document.querySelectorAll("[data-tabset]").forEach((group) => {
   if (ai) {
     const restoreAnchor = () => {
       if (location.hash === "#ai-control") select(ai);
-      if (journal && /^#journal-(camera|profile|result)$/.test(location.hash)) {
-        select(journal);
-      }
+      if (journal && /^#journal-(camera|profile|result)$/.test(location.hash)) select(journal);
     };
     restoreAnchor();
     addEventListener("hashchange", restoreAnchor);
   }
 });
 
-const lesson = players.find((item) => item.box.id === "print-lesson-player");
-if (lesson) {
-  const chapters = [...document.querySelectorAll("[data-lesson-time]")];
-  const caption = document.querySelector("#lesson-caption");
-  let queuedTime = null;
-  function markChapter(chapter) {
-    for (const other of chapters) other.setAttribute("aria-current", String(other === chapter));
-    caption.textContent = chapter.dataset.caption;
-  }
-  function visitChapter(chapter) {
-    queuedTime = Number(chapter.dataset.lessonTime);
-    markChapter(chapter);
-    lesson.userPaused = false;
-    lesson.blocked = false;
-    preferred = lesson;
-    lesson.video.scrollIntoView({ block: "center", behavior: "instant" });
-    if (lesson.video.readyState > 0) {
-      lesson.video.currentTime = queuedTime;
-      queuedTime = null;
-    }
-    choose();
-  }
-  chapters.forEach((chapter) => chapter.addEventListener("click", () => visitChapter(chapter)));
-  const visitChapterLink = () => {
-    const anchor = location.hash.slice(1);
-    const chapter = chapters.find((item) => item.id === anchor || item.id === anchor + "-tab");
-    if (chapter) visitChapter(chapter);
-  };
-  addEventListener("load", visitChapterLink, { once: true });
-  addEventListener("hashchange", visitChapterLink);
-  lesson.video.addEventListener("loadedmetadata", () => {
-    if (queuedTime !== null) {
-      lesson.video.currentTime = queuedTime;
-      queuedTime = null;
-    }
-  });
-  lesson.video.addEventListener("timeupdate", () => {
-    const chapter = [...chapters].reverse().find((item) => lesson.video.currentTime + .035 >= Number(item.dataset.lessonTime));
-    if (chapter) markChapter(chapter);
-  });
-}
-
-// These clips use the browser's controls and never enter the visibility autoplay queue.
-const manualClips = document.querySelectorAll(".manual-demo-video");
-if (manualClips.length) {
-  const pauseOffscreen = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting && document.fullscreenElement !== entry.target) entry.target.pause();
-    }
-  });
-  manualClips.forEach((video) => pauseOffscreen.observe(video));
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) manualClips.forEach((video) => video.pause());
-  });
-}
-
 for (const comparison of document.querySelectorAll(".journal-pair")) {
   const cues = [...comparison.querySelectorAll("[data-journal-cue]")];
-  const clips = comparison.querySelectorAll(".manual-demo-video");
+  const clips = [...comparison.querySelectorAll(".manual-demo-video")];
 
   function seek(cue) {
     if (!cue) return;
-    const times = cue.dataset.journalCue.split(" ").map(Number);
-    clips.forEach((video, index) => {
-      video.pause();
-      video.currentTime = times[index];
-    });
+    // Queue both positions. Only the side explicitly played should request its media.
+    motionPlayback.locate(clips, cue.dataset.journalCue.split(" ").map(Number));
     for (const link of cues) {
       if (link === cue) link.setAttribute("aria-current", "step");
       else link.removeAttribute("aria-current");

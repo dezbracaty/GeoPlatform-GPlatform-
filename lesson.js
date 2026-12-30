@@ -20,14 +20,12 @@ function followSection() {
   const step = steps.find((item) => item.hash === hash);
   if (!step) return;
 
-  courseVideo.pause();
-  courseVideo.preload = "metadata";
-  courseVideo.currentTime = Number(step.dataset.courseTime);
   for (const item of steps) {
     if (item === step) item.setAttribute("aria-current", "true");
     else item.removeAttribute("aria-current");
   }
   courseVideo.scrollIntoView({ block: "center", behavior: "instant" });
+  motionPlayback.locate([courseVideo], [Number(step.dataset.courseTime)], true);
 }
 
 for (const step of steps) {
