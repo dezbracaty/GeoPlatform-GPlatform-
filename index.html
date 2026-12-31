@@ -4,161 +4,197 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
-    <meta name="description" content="GeoPlatform 桌面软件平台。查看 3D 打印的实机切片、刀路预览，以及平台架构和操作演示。">
-    <title>首页 · GeoPlatform</title>
+    <meta name="description" content="GeoPlatform 是面向专业 3D 应用的桌面开发平台。查看机械 CAD、解剖教学和 3D 打印如何复用文档、选择、事务和原生视口。">
+    <title>GeoPlatform · 专业 3D 应用桌面开发平台</title>
     <link rel="icon" href="assets/brand/desktop-mark.png">
     <link rel="stylesheet" href="styles.css?v=vane-06">
-    <link rel="stylesheet" href="motion.css?v=single-video-2">
-    <script src="motion.js?v=single-video-2" defer></script>
+    <link rel="stylesheet" href="assets/site/shared.css">
+    <link rel="stylesheet" href="assets/site/story.css">
+    <script src="assets/site/video-dialog.js" defer></script>
+    <link rel="stylesheet" href="assets/site/first.css">
+    <script src="assets/site/story.js" defer></script>
+    <link rel="stylesheet" href="assets/site/capabilities.css">
+    <link rel="stylesheet" href="assets/site/wall.css">
+    <script src="assets/site/wall.js" type="module"></script>
+    <link rel="stylesheet" href="assets/site/white.css">
+    <link rel="stylesheet" href="assets/site/homepage.css">
   </head>
-  <body>
+  <body class="white home">
     <a class="skip" href="#main">跳到正文</a>
     <header class="topbar">
       <div class="wrap head">
         <a class="brand" href="index.html"><img src="assets/brand/desktop-mark.png" alt="" width="35" height="35">GeoPlatform</a>
         <nav class="nav" aria-label="主要导航">
           <a href="index.html" aria-current="page">首页</a>
-          <a href="cases.html">3D 打印工作流</a>
           <a href="features.html">平台架构</a>
+          <a href="#industries">行业案例</a>
           <a href="tutorials.html">教程与演示</a>
         </nav>
-        <a class="head-link" href="index.html#contact">联系合作</a>
+        <a class="head-link" href="#contact">联系合作</a>
       </div>
     </header>
+
     <main id="main">
-      <section class="home-hero" id="value">
-        <div class="wrap hero-grid">
-          <div class="hero-copy">
-            <div class="eyebrow">GeoPlatform 桌面端</div>
-            <h1><span>面向专业 3D 应用的</span><span>桌面软件平台</span></h1>
-            <p class="lede">在一个 3D 打印工作区里，从模型准备走到切片，再逐层检查生成的刀路。</p>
-            <span class="deep-link" id="workspace" aria-hidden="true"></span>
-            <span class="deep-link" id="architecture" aria-hidden="true"></span>
-            <span class="deep-link" id="features" aria-hidden="true"></span>
-            <div class="actions"><a class="btn" href="#demo">查看实机演示 <span aria-hidden="true">↓</span></a><a class="btn secondary" href="features.html">了解平台架构 <span aria-hidden="true">↗</span></a>
-            </div>
+      <section class="firehorse-hero" id="firehorse" aria-labelledby="home-title">
+        <div class="wrap firehorse-layout">
+          <div class="firehorse-copy">
+            <p class="firehorse-product" lang="en">GeoPlatform</p>
+            <h1 id="home-title">专业 3D 应用<br>开发平台</h1>
+            <p class="firehorse-summary">用一套桌面 SDK 复用渲染、交互和文档能力。Firehorse 展示彩色模型的渲染与切片。</p>
+            <a class="btn firehorse-action" id="demo" href="assets/motion/firehorse-hero.mp4"
+               data-video-title="Firehorse 3D 打印实录" data-poster="assets/site/media/firehorse-hero-preview.jpg"
+               data-playback-rate="1.5" data-primary-video>
+              <span aria-hidden="true">▶</span> 播放完整原片
+            </a>
           </div>
-          <figure class="app-stage hero-demo" id="demo">
-            <video data-primary-video data-playback-rate="1.5" class="manual-demo-video" muted playsinline preload="none"
-              poster="assets/motion/firehorse-hero.jpg" data-src="assets/motion/firehorse-hero.mp4"
-              aria-label="Firehorse 的真实渲染、切片与刀路预览"></video>
-            <noscript><a class="inline-link" href="assets/motion/firehorse-hero.mp4">打开 MP4 ↗</a></noscript>
-            <figcaption class="caption">
-              <span>Firehorse · 实机录屏</span>
-              <a class="inline-link" href="cases.html#slice">查看完整工作流 →</a>
+          <figure class="firehorse-figure" data-reel>
+            <div class="story-reel-frame firehorse-frame">
+              <video id="reel-hero" muted playsinline preload="none"
+                poster="assets/site/media/firehorse-hero-preview.jpg"
+                data-reel-source="assets/motion/firehorse-hero.mp4#t=17.5"
+                data-reel-start="17.5" data-reel-end="29.5" data-reel-rate="1.5" data-reel-group="firehorse"
+                aria-label="Firehorse 3D 打印应用中的彩色模型渲染" width="1440" height="994"></video>
+            </div>
+            <figcaption>
+              <span><strong>Firehorse</strong> 3D 打印应用实例</span>
+              <button type="button" data-reel-control hidden aria-controls="reel-hero" data-reel-label="Firehorse 彩色模型渲染">播放预览</button>
             </figcaption>
           </figure>
         </div>
       </section>
-      <section class="showcase" id="showcase">
-        <span class="deep-link" id="ai-control"></span><span class="deep-link" id="switch-matrix"></span>
+
+      <section class="home-wall" id="data-rendering" aria-labelledby="data-rendering-title">
         <div class="wrap">
-          <div class="showcase-head">
-            <div>
-              <div class="eyebrow">GeoPlatform 0.0.7 实拍</div>
-              <h2>选择一个演示</h2>
-            </div>
-            <p>选择演示后，点击播放器开始。</p>
-          </div>
-          <div data-tabset>
-            <div class="tabs" role="tablist" aria-label="实机演示主题">
-              <button class="tab" id="demo-ai-tab" type="button" role="tab" aria-controls="demo-ai" aria-selected="true">AI 操作演示</button>
-              <button class="tab" id="demo-lesson-tab" type="button" role="tab" aria-controls="demo-lesson" aria-selected="false" tabindex="-1">教程演示</button>
-              <button class="tab" id="demo-journal-tab" type="button" role="tab" aria-controls="demo-journal" aria-selected="false" tabindex="-1">录制与回放</button>
-            </div>
-            <div class="demo-panel motion-tile" role="tabpanel" id="demo-ai" aria-labelledby="demo-ai-tab">
-              <div class="demo-frame">
-                <figure class="manual-demo">
-                  <video data-playback-rate="2" class="manual-demo-video" muted playsinline preload="none" poster="assets/motion/firehorse-assistant-six-start.jpg" data-src="assets/motion/firehorse-assistant-six-demo.mp4" aria-label="Firehorse 六步 AI 实录，默认 2 倍速播放，包含工具调用详情与 327 层刀路"></video>
-                  <noscript><a class="inline-link" href="assets/motion/firehorse-assistant-six-demo.mp4">打开 MP4 ↗</a></noscript>
-                  <figcaption class="motion-caption">六步操作实录，默认 2× 播放，可看见手动展开聊天工具详情的过程。</figcaption>
-                </figure>
+          <div class="wall-lab wall-demo" data-wall-lab>
+            <div class="wall-master">
+              <div class="wall-intro">
+                <div><p class="wall-example">Wall 建筑墙段 · 浏览器三维演示</p><h2 id="data-rendering-title">数据与渲染分离</h2><p>改动 Wall 的任一尺寸。DB 通知三个订阅者，各自按 ID 读取当前尺寸并重绘。</p></div>
+                <div class="wall-actions">
+                  <button type="button" data-wall-playback aria-controls="wall-document wall-scenes" hidden>播放演示</button>
+                  <a class="first-link cap-detail-link" href="features.html#data-rendering" aria-label="查看数据与渲染分离的实现">查看实现 <span aria-hidden="true">→</span></a>
+                </div>
               </div>
-              <div class="demo-copy">
-                <span class="label live">实机录屏 · 327 层</span>
-                <h3>Firehorse 的六步 AI 操作</h3>
-                <p>AI 导入 Firehorse，等比缩放至 50%、绕 Z 轴旋转 30°、适配镜头、沿 X 轴移动 18 毫米，再切出 327 层刀路。</p>
-                <a class="btn" href="features.html#ai-example">查看平台架构中的六步操作说明 →</a>
-              </div>
-            </div>
-            <div class="demo-panel motion-tile" role="tabpanel" id="demo-lesson" aria-labelledby="demo-lesson-tab" hidden>
-              <div class="demo-frame">
-                <figure class="manual-demo">
-                  <video class="manual-demo-video" muted playsinline preload="none" poster="assets/motion/native-camera-course.jpg" data-src="assets/motion/native-camera-course.mp4" aria-label="多角度查看模型"></video>
-                  <noscript><a class="inline-link" href="assets/motion/native-camera-course.mp4">打开 MP4 ↗</a></noscript>
-                  <figcaption class="motion-caption">GeoPlatform 内置教程实录 · 约 25 秒 · 点击播放</figcaption>
-                </figure>
-              </div>
-              <div class="demo-copy">
-                <span class="label live">软件内置教程</span>
-                <h3>多角度查看模型</h3>
-                <p>从 GeoPlatform 的教程目录启动，观看应用自动导入箭头样件，再用视角方块切换俯视、斜视和侧视。</p>
-                <a class="btn" href="tutorials.html#native-guide">打开完整教程与步骤 →</a>
-              </div>
-            </div>
-            <div class="demo-panel motion-tile journal-demo" role="tabpanel" id="demo-journal" aria-labelledby="demo-journal-tab" hidden>
-              <div class="demo-copy">
-                <span class="label">实机录屏</span>
-                <h3>同一个 Cube Gears，录制与回放</h3>
-                <p>拖动视角、选择 0.16 mm 工艺并切当前盘。独立回放用同一份行为文件复现操作，两边都生成 210 层刀路。</p>
-                <a class="btn" href="tutorials.html#journal-story">查看回放控件与入口 →</a>
-              </div>
-              <div class="journal-pair">
-                <nav class="journal-cues" aria-label="Journal 对照步骤">
-                  <a id="journal-camera" href="#journal-camera" data-journal-cue="5.7 2.15">拖动视角</a>
-                  <a id="journal-profile" href="#journal-profile" data-journal-cue="8.8 3.48">层高 0.20 → 0.16 mm</a>
-                  <a id="journal-result" href="#journal-result" data-journal-cue="32 23">210 层刀路</a>
-                </nav>
-                <div class="journal-players">
-                  <figure>
-                    <figcaption>录制</figcaption>
-                    <video class="manual-demo-video" muted playsinline preload="none" poster="assets/motion/journal-cube-gears-record.jpg" data-src="assets/motion/journal-cube-gears-record.mp4" aria-label="Cube Gears Journal 录制"></video>
-                    <noscript><a class="inline-link" href="assets/motion/journal-cube-gears-record.mp4">打开 MP4 ↗</a></noscript>
-                  </figure>
-                  <figure>
-                    <figcaption>回放 · 原生控制面板</figcaption>
-                    <video class="manual-demo-video" muted playsinline preload="none" poster="assets/motion/journal-cube-gears-replay.jpg" data-src="assets/motion/journal-cube-gears-replay.mp4" aria-label="Cube Gears Journal 回放，画面右侧有原生控制面板"></video>
-                    <noscript><a class="inline-link" href="assets/motion/journal-cube-gears-replay.mp4">打开 MP4 ↗</a></noscript>
-                  </figure>
+              <form id="wall-document" class="wall-class" aria-label="编辑 Wall 文档">
+                <div class="wall-db"><span class="db-symbol" aria-hidden="true"></span><b>DB 文档</b><code>WALL-001</code><button type="reset" data-wall-reset disabled>复位尺寸</button></div>
+                <div class="class-name"><code>class <strong>Wall</strong></code><span>立面长度 × 宽度 × 墙厚</span></div>
+                <label class="wall-field" data-field="length" for="wall-length">
+                  <span><code>length<i>: float</i></code><span>长度</span></span>
+                  <output aria-live="off" for="wall-length" data-dimension="length">3600 mm</output>
+                  <input id="wall-length" name="length" type="range" min="2400" max="4800" step="1" value="3600" aria-label="长度（毫米）">
+                </label>
+                <label class="wall-field" data-field="width" for="wall-width">
+                  <span><code>width<i>: float</i></code><span>宽度</span></span>
+                  <output aria-live="off" for="wall-width" data-dimension="width">2400 mm</output>
+                  <input id="wall-width" name="width" type="range" min="1800" max="3200" step="1" value="2400" aria-label="宽度（毫米）">
+                </label>
+                <label class="wall-field" data-field="thickness" for="wall-thickness">
+                  <span><code>thickness<i>: float</i></code><span>厚度</span></span>
+                  <output aria-live="off" for="wall-thickness" data-dimension="thickness">360 mm</output>
+                  <input id="wall-thickness" name="thickness" type="range" min="160" max="720" step="1" value="360" aria-label="厚度（毫米）">
+                </label>
+              </form>
+              <div class="wall-readout">
+                <div class="wall-message">
+                  <h4>变更通知 <code>DocumentChange</code></h4>
+                  <p>发布实例标识与属性名</p>
+                  <output aria-live="off" data-wall-event>等待尺寸变更</output>
+                </div>
+                <div class="wall-message">
+                  <h4>只读查询 <code>IDocumentReadView</code></h4>
+                  <p>各订阅者收到通知后，各自按 ID 查询最新尺寸</p>
+                  <code>getDB(WALL-001)</code>
+                  <output aria-live="off" data-current-dimensions>3600 × 2400 × 360 mm</output>
                 </div>
               </div>
             </div>
+            <div class="wall-split" aria-label="DB 向三条独立订阅发送通知"><span>DB 广播变更 · 三路独立订阅</span></div>
+            <div id="wall-scenes" class="wall-subscribers">
+              <article class="wall-subscriber" data-backend="web" data-connected="true">
+                <div class="backend-head">
+                  <div><p>WebGL · Three.js</p><h4>工程线框</h4></div>
+                  <button type="button" data-subscribe-toggle disabled aria-label="暂停工程线框订阅">暂停订阅</button>
+                </div>
+                <div class="wall-viewport" data-viewport aria-label="工程线框三维视图"><span class="viewport-loading" data-loading>正在加载三维场景</span></div>
+                <div class="backend-meta"><span data-subscription-state>已订阅</span><output aria-live="off" data-backend-dims>3600 × 2400 × 360 mm</output></div>
+                <p class="backend-note">拖动查看洞口进深</p>
+              </article>
+              <article class="wall-subscriber" data-backend="vtk" data-connected="true">
+                <div class="backend-head">
+                  <div><p>vtk.js</p><h4>分层剖切</h4></div>
+                  <button type="button" data-subscribe-toggle disabled aria-label="暂停分层剖切订阅">暂停订阅</button>
+                </div>
+                <div class="wall-viewport" data-viewport aria-label="分层剖切三维视图"><span class="viewport-loading" data-loading>正在加载三维场景</span></div>
+                <div class="backend-meta"><span data-subscription-state>已订阅</span><output aria-live="off" data-backend-dims>3600 × 2400 × 360 mm</output></div>
+                <p class="backend-note section-legend" aria-label="剖面材料"><span>外层混凝土</span><span>保温层</span><span>内衬</span></p>
+              </article>
+              <article class="wall-subscriber" data-backend="material" data-connected="true">
+                <div class="backend-head">
+                  <div><p>Filament WASM</p><h4>材质与光照</h4></div>
+                  <button type="button" data-subscribe-toggle disabled aria-label="暂停材质与光照订阅">暂停订阅</button>
+                </div>
+                <div class="wall-viewport" data-viewport aria-label="材质与光照三维视图"><span class="viewport-loading" data-loading>正在加载三维场景</span></div>
+                <div class="backend-meta"><span data-subscription-state>已订阅</span><output aria-live="off" data-backend-dims>3600 × 2400 × 360 mm</output></div>
+                <p class="backend-note">清水混凝土 · 倒角与接触阴影</p>
+              </article>
+            </div>
+            <p class="wall-announcement" data-wall-status role="status">拖动滑杆或线框可手动操作，松开约 4 秒后自动继续。</p>
           </div>
         </div>
       </section>
-      <section class="section showcase-related" id="cases-entry">
+
+      <section class="home-section story-industries" id="industries" aria-labelledby="industries-title">
         <div class="wrap">
-          <div class="evidence-grid">
-            <a class="evidence-card" href="cases.html#prepare">
-            <div><h3>让样件进入工作区</h3><p>本地导入 STL，确认摆盘和当前工艺预设。</p><span class="inline-link">查看准备步骤 →</span>
-            </div><img src="assets/media/vane-06/prepare-presets.jpg" alt="准备区中的白色旋叶样件与切片设置面板" width="1440" height="960" loading="lazy"></a>
-            <a class="evidence-card" href="cases.html#inspect">
-            <div><h3>检查单层走线</h3><p>把范围收至第 40 层，查看截面轮廓与填充。</p><span class="inline-link">查看刀路检查 →</span>
-            </div><img src="assets/media/vane-06/layer-40.jpg" alt="旋叶样件第 40 层的刀路" width="1440" height="960" loading="lazy"></a>
+          <h2 id="industries-title">三种应用，一套开发平台</h2>
+          <div class="story-reels" id="cases-entry">
+            <article id="sector-cad" data-reel>
+              <div class="story-reel-frame">
+                <video id="reel-cad" muted playsinline loop preload="none" poster="assets/site/media/axial.jpg" data-reel-source="assets/site/media/axial.mp4" aria-label="AX-35 轴向展开，随后在装配树里选中前轴承。" width="832" height="520"></video>
+                <button type="button" data-reel-control hidden aria-controls="reel-cad" data-reel-label="机械 CAD">播放预览</button>
+              </div>
+              <h3><a href="cad.html#operation-title">机械 CAD <span aria-hidden="true">↗</span></a></h3>
+              <p>沿主轴拆开装配，定位前轴承。</p>
+              <noscript><a href="assets/site/media/axial.mp4">打开短片</a></noscript>
+            </article>
+            <article id="sector-anatomy" data-reel>
+              <div class="story-reel-frame">
+                <video id="reel-anatomy" muted playsinline loop preload="none" poster="assets/site/media/coronal.jpg" data-reel-source="assets/site/media/coronal.mp4" aria-label="在同一机位下淡化周围组织，再推进左心室的冠状切面。" width="832" height="520"></video>
+                <button type="button" data-reel-control hidden aria-controls="reel-anatomy" data-reel-label="解剖教学">播放预览</button>
+              </div>
+              <h3><a href="anatomy.html#operation-title">解剖教学 <span aria-hidden="true">↗</span></a></h3>
+              <p>保持机位，推进左心室冠状切面。</p>
+              <noscript><a href="assets/site/media/coronal.mp4">打开短片</a></noscript>
+            </article>
+            <article id="sector-print" data-reel>
+              <div class="story-reel-frame">
+                <video id="reel-print" muted playsinline preload="none" poster="assets/site/media/firehorse-layers.jpg" data-reel-source="assets/motion/firehorse-hero.mp4#t=106" data-reel-start="106" data-reel-end="114" data-reel-rate="1.5" data-reel-group="firehorse" aria-label="Firehorse 原片中的分层刀路预览" width="832" height="520"></video>
+                <button type="button" data-reel-control hidden aria-controls="reel-print" data-reel-label="3D 打印">播放预览</button>
+              </div>
+              <h3><a href="cases.html#watch">3D 打印 <span aria-hidden="true">↗</span></a></h3>
+              <p>Firehorse 进入切片预览，拖动层范围检查局部刀路。</p>
+              <noscript><a href="cases.html#watch">查看 Firehorse 原片</a></noscript>
+            </article>
           </div>
-        </div>
-      </section>
-      <span class="deep-link" id="cooperation" aria-hidden="true"></span>
-      <section class="section contact-panel" id="contact">
-        <div class="wrap contact-grid">
-          <div>
-            <h2>联系合作</h2>
-            <p>欢迎带上你的应用场景，聊聊 3D 工作流、集成需求和原型验证。</p>
-          </div>
-          <div class="contact-handle">
-          <span>微信</span>
-          <strong>xiaojunyi8890</strong>
-        </div>
+          <p class="story-credit">心脏模型由 Kristen Browne 和 Heidi Schlehlein 创作，来自 Human Reference Atlas（HuBMAP）的 <a href="https://doi.org/10.48539/HBM449.SHRV.225">Heart, Female v1.3</a>、<a href="https://doi.org/10.48539/HBM322.KKFC.394">Blood Vasculature, Female v1.3</a>，授权为 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。节选血管，转换坐标及单位，使用示意材质并添加交互剖面。静态参考模型，仅供教学。</p>
         </div>
       </section>
     </main>
-    <footer class="foot">
+
+    <dialog class="home-dialog" aria-labelledby="home-video-title">
+      <div class="home-dialog-bar">
+        <h2 id="home-video-title">实机录屏</h2>
+        <form method="dialog">
+          <button type="submit" autofocus>关闭</button>
+        </form>
+      </div>
+      <video controls muted playsinline preload="none" aria-labelledby="home-video-title"></video>
+      <a class="home-text-link" href="">打开 MP4 <span aria-hidden="true">↗</span></a>
+      <p class="media-credit" data-dialog-credit hidden></p>
+    </dialog>
+
+    <footer class="foot" id="contact">
       <div class="wrap">
         <p>© GeoPlatform</p>
-        <nav aria-label="站点链接">
-          <a href="assets/media/vane-06/Vane-06.stl" download>下载样件 STL</a>
-          <a href="index.html#contact">联系合作</a>
-        </nav>
+        <p>合作联系　微信 <strong>xiaojunyi8890</strong></p>
       </div>
     </footer>
   </body>

@@ -3,177 +3,96 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="light">
-    <meta name="description" content="用同一件 Vane 06 样件，查看模型准备、切片、逐层检查刀路与本地导出。">
-    <title>3D 打印工作流 · GeoPlatform</title>
+    <title>Firehorse 3D 打印实录 · GeoPlatform</title>
+    <meta name="description" content="在同一段 Firehorse 官网原片中查看真实渲染、模型准备、切片与分层刀路。">
     <link rel="icon" href="assets/brand/desktop-mark.png">
     <link rel="stylesheet" href="styles.css?v=vane-06">
-    <link rel="stylesheet" href="motion.css?v=single-video-2">
-    <script src="motion.js?v=single-video-2" defer></script>
+    <link rel="stylesheet" href="assets/site/shared.css">
+    <link rel="stylesheet" href="assets/site/first.css">
+    <script src="assets/site/video-dialog.js" defer></script>
+    <link rel="stylesheet" href="assets/site/white.css">
   </head>
-  <body>
+  <body class="white industry first-detail">
     <a class="skip" href="#main">跳到正文</a>
     <header class="topbar">
       <div class="wrap head">
         <a class="brand" href="index.html"><img src="assets/brand/desktop-mark.png" alt="" width="35" height="35">GeoPlatform</a>
         <nav class="nav" aria-label="主要导航">
           <a href="index.html">首页</a>
-          <a href="cases.html" aria-current="page">3D 打印工作流</a>
           <a href="features.html">平台架构</a>
+          <a href="index.html#industries" aria-current="location">行业案例</a>
           <a href="tutorials.html">教程与演示</a>
         </nav>
         <a class="head-link" href="index.html#contact">联系合作</a>
       </div>
     </header>
     <main id="main">
-      <section class="page-intro">
-        <div class="wrap intro-grid">
-          <div>
-            <div class="eyebrow">GeoPlatform 实机演示</div>
-            <h1>3D 打印工作流</h1>
-            <p class="lede">从旋叶样件 Vane 06 的 STL 开始，准备模型、切片、逐层检查，最后在本地保存 G-code。</p>
-          </div>
-          <dl class="profile">
-            <div>
-              <dt>样件</dt>
-              <dd>Vane 06</dd>
-            </div>
-            <div>
-              <dt>切片结果</dt>
-              <dd>76 层</dd>
-            </div>
-            <div>
-              <dt>喷嘴预设</dt>
-              <dd>0.4 mm</dd>
-            </div>
-            <div>
-              <dt>标准层高</dt>
-              <dd>0.20 mm</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-      <div class="wrap flow">
-        <nav class="rail" aria-label="工作流目录">
-          <span class="rail-label">工作流步骤</span>
-          <a href="#prepare"><span class="num">01</span>准备模型</a>
-          <a href="#presets"><span class="num">02</span>查看预设</a>
-          <a href="#slice"><span class="num">03</span>切当前盘</a>
-          <a href="#inspect"><span class="num">04</span>检查刀路</a>
-          <a href="#export"><span class="num">05</span>本地导出</a>
-        </nav>
-        <div>
-          <section class="stage" id="prepare">
-            <span class="deep-link" id="print-case" aria-hidden="true"></span>
-            <div class="stage-copy">
-              <span class="num">01</span>
-              <h2>准备模型</h2>
-              <p>本地打开 Vane-06.stl，应用完成导入和摆盘。左侧是视图与模型工具，右侧是切片设置。</p>
-              <a class="inline-link" href="assets/media/vane-06/Vane-06.stl" download>下载演示模型 STL ↓</a>
-            </div>
-            <div>
-              <figure>
-                <a class="app-image" href="assets/media/vane-06/prepare-overview.jpg" target="_blank" rel="noopener" aria-label="查看完整截图：Vane 06 已在打印盘中，切片设置位于右侧"><img src="assets/media/vane-06/prepare-overview.jpg" alt="Vane 06 已在打印盘中，切片设置位于右侧" width="1440" height="960" loading="lazy" decoding="async"></a>
-                <figcaption class="caption"><span>准备 · 1 盘、1 个模型</span><a class="inline-link" href="assets/media/vane-06/prepare-overview.jpg" target="_blank" rel="noopener">查看截图 ↗</a>
-                </figcaption>
-              </figure>
-            </div>
-          </section>
-          <section class="stage" id="presets">
-            <div class="stage-copy">
-              <span class="num">02</span>
-              <h2>查看预设</h2>
-              <p>这次切片采用 Flashforge AD5X 0.4 mm 机型预设、Generic PLA 和 0.20 mm Standard 工艺预设。常规层高为 0.20 mm，首层为 0.25 mm。</p>
-            </div>
-            <div>
-              <figure>
-                <a class="app-image" href="assets/media/vane-06/prepare-presets.jpg" target="_blank" rel="noopener" aria-label="查看完整截图：切片设置面板显示机型、Generic PLA 和标准工艺预设"><img src="assets/media/vane-06/prepare-presets.jpg" alt="切片设置面板显示机型、Generic PLA 和标准工艺预设" width="1440" height="960" loading="lazy" decoding="async"></a>
-                <figcaption class="caption"><span>切片设置 · 本次样件所用预设</span><a class="inline-link" href="assets/media/vane-06/prepare-presets.jpg" target="_blank" rel="noopener">查看截图 ↗</a>
-                </figcaption>
-              </figure>
-            </div>
-          </section>
-          <section class="stage" id="slice">
-            <div class="stage-copy">
-              <span class="num">03</span>
-              <h2>切当前盘</h2>
-              <p>点击底部「切片当前盘」。任务完成后切换到预览，当前盘显示 76 层，底栏显示 G-code 已生成。</p>
-              <a class="inline-link" href="features.html#mechanism">查看切片在架构中的位置 →</a>
-            </div>
-            <div>
-              <figure class="motion-player">
-                <div class="motion-frame">
-                  <video muted playsinline loop preload="none" poster="assets/motion/slice-and-layers.jpg" data-src="assets/motion/slice-and-layers.mp4" aria-label="切片当前盘并检查层位"></video>
-                  <img class="motion-poster" src="assets/motion/slice-and-layers.jpg" loading="lazy" decoding="async" alt="">
-                </div>
-                <div class="motion-toolbar"><button class="motion-toggle" type="button" aria-label="播放或暂停：切片当前盘">播放</button><span class="motion-state">静音 · 进入视野播放</span><a class="inline-link" href="assets/motion/slice-and-layers.mp4">打开 MP4 ↗</a></div>
-                <figcaption class="motion-caption">实机录屏 · 压缩了切片等待，结果显示 76 层。</figcaption>
-              </figure>
-            </div>
-          </section>
-          <section class="stage" id="inspect">
-            <div class="stage-copy">
-              <span class="num">04</span>
-              <h2>检查刀路</h2>
-              <p>拖动右侧层范围，先看第 1–40 层，再把起点也移到第 40 层。右侧图例保留线型与用量，便于对应当前视图。</p>
-              <a class="inline-link" href="tutorials.html#first-lesson">打开第一课 · 切片后怎么看某一层 →</a>
-            </div>
-            <div>
-              <figure>
-                <a class="app-image" href="assets/media/vane-06/layer-40.jpg" target="_blank" rel="noopener" aria-label="查看完整截图：预览界面显示第 40 层单层刀路"><img src="assets/media/vane-06/layer-40.jpg" alt="预览界面显示第 40 层单层刀路" width="1440" height="960" loading="lazy" decoding="async"></a>
-                <figcaption class="caption"><span>刀路预览 · 第 40 层</span><a class="inline-link" href="assets/media/vane-06/layer-40.jpg" target="_blank" rel="noopener">查看截图 ↗</a>
-                </figcaption>
-              </figure>
-              <details class="stage-map">
-                <summary>查看第 1–40 层的实机图</summary>
-                <figure>
-                  <a class="app-image" href="assets/media/vane-06/layers-1-40.jpg" target="_blank" rel="noopener" aria-label="查看完整截图：预览界面显示第 1–40 层范围"><img src="assets/media/vane-06/layers-1-40.jpg" alt="预览界面显示第 1–40 层范围" width="1440" height="960" loading="lazy" decoding="async"></a>
-                  <figcaption class="caption"><span>刀路预览 · 第 1–40 层</span><a class="inline-link" href="assets/media/vane-06/layers-1-40.jpg" target="_blank" rel="noopener">查看截图 ↗</a>
-                  </figcaption>
-                </figure>
-              </details>
-            </div>
-          </section>
-          <section class="stage" id="export">
-            <div class="stage-copy">
-              <span class="num">05</span>
-              <h2>本地导出</h2>
-              <p>在「导出当前盘」菜单选择「G-code 文件」，保存到本地。应用底栏显示导出完成，实际文件的头部也标记 76 层。</p>
-            </div>
-            <div>
-              <figure>
-                <a class="app-image" href="assets/media/vane-06/export-completed.jpg" target="_blank" rel="noopener" aria-label="查看完整截图：预览底部显示 G-code 已导出"><img src="assets/media/vane-06/export-completed.jpg" alt="预览底部显示 G-code 已导出" width="1440" height="960" loading="lazy" decoding="async"></a>
-                <figcaption class="caption"><span>本地保存 · Vane-06.gcode</span><a class="inline-link" href="assets/media/vane-06/export-completed.jpg" target="_blank" rel="noopener">查看截图 ↗</a>
-                </figcaption>
-              </figure>
-            </div>
-          </section>
-        </div>
-      </div>
-      <section class="section legacy-showcase" id="ai-case">
-        <div class="wrap">
-          <h2>AI 操作示例</h2>
-          <p>查看用指令旋转 Vane 06、核对角度与执行撤销的实机录屏。</p>
-          <a class="inline-link" href="features.html#ai-example">查看 AI 动作实录 →</a>
-        </div>
-      </section>
-      <section class="section light legacy-showcase" id="cad-case">
-        <div class="wrap">
-          <div class="eyebrow">早期演示资料</div>
-          <h2>CAD 交互工作台</h2>
-          <p>早期演示展示了工作台布局、模型操作和工作区切换。</p>
-          <a class="inline-link" href="assets/media/cadpreview.mp4">查看早期 CAD 演示（MP4） →</a>
-        </div>
-      </section>
-    </main>
-    <footer class="foot">
+
       <div class="wrap">
-        <p>© GeoPlatform</p>
-        <nav aria-label="站点链接">
-          <a href="assets/media/vane-06/Vane-06.stl" download>下载样件 STL</a>
-          <a href="index.html#contact">联系合作</a>
-        </nav>
+        <nav class="case-switch" aria-label="行业案例"><a href="cad.html">机械 CAD</a><a href="anatomy.html">解剖教学</a><a href="cases.html" aria-current="page">3D 打印</a></nav>
       </div>
+      <section class="detail-section print-first" id="watch" aria-labelledby="print-title">
+        <span class="deep-link" id="firehorse-film" aria-hidden="true"></span><span class="deep-link" id="print-case" aria-hidden="true"></span>
+        <div class="wrap print-head">
+          <div>
+            <h1 id="print-title">Firehorse <span>3D 打印实录</span></h1>
+            <p>从彩色模型的真实渲染，走到切片与分层刀路检查。以下章节都定位到同一段约 02:05 的官网原片。</p>
+            <a class="btn" href="assets/motion/firehorse-hero.mp4" data-video-title="Firehorse 3D 打印实录" data-poster="assets/site/media/firehorse-layers.jpg" data-playback-rate="1.5" data-primary-video>播放完整原片 <span aria-hidden="true">▶</span></a>
+            <a class="first-link" href="features.html#backend">理解准备与预览视口 →</a>
+          </div>
+          <a class="print-cover" href="assets/motion/firehorse-hero.mp4" data-video-title="Firehorse 3D 打印实录" data-poster="assets/site/media/firehorse-layers.jpg" data-playback-rate="1.5" data-primary-video aria-label="播放完整 Firehorse 3D 打印实录"><img src="assets/site/media/firehorse-layers.jpg" width="1100" height="760" alt="Firehorse 官网原片中的彩色刀路预览"><span class="home-play-icon" aria-hidden="true"></span></a>
+        </div>
+      </section>
+      <section class="detail-section detail-wash" id="chapters" aria-labelledby="print-chapters">
+        <div class="wrap">
+          <h2 id="print-chapters">按原片章节查看</h2>
+          <div class="print-chapters">
+            <article id="prepare">
+              <a href="assets/motion/firehorse-hero.mp4#t=9.5" data-video-title="Firehorse · 真实渲染" data-poster="assets/site/media/firehorse-render.jpg" data-playback-rate="1.5" data-primary-video>
+                <img src="assets/site/media/firehorse-render.jpg" width="1100" height="760" alt="" loading="lazy">
+                <h3><span>00:09</span>真实渲染<span aria-hidden="true">▶</span></h3>
+                <p>查看彩色 Firehorse 的外形、底座和材质。</p>
+              </a>
+            </article>
+            <article id="presets">
+              <a href="assets/motion/firehorse-hero.mp4#t=38" data-video-title="Firehorse · 在准备区检查模型" data-poster="assets/site/media/firehorse-prepare.jpg" data-playback-rate="1.5" data-primary-video>
+                <img src="assets/site/media/firehorse-prepare.jpg" width="1100" height="760" alt="" loading="lazy">
+                <h3><span>00:38</span>在准备区检查模型<span aria-hidden="true">▶</span></h3>
+                <p>查看模型在打印盘上的位置、观察角度和右侧参数。</p>
+              </a>
+            </article>
+            <article id="slice">
+              <a href="assets/motion/firehorse-hero.mp4#t=56.5" data-video-title="Firehorse · 切片计算" data-poster="assets/site/media/firehorse-slicing.jpg" data-playback-rate="1.5" data-primary-video>
+                <img src="assets/site/media/firehorse-slicing.jpg" width="1100" height="760" alt="" loading="lazy">
+                <h3><span>00:56</span>切片计算<span aria-hidden="true">▶</span></h3>
+                <p>切换到切片流程，窗口开始计算并显示进度。</p>
+              </a>
+            </article>
+            <article id="inspect">
+              <a href="assets/motion/firehorse-hero.mp4#t=113" data-video-title="Firehorse · 检查分层刀路" data-poster="assets/site/media/firehorse-layers.jpg" data-playback-rate="1.5" data-primary-video>
+                <img src="assets/site/media/firehorse-layers.jpg" width="1100" height="760" alt="" loading="lazy">
+                <h3><span>01:53</span>检查分层刀路<span aria-hidden="true">▶</span></h3>
+                <p>拖动层范围，配合线型图例观察模型中的局部走线。</p>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="detail-section" aria-labelledby="print-sdk">
+        <div class="wrap detail-slim"><h2 id="print-sdk">打印工作流怎样接入平台</h2><p class="detail-sub">打印业务维护工艺参数、切片引擎和刀路语义。平台为模型和摆盘状态提供文档入口，通过视口会话呈现准备与预览。此片展示渲染、切片和刀路检查。</p>
+          <div class="first-jumps"><a href="features.html#backend">视口同步与后端 →</a><a href="index.html#contact">联系合作 →</a></div>
+        </div>
+      </section>
+
+    </main>
+    <dialog class="home-dialog" aria-labelledby="home-video-title">
+      <div class="home-dialog-bar"><h2 id="home-video-title">Firehorse 实录</h2><form method="dialog"><button type="submit" autofocus>关闭</button></form></div>
+      <video controls muted playsinline preload="none" aria-labelledby="home-video-title"></video>
+      <a class="home-text-link" href="">打开 MP4 <span aria-hidden="true">↗</span></a>
+      <p class="media-credit" data-dialog-credit hidden></p>
+    </dialog>
+    <footer class="foot">
+      <div class="wrap"><p>© GeoPlatform</p><nav aria-label="站点链接"><a href="index.html">返回首页</a><a href="index.html#contact">联系合作</a></nav></div>
     </footer>
   </body>
 </html>

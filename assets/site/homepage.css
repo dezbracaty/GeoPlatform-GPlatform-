@@ -1,0 +1,114 @@
+.firehorse-hero { padding-block: clamp(28px, 4vw, 57px) clamp(34px, 5vw, 76px); }
+.firehorse-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: clamp(23px, 4.5vw, 65px);
+}
+.firehorse-product {
+  margin-bottom: 13px;
+  color: var(--accent);
+  font-size: clamp(17px, 1.55vw, 22px);
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+.firehorse-copy h1 {
+  color: var(--ink);
+  font-size: clamp(47px, 5.05vw, 75px);
+  line-height: 1.13;
+  letter-spacing: -.055em;
+}
+.firehorse-summary {
+  max-width: 25em;
+  margin-top: 19px;
+  font-size: clamp(15px, 1.26vw, 18px);
+  line-height: 1.75;
+}
+.firehorse-action { margin-top: 24px; }
+.firehorse-action span { font-size: 12px; }
+.firehorse-figure { min-width: 0; }
+/* The source records the application at x=52..1387, y=35..925.
+   Clip the surrounding desktop and a few antialiased edge pixels.
+   The poster and video share this 1:1 source coordinate mapping. */
+.white .firehorse-frame {
+  aspect-ratio: 1328 / 884;
+  background: white;
+  border: 0;
+  border-radius: 1.2% / 1.8%;
+}
+.firehorse-frame video {
+  position: absolute;
+  width: calc(100% * 1440 / 1328);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1440 / 994;
+  top: calc(-100% * 38 / 884);
+  left: calc(-100% * 56 / 1328);
+}
+.firehorse-figure button {
+  padding: 4px 12px;
+  min-height: 44px;
+  background: #fff;
+  border: 1px solid #9db9af;
+  border-radius: 6px;
+  color: var(--accent);
+  cursor: pointer;
+  font: 640 13px var(--body);
+}
+.firehorse-figure button:hover { background: #eaf6ef; }
+.firehorse-figure figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.firehorse-figure figcaption strong { color: var(--ink); font-size: 15px; }
+
+.home-wall .wrap, .white .story-industries .wrap {
+  border-top: 1px solid var(--panel-line);
+  padding-top: clamp(32px, 5vw, 72px);
+}
+.home-wall { padding-bottom: clamp(31px, 5.4vw, 77px); }
+.white .story-industries { padding-top: 0; }
+
+@media (max-width: 880px) {
+  .firehorse-copy h1 { font-size: clamp(39px, 5.4vw, 54px); }
+}
+@media (max-width: 700px) {
+  .firehorse-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .firehorse-product { margin-bottom: 7px; }
+  .firehorse-copy h1 { font-size: clamp(35px, 9.2vw, 49px); }
+  .firehorse-copy h1 br { display: none; }
+  .firehorse-summary { margin-top: 11px; font-size: 14px; }
+  .firehorse-action { margin-top: 15px; }
+  .firehorse-figure figcaption { margin-top: 6px; }
+}
+@media (max-width: 365px) {
+  .firehorse-copy h1 br { display: inline; }
+  .firehorse-figure button { padding-inline: 9px; }
+}
+
+@media (max-width: 365px) and (max-height: 625px) {
+  .firehorse-hero { padding-top: 20px; }
+  .firehorse-copy h1 { font-size: clamp(27px, 8.8vw, 32px); }
+  .firehorse-copy h1 br { display: none; }
+}
+
+/* The rightmost industry excerpt shares the same source. Keep its grid
+   slot aligned with the other two films, including the whole layer UI. */
+#sector-print .story-reel-frame { aspect-ratio: 8 / 5; background: #fff; }
+#sector-print video {
+  position: absolute;
+  max-width: none;
+  width: auto;
+  height: calc(100% * 994 / 884);
+  aspect-ratio: 1440 / 994;
+  top: calc(-100% * 38 / 884);
+  left: 50%;
+  transform: translateX(-50%);
+  clip-path: inset(3.83% 3.89% 7.25% round 1.2%);
+}

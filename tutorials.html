@@ -3,122 +3,234 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="light">
-    <meta name="description" content="GeoPlatform 软件内置教程「多角度查看模型」完整实录。">
     <title>教程与演示 · GeoPlatform</title>
+    <meta name="description" content="用四段原生实操视频练习 AX-35 装配、心脏冠状剖切、Firehorse 切片和视角方块。">
     <link rel="icon" href="assets/brand/desktop-mark.png">
     <link rel="stylesheet" href="styles.css?v=vane-06">
-    <link rel="stylesheet" href="motion.css?v=single-video-2">
-    <script src="motion.js?v=single-video-2" defer></script>
-    <script src="lesson.js?v=single-video-1" defer></script>
+    <link rel="stylesheet" href="assets/site/shared.css">
+    <link rel="stylesheet" href="assets/site/first.css">
+    <link rel="stylesheet" href="assets/site/white.css">
+    <link rel="stylesheet" href="assets/site/lessons.css">
+    <script src="assets/site/lessons.js" defer></script>
   </head>
-  <body>
+  <body class="white industry first-detail">
     <a class="skip" href="#main">跳到正文</a>
     <header class="topbar">
       <div class="wrap head">
         <a class="brand" href="index.html"><img src="assets/brand/desktop-mark.png" alt="" width="35" height="35">GeoPlatform</a>
         <nav class="nav" aria-label="主要导航">
           <a href="index.html">首页</a>
-          <a href="cases.html">3D 打印工作流</a>
           <a href="features.html">平台架构</a>
+          <a href="index.html#industries">行业案例</a>
           <a href="tutorials.html" aria-current="page">教程与演示</a>
         </nav>
         <a class="head-link" href="index.html#contact">联系合作</a>
       </div>
     </header>
     <main id="main">
-      <section class="page-intro">
-        <div class="wrap lesson-intro">
-          <div class="eyebrow">GeoPlatform · 软件内置教程</div>
-          <h1>多角度查看模型</h1>
-          <p class="lede">从 GeoPlatform 的教程目录启动，观看应用自动导入箭头样件，再用视角方块切换俯视、斜视和侧视。</p>
-          <div class="actions"><a class="btn" href="#native-guide">查看完整教程 ↓</a><a class="btn secondary" href="assets/motion/native-camera-course.mp4" download>下载 MP4 ↓</a></div>
-        </div>
-      </section>
-      <section class="section critical" id="native-course">
+      <section class="detail-lead course-start">
         <div class="wrap">
-          <div class="section-title" id="native-guide">
-            <h2>在 GeoPlatform 中观看实际操作</h2>
-            <p>「帮助 → 使用向导 → 教程目录」中的原生课程。约 25 秒连续实录，点击播放器开始。</p>
+          <h1>教程与演示</h1>
+          <p class="lede">跟着原生应用实录操作。点选任一步骤，可直接从该处播放。</p>
+          <nav id="videos-title" aria-label="实操课程"><a href="#ax35"><span>01</span>机械 CAD</a><a href="#heart"><span>02</span>解剖教学</a><a href="#firehorse"><span>03</span>3D 打印</a><a href="#native-guide"><span>04</span>视角方块</a></nav>
+        </div>
+      </section>
+      <section class="course" id="ax35" aria-labelledby="ax35-title" data-course>
+        <div class="wrap course-layout">
+          <header class="course-heading">
+            <p><span>01</span>机械 CAD <span class="course-time">00:22</span></p>
+            <h2 id="ax35-title">展开 AX-35，隔离前轴承</h2>
+          </header>
+          <div class="course-media">
+            <div class="course-screen">
+              <div class="course-picture">
+                <video id="film-ax35" controls muted playsinline preload="none" aria-labelledby="ax35-title"
+                  width="1920" height="1224" poster="assets/site/media/lessons/ax35.jpg" src="assets/site/media/lessons/ax35.mp4"></video>
+              </div>
+              <div class="course-controls" hidden>
+                <button type="button" data-play aria-controls="film-ax35" aria-label="播放，展开 AX-35，隔离前轴承">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-symbol" fill="currentColor" stroke="none" d="M6 3.5 21 12 6 20.5Z"/><path class="pause-symbol" stroke-width="4" d="M7 4v16M17 4v16"/></svg>
+                </button>
+                <span class="course-clock" aria-hidden="true">00:00</span>
+                <input aria-label="机械 CAD视频进度" type="range" min="0" step="0.1" max="22" value="0">
+                <span class="course-time" aria-hidden="true">00:22</span>
+                <button type="button" data-restart aria-label="从头播放，展开 AX-35，隔离前轴承" title="从头播放">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 .7 6"/></svg>
+                </button>
+                <button type="button" data-expand aria-label="全屏观看，展开 AX-35，隔离前轴承" title="全屏观看">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg>
+                </button>
+              </div>
+            </div>
           </div>
-          <div class="lesson-layout" data-native-course>
-            <figure class="manual-demo">
-              <video id="native-course-video" class="manual-demo-video" muted playsinline preload="none" poster="assets/motion/native-camera-course.jpg" data-src="assets/motion/native-camera-course.mp4" aria-label="多角度查看模型"></video>
-              <noscript><a class="inline-link" href="assets/motion/native-camera-course.mp4">打开 MP4 ↗</a></noscript>
-              <figcaption class="motion-caption">原速录到应用显示「演示完成」。支持全屏查看原生控件。</figcaption>
-            </figure>
-            <aside class="lesson-side">
-              <h3>教程实录步骤</h3>
-              <nav class="motion-outline" aria-label="教程实录步骤">
-                <a class="tab" id="lesson-menu" href="#lesson-menu" data-course-time="0" aria-current="true">从教程目录开始<small>0:00</small></a>
-                <a class="tab" id="lesson-import" href="#lesson-import" data-course-time="7.4">自动添加箭头模型<small>0:07</small></a>
-                <a class="tab" id="lesson-view-cube" href="#lesson-view-cube" data-course-time="14.4">用视角方块检查模型<small>0:14</small></a>
-                <a class="tab" id="lesson-complete" href="#lesson-complete" data-course-time="23.6">查看演示完成<small>0:24</small></a>
-              </nav>
-              <p class="support-callout">选择步骤只定位画面。按播放器的播放键继续。</p>
-              <p><a class="inline-link" href="cases.html#inspect">查看第 40 层的实机刀路 →</a></p>
-            </aside>
+          <div class="course-copy">
+            <ol class="course-steps" aria-label="机械 CAD步骤，点击跳转播放">
+                <li><button type="button" data-at="0" aria-controls="film-ax35">
+                  <span class="course-time">00:00</span><span><strong>先看完整装配</strong><span>确认装配处于合拢状态，找到底部的轴向展开滑杆。</span></span>
+                </button></li>
+                <li><button type="button" data-at="3" aria-controls="film-ax35">
+                  <span class="course-time">00:03</span><span><strong>沿轴线展开装配</strong><span>向右拖动 Axial Explode。零件沿主轴分开后松手。</span></span>
+                </button></li>
+                <li><button type="button" data-at="8" aria-controls="film-ax35">
+                  <span class="course-time">00:08</span><span><strong>在装配树选中前轴承</strong><span>选择 Front bearing。对照视口中的青绿色圆环和右侧编号 B-221。</span></span>
+                </button></li>
+                <li><button type="button" data-at="12" aria-controls="film-ax35">
+                  <span class="course-time">00:12</span><span><strong>隔离后转动查看滚珠</strong><span>点 Isolate selection，旋转视角，观察内外圈之间的滚珠和保持架。</span></span>
+                </button></li>
+                <li><button type="button" data-at="18" aria-controls="film-ax35">
+                  <span class="course-time">00:18</span><span><strong>返回装配并复装</strong><span>点 Show assembly 返回整机，再用 Reassemble 合拢零件。</span></span>
+                </button></li>
+            </ol>
+            <a class="first-link" href="cad.html#operation-title">查看 AX-35 装配案例 <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
-      <section class="section" id="journal-story">
-  <div class="wrap">
-    <div class="section-title">
-      <div class="eyebrow">Journal · 实机录屏</div>
-      <h2>录制与回放对照</h2>
-      <p>同一份行为文件录下 Cube Gears 的导入、拖动视角、选择 0.16 mm 工艺和切片。独立回放复现了这些步骤，两边最终都得到 210 层刀路。</p>
-    </div>
-    <div class="journal-pair">
-      <nav class="journal-cues" aria-label="Journal 对照步骤">
-        <a id="journal-camera" href="#journal-camera" data-journal-cue="5.7 2.15">拖动视角</a>
-        <a id="journal-profile" href="#journal-profile" data-journal-cue="8.8 3.48">层高 0.20 → 0.16 mm</a>
-        <a id="journal-result" href="#journal-result" data-journal-cue="32 23">210 层刀路</a>
-      </nav>
-      <div class="journal-players">
-        <figure>
-          <figcaption>录制</figcaption>
-          <video class="manual-demo-video" muted playsinline preload="none" poster="assets/motion/journal-cube-gears-record.jpg" data-src="assets/motion/journal-cube-gears-record.mp4" aria-label="Cube Gears Journal 录制"></video>
-          <noscript><a class="inline-link" href="assets/motion/journal-cube-gears-record.mp4">打开 MP4 ↗</a></noscript>
-        </figure>
-        <figure>
-          <figcaption>回放 · 原生控制面板</figcaption>
-          <video class="manual-demo-video" muted playsinline preload="none" poster="assets/motion/journal-cube-gears-replay.jpg" data-src="assets/motion/journal-cube-gears-replay.mp4" aria-label="Cube Gears Journal 回放，画面右侧有原生控制面板"></video>
-          <noscript><a class="inline-link" href="assets/motion/journal-cube-gears-replay.mp4">打开 MP4 ↗</a></noscript>
-        </figure>
-      </div>
-    </div>
-    <div class="motion-grid seven-journal-entries">
-      <article class="motion-card" id="journal-server">
-        <h3>入口一 · Journal 工作台</h3>
-        <figure class="motion-player">
-      <div class="motion-frame">
-        <video muted playsinline loop preload="none" poster="assets/motion/journal-workbench.jpg" data-src="assets/motion/journal-workbench.mp4" aria-label="从 Web 工作台启动录制回放"></video>
-        <img class="motion-poster" src="assets/motion/journal-workbench.jpg" loading="lazy" decoding="async" alt="">
-      </div>
-      <div class="motion-toolbar">
-        <button class="motion-toggle" type="button" aria-label="播放或暂停：从 Web 工作台启动录制回放">播放</button>
-        <span class="motion-state">静音 · 进入视野播放</span>
-        <a class="inline-link" href="assets/motion/journal-workbench.mp4">打开完整 MP4 ↗</a>
-      </div>
-      <figcaption class="motion-caption">较早的 Vane 06 实录。Journal 工作台选中行为文件并启动回放，执行已完成，诊断报告为待复查。</figcaption>
-    </figure>
-      </article>
-      <article class="motion-card" id="journal-finder">
-        <h3>入口二 · Finder 双击</h3>
-        <p>Finder 按系统的文件关联打开行为文件。上方的 Cube Gears 录屏从独立原生回放窗口开始。</p>
-      </article>
-    </div>
-  </div>
-</section>
+      <section class="course" id="heart" aria-labelledby="heart-title" data-course>
+        <div class="wrap course-layout">
+          <header class="course-heading">
+            <p><span>02</span>解剖教学 <span class="course-time">00:21</span></p>
+            <h2 id="heart-title">选中左心室，推进冠状剖切</h2>
+          </header>
+          <div class="course-media">
+            <div class="course-screen">
+              <div class="course-picture">
+                <video id="film-heart" controls muted playsinline preload="none" aria-labelledby="heart-title" aria-describedby="case-heart-credit"
+                  width="1920" height="1224" poster="assets/site/media/lessons/heart.jpg" src="assets/site/media/lessons/heart.mp4"></video>
+              </div>
+              <div class="course-controls" hidden>
+                <button type="button" data-play aria-controls="film-heart" aria-label="播放，选中左心室，推进冠状剖切">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-symbol" fill="currentColor" stroke="none" d="M6 3.5 21 12 6 20.5Z"/><path class="pause-symbol" stroke-width="4" d="M7 4v16M17 4v16"/></svg>
+                </button>
+                <span class="course-clock" aria-hidden="true">00:00</span>
+                <input aria-label="解剖教学视频进度" type="range" min="0" step="0.1" max="21" value="0">
+                <span class="course-time" aria-hidden="true">00:21</span>
+                <button type="button" data-restart aria-label="从头播放，选中左心室，推进冠状剖切" title="从头播放">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 .7 6"/></svg>
+                </button>
+                <button type="button" data-expand aria-label="全屏观看，选中左心室，推进冠状剖切" title="全屏观看">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg>
+                </button>
+              </div>
+            </div>
+            <p class="course-credit" id="case-heart-credit">解剖模型由 Kristen Browne 和 Heidi Schlehlein 创作，来自 Human Reference Atlas（HuBMAP）的 <a href="https://doi.org/10.48539/HBM449.SHRV.225">Heart, Female v1.3</a> 和 <a href="https://doi.org/10.48539/HBM322.KKFC.394">Blood Vasculature, Female v1.3</a>，授权为 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。节选血管、转换坐标及单位，添加示意材质与交互剖面，本课节选实录并添加操作提示。资料来自静态参考模型，仅用于教学和研究，不能用于临床诊断。</p>
+          </div>
+          <div class="course-copy">
+            <ol class="course-steps" aria-label="解剖教学步骤，点击跳转播放">
+                <li><button type="button" data-at="0" aria-controls="film-heart">
+                  <span class="course-time">00:00</span><span><strong>在模型中选中左心室</strong><span>在心脏表面点选左心室，核对结构树中的 Left ventricle。</span></span>
+                </button></li>
+                <li><button type="button" data-at="5" aria-controls="film-heart">
+                  <span class="course-time">00:05</span><span><strong>淡化周围组织</strong><span>选择 Fade，让周围组织变为半透明。保持当前观察方向。</span></span>
+                </button></li>
+                <li><button type="button" data-at="9" aria-controls="film-heart">
+                  <span class="course-time">00:09</span><span><strong>打开冠状切面，推进剖切</strong><span>打开 Section Plane，确认 Coronal，向右拖动 Depth 比较切面变化。</span></span>
+                </button></li>
+                <li><button type="button" data-at="15" aria-controls="film-heart">
+                  <span class="course-time">00:15</span><span><strong>聚焦二尖瓣</strong><span>选中 Mitral valve，再点 Focus on structure，观察放大的瓣叶。</span></span>
+                </button></li>
+            </ol>
+            <a class="first-link" href="anatomy.html#operation-title">查看心脏图谱案例 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+      <section class="course" id="firehorse" aria-labelledby="firehorse-title" data-course>
+        <div class="wrap course-layout">
+          <header class="course-heading">
+            <p><span>03</span>3D 打印 <span class="course-time">00:30</span></p>
+            <h2 id="firehorse-title">切片后检查分层刀路</h2>
+          </header>
+          <div class="course-media">
+            <div class="course-screen">
+              <div class="course-picture">
+                <video id="film-firehorse" controls muted playsinline preload="none" aria-labelledby="firehorse-title"
+                  width="1320" height="984" poster="assets/site/media/lessons/firehorse.jpg" src="assets/site/media/lessons/firehorse.mp4"></video>
+              </div>
+              <div class="course-controls" hidden>
+                <button type="button" data-play aria-controls="film-firehorse" aria-label="播放，切片后检查分层刀路">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-symbol" fill="currentColor" stroke="none" d="M6 3.5 21 12 6 20.5Z"/><path class="pause-symbol" stroke-width="4" d="M7 4v16M17 4v16"/></svg>
+                </button>
+                <span class="course-clock" aria-hidden="true">00:00</span>
+                <input aria-label="3D 打印视频进度" type="range" min="0" step="0.1" max="30" value="0">
+                <span class="course-time" aria-hidden="true">00:30</span>
+                <button type="button" data-restart aria-label="从头播放，切片后检查分层刀路" title="从头播放">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 .7 6"/></svg>
+                </button>
+                <button type="button" data-expand aria-label="全屏观看，切片后检查分层刀路" title="全屏观看">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="course-copy">
+            <ol class="course-steps" aria-label="3D 打印步骤，点击跳转播放">
+                <li><button type="button" data-at="0" aria-controls="film-firehorse">
+                  <span class="course-time">00:00</span><span><strong>在准备区检查模型</strong><span>转动视角，检查模型和底座在打印平台上的位置。</span></span>
+                </button></li>
+                <li><button type="button" data-at="5" aria-controls="film-firehorse">
+                  <span class="course-time">00:05</span><span><strong>对当前盘执行切片</strong><span>点底部的「切片当前盘」。进度提示出现后，等待计算完成。</span></span>
+                </button></li>
+                <li><button type="button" data-at="10" aria-controls="film-firehorse">
+                  <span class="course-time">00:10</span><span><strong>确认预览已生成</strong><span>进入预览，核对右侧刀路图例和总层数。这次切片共 732 层。</span></span>
+                </button></li>
+                <li><button type="button" data-at="15" aria-controls="film-firehorse">
+                  <span class="course-time">00:15</span><span><strong>拖动右侧的层范围滑杆</strong><span>调整上下限，观察局部刀路。两个端点重合时可以单看一层。</span></span>
+                </button></li>
+                <li><button type="button" data-at="22" aria-controls="film-firehorse">
+                  <span class="course-time">00:22</span><span><strong>限定层段，转动观察</strong><span>将范围收窄到第 260 至 380 层，转动视角查看保留的刀路。</span></span>
+                </button></li>
+            </ol>
+            <a class="first-link" href="cases.html#watch">观看 Firehorse 完整原片 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+      <section class="course" id="native-guide" aria-labelledby="course-title" data-course>
+        <span class="deep-link" id="native-course" aria-hidden="true"></span>
+        <div class="wrap course-layout">
+          <header class="course-heading">
+            <p><span>04</span>视角方块 <span class="course-time">00:14</span></p>
+            <h2 id="course-title">从俯视切换到斜视</h2>
+          </header>
+          <div class="course-media">
+            <div class="course-screen">
+              <div class="course-picture">
+                <video id="film-viewcube" controls muted playsinline preload="none" aria-labelledby="course-title"
+                  width="1440" height="1072" poster="assets/site/media/lessons/viewcube.jpg" src="assets/site/media/lessons/viewcube.mp4"></video>
+              </div>
+              <div class="course-controls" hidden>
+                <button type="button" data-play aria-controls="film-viewcube" aria-label="播放，从俯视切换到斜视">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-symbol" fill="currentColor" stroke="none" d="M6 3.5 21 12 6 20.5Z"/><path class="pause-symbol" stroke-width="4" d="M7 4v16M17 4v16"/></svg>
+                </button>
+                <span class="course-clock" aria-hidden="true">00:00</span>
+                <input aria-label="视角方块视频进度" type="range" min="0" step="0.1" max="14" value="0">
+                <span class="course-time" aria-hidden="true">00:14</span>
+                <button type="button" data-restart aria-label="从头播放，从俯视切换到斜视" title="从头播放">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 .7 6"/></svg>
+                </button>
+                <button type="button" data-expand aria-label="全屏观看，从俯视切换到斜视" title="全屏观看">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="course-copy">
+            <ol class="course-steps" aria-label="视角方块步骤，点击跳转播放">
+                <li><button type="button" data-at="0" aria-controls="film-viewcube">
+                  <span class="course-time">00:00</span><span><strong>找到左下角的视角方块</strong><span>在箭头模型旁找到视角方块，记住箭头与网格的相对方向。</span></span>
+                </button></li>
+                <li><button type="button" data-at="3" aria-controls="film-viewcube">
+                  <span class="course-time">00:03</span><span><strong>点击顶面切到俯视</strong><span>点方块顶面。从正上方观察，网格呈方形，箭头朝画面下方。</span></span>
+                </button></li>
+                <li><button type="button" data-at="8" aria-controls="film-viewcube">
+                  <span class="course-time">00:08</span><span><strong>点击角点切回斜视</strong><span>点方块角点。网格重新出现透视，箭头与网格的相对位置保持不变。</span></span>
+                </button></li>
+            </ol>
+            <a class="first-link" href="features.html#backend">了解视口与相机绑定 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
     </main>
     <footer class="foot">
-      <div class="wrap">
-        <p>© GeoPlatform</p>
-        <nav aria-label="站点链接">
-          <a href="cases.html#inspect">回打印工作流</a>
-          <a href="index.html#contact">联系合作</a>
-        </nav>
-      </div>
+      <div class="wrap"><p>© GeoPlatform</p><nav aria-label="站点链接"><a href="index.html">返回首页</a><a href="index.html#contact">联系合作</a></nav></div>
     </footer>
   </body>
 </html>

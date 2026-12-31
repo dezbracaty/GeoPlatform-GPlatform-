@@ -1,0 +1,91 @@
+.story-reels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 29px);
+  margin: 25px 0 18px;
+}
+
+.story-reel-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #283943;
+  border-radius: 8px;
+  background: #121e24;
+}
+
+.story-reel-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: contain;
+}
+
+.story-reel-frame button {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  min-height: 40px;
+  padding: 5px 11px;
+  border: 1px solid #adc3c9b5;
+  border-radius: 6px;
+  background: #0e202af2;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.story-reel-frame button:hover {
+  background: #28434f;
+}
+
+.story-reels h3 {
+  margin-top: 12px;
+  font-size: 21px;
+}
+
+.story-reels h3 a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 39px;
+  padding-top: 4px;
+}
+
+.story-reels h3 a span {
+  color: var(--link-ink);
+  font-size: 16px;
+}
+
+.story-reels h3 a:hover {
+  color: var(--link-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.story-reels p {
+  color: #43565f;
+  font-size: 14px;
+}
+
+.story-credit {
+  max-width: 100ch;
+  color: #4f626c;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.story-credit a {
+  color: var(--link-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .story-reels { grid-template-columns: minmax(0, 1fr); gap: 25px; margin-top: 18px; }
+  .story-reel-frame button { min-height: 44px; }
+  .story-reels h3 { margin-top: 7px; }
+}
