@@ -12,10 +12,10 @@
     <link rel="stylesheet" href="assets/site/story.css">
     <script src="assets/site/video-dialog.js" defer></script>
     <link rel="stylesheet" href="assets/site/first.css">
-    <script src="assets/site/story.js" defer></script>
+    <script src="assets/site/story.js?v=2" defer></script>
     <link rel="stylesheet" href="assets/site/capabilities.css">
     <link rel="stylesheet" href="assets/site/wall.css">
-    <script src="assets/site/wall.js" type="module"></script>
+    <script src="assets/site/runtime/v1/wall.js" type="module"></script>
     <link rel="stylesheet" href="assets/site/white.css">
     <link rel="stylesheet" href="assets/site/homepage.css">
   </head>
@@ -49,10 +49,10 @@
           </div>
           <figure class="firehorse-figure" data-reel>
             <div class="story-reel-frame firehorse-frame">
-              <video id="reel-hero" muted playsinline preload="none"
+              <video id="reel-hero" muted playsinline loop preload="none" data-priority-reel
                 poster="assets/site/media/firehorse-hero-preview.jpg"
-                data-reel-source="assets/motion/firehorse-hero.mp4#t=17.5"
-                data-reel-start="17.5" data-reel-end="29.5" data-reel-rate="1.5" data-reel-group="firehorse"
+                data-reel-source="assets/site/media/firehorse-preview-v1.mp4"
+                data-reel-rate="1.5" data-reel-group="firehorse"
                 aria-label="Firehorse 3D 打印应用中的彩色模型渲染" width="1440" height="994"></video>
             </div>
             <figcaption>
@@ -148,7 +148,7 @@
           <div class="story-reels" id="cases-entry">
             <article id="sector-cad" data-reel>
               <div class="story-reel-frame">
-                <video id="reel-cad" muted playsinline loop preload="none" poster="assets/site/media/axial.jpg" data-reel-source="assets/site/media/axial.mp4" aria-label="AX-35 轴向展开，随后在装配树里选中前轴承。" width="832" height="520"></video>
+                <video id="reel-cad" muted playsinline loop preload="none" data-reel-warm poster="assets/site/media/axial.jpg" data-reel-source="assets/site/media/axial.mp4" aria-label="AX-35 轴向展开，随后在装配树里选中前轴承。" width="832" height="520"></video>
                 <button type="button" data-reel-control hidden aria-controls="reel-cad" data-reel-label="机械 CAD">播放预览</button>
               </div>
               <h3><a href="cad.html#operation-title">机械 CAD <span aria-hidden="true">↗</span></a></h3>
@@ -157,7 +157,7 @@
             </article>
             <article id="sector-anatomy" data-reel>
               <div class="story-reel-frame">
-                <video id="reel-anatomy" muted playsinline loop preload="none" poster="assets/site/media/coronal.jpg" data-reel-source="assets/site/media/coronal.mp4" aria-label="在同一机位下淡化周围组织，再推进左心室的冠状切面。" width="832" height="520"></video>
+                <video id="reel-anatomy" muted playsinline loop preload="none" data-reel-warm poster="assets/site/media/coronal.jpg" data-reel-source="assets/site/media/coronal.mp4" aria-label="在同一机位下淡化周围组织，再推进左心室的冠状切面。" width="832" height="520"></video>
                 <button type="button" data-reel-control hidden aria-controls="reel-anatomy" data-reel-label="解剖教学">播放预览</button>
               </div>
               <h3><a href="anatomy.html#operation-title">解剖教学 <span aria-hidden="true">↗</span></a></h3>
@@ -166,7 +166,7 @@
             </article>
             <article id="sector-print" data-reel>
               <div class="story-reel-frame">
-                <video id="reel-print" muted playsinline preload="none" poster="assets/site/media/firehorse-layers.jpg" data-reel-source="assets/motion/firehorse-hero.mp4#t=106" data-reel-start="106" data-reel-end="114" data-reel-rate="1.5" data-reel-group="firehorse" aria-label="Firehorse 原片中的分层刀路预览" width="832" height="520"></video>
+                <video id="reel-print" muted playsinline loop preload="none" poster="assets/site/media/firehorse-layers.jpg" data-reel-source="assets/site/media/firehorse-layers-preview-v1.mp4" data-reel-rate="1.5" data-reel-group="firehorse" aria-label="Firehorse 原片中的分层刀路预览" width="832" height="520"></video>
                 <button type="button" data-reel-control hidden aria-controls="reel-print" data-reel-label="3D 打印">播放预览</button>
               </div>
               <h3><a href="cases.html#watch">3D 打印 <span aria-hidden="true">↗</span></a></h3>

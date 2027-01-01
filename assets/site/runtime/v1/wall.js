@@ -173,8 +173,11 @@ class Subscriber {
   #snapshot;
   #version = 0;
   #started = false;
+  #module;
+  #onReady;
 
-  constructor(element, read, connections) {
+  constructor(element, read, connections, onReady) {
+    this.#onReady = onReady;
     this.#read = read;
     this.#connections = connections;
     this.#element = element;
@@ -204,11 +207,16 @@ class Subscriber {
     });
   }
 
+  preload() {
+    this.#module ??= sceneModules[this.#element.dataset.backend]();
+    return this.#module;
+  }
+
   async start() {
     if (this.#started) return;
     this.#started = true;
     try {
-      const module = await sceneModules[this.#element.dataset.backend]();
+      const module = await this.preload();
       this.#engine = await module.createView(this.#viewport, fields);
       this.#draw(this.#snapshot);
     } catch (error) {
@@ -246,7 +254,9 @@ class Subscriber {
         this.#loading.hidden = true;
         this.#button.disabled = false;
         this.#dimensionOutput.value = description(wall);
+        const first = !this.#element.hasAttribute("data-rendered");
         this.#element.dataset.rendered = description(wall);
+        if (first) this.#onReady();
       } catch (error) {
         this.#showError(error);
       }
@@ -261,6 +271,74 @@ class Subscriber {
     this.#element.dataset.rendererError = error.message ?? String(error);
     console.error("Wall renderer", this.#element.dataset.backend, error);
   }
+}
+
+function scheduleScenes(scenes) {
+  const lead = document.querySelector("video[data-priority-reel]");
+  const dialog = document.querySelector(".home-dialog");
+  const reduceData = matchMedia("(prefers-reduced-data: reduce)");
+  const connection = navigator.connection;
+  const visible = new Set();
+  let leadReady = !lead || lead.hasAttribute("data-reel-presented");
+  let leadUnavailable = false;
+  let near = false;
+  let queued = false;
+  let prewarmed = false;
+
+  function allowed() {
+    return !document.hidden && !dialog?.open;
+  }
+
+  function canPrewarm() {
+    return allowed() && leadReady && near && !reduceData.matches && !connection?.saveData &&
+      !["slow-2g", "2g", "3g"].includes(connection?.effectiveType);
+  }
+
+  function reconcile() {
+    if (!allowed()) return;
+    // Tall home viewports can see Wall on arrival. An actual scroll or direct
+    // interaction can start it immediately; otherwise let the lead frame win.
+    if (leadReady || leadUnavailable || reducedMotion.matches || reduceData.matches ||
+        connection?.saveData || scrollY > 24) {
+      for (const scene of visible) scene.subscriber.start();
+    }
+    if (prewarmed || queued || !canPrewarm()) return;
+    queued = true;
+    const warm = () => {
+      queued = false;
+      if (!canPrewarm()) return;
+      prewarmed = true;
+      // Prewarm the interactive wireframe. The other clients start when their
+      // view becomes visible, or when the user goes directly to the demo.
+      scenes[0].subscriber.preload().catch(() => {});
+    };
+    if (window.requestIdleCallback) window.requestIdleCallback(warm);
+    else setTimeout(warm, 100);
+  }
+
+  const visibility = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const scene = scenes.find(item => item.view === entry.target);
+      if (entry.intersectionRatio >= .15) visible.add(scene);
+      else visible.delete(scene);
+    }
+    reconcile();
+  }, { rootMargin: "-72px 0px 0px", threshold: .15 });
+  for (const scene of scenes) visibility.observe(scene.view);
+
+  const approach = new IntersectionObserver(([entry]) => {
+    near = entry.isIntersecting;
+    reconcile();
+  }, { rootMargin: "0px 0px 320px 0px" });
+  approach.observe(scenes[0].view);
+  lead?.addEventListener("reel-presented", () => { leadReady = true; reconcile(); }, { once: true });
+  lead?.addEventListener("reel-unavailable", () => { leadUnavailable = true; reconcile(); }, { once: true });
+  reducedMotion.addEventListener("change", reconcile);
+  reduceData.addEventListener("change", reconcile);
+  connection?.addEventListener("change", reconcile);
+  if (lead) addEventListener("scroll", reconcile, { passive: true });
+  document.addEventListener("visibilitychange", reconcile);
+  if (dialog) new MutationObserver(reconcile).observe(dialog, { attributeFilter: ["open"] });
 }
 
 for (const lab of document.querySelectorAll("[data-wall-lab]")) {
@@ -282,11 +360,14 @@ for (const lab of document.querySelectorAll("[data-wall-lab]")) {
     }
     dimensions.value = description(wall);
   });
-  const subscribers = cards.map(card => new Subscriber(card, db.readView, connections));
+  const scenes = cards.map(card => ({
+    view: card.querySelector("[data-viewport]"),
+    subscriber: new Subscriber(card, db.readView, connections, () => motion.sync()),
+  }));
   const sectionAnchor = "#" + lab.closest("section").id;
   function initialize() {
     window.removeEventListener("hashchange", followAnchor);
-    for (const subscriber of subscribers) subscriber.start();
+    for (const { subscriber } of scenes) subscriber.start();
   }
   function followAnchor() {
     if (location.hash === sectionAnchor) initialize();
@@ -303,17 +384,18 @@ for (const lab of document.querySelectorAll("[data-wall-lab]")) {
     reset.disabled=controls.every(control=>control.valueAsNumber===fields[control.name].initial);
   }
 
-  const manualEdit = wallMotion(lab, ui, controls, edit, reducedMotion, initialize);
+  const motion = wallMotion(lab, ui, controls, edit, reducedMotion, initialize);
+  scheduleScenes(scenes);
   for (const input of controls) {
     input.setAttribute("aria-valuetext",input.value+" mm");
     input.addEventListener("input", () => {
-      manualEdit(input.name);
+      motion.edited(input.name);
       edit(input);
     });
   }
   ui.addEventListener("reset",event => {
     event.preventDefault();
-    manualEdit("thickness");
+    motion.edited("thickness");
     for (const input of controls) {
       input.value=fields[input.name].initial;
       edit(input);

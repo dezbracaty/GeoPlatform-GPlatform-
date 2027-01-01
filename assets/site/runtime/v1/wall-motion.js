@@ -62,7 +62,8 @@ export function wallMotion(lab, form, controls, edit, reducedMotion, initialize)
     if (toggle.textContent !== action) toggle.textContent = action;
     toggle.dataset.playing = String(enabled);
     const now = performance.now();
-    const blocked = !enabled || document.hidden || dialog?.open || !visible.size || keys.size || pointers.size;
+    const blocked = !enabled || document.hidden || dialog?.open || !visible.size ||
+      !lab.querySelector("[data-rendered]") || keys.size || pointers.size;
     if (blocked || now < resumeAt) {
       cancelAnimationFrame(frame);
       frame = undefined;
@@ -84,10 +85,6 @@ export function wallMotion(lab, form, controls, edit, reducedMotion, initialize)
       if (entry.intersectionRatio >= .25) visible.add(entry.target);
       else visible.delete(entry.target);
     }
-    if (visible.size && initialize) {
-      initialize();
-      initialize = undefined;
-    }
     sync();
   }, { rootMargin: "-72px 0px -6px", threshold: .25 });
   observer.observe(form.querySelector('[data-field="thickness"]'));
@@ -106,6 +103,7 @@ export function wallMotion(lab, form, controls, edit, reducedMotion, initialize)
   toggle.addEventListener("click", () => {
     preference = !(preference ?? !reducedMotion.matches);
     resumeAt = 0;
+    if (preference) initialize();
     showMode();
   });
   toggle.hidden = false;
@@ -120,6 +118,7 @@ export function wallMotion(lab, form, controls, edit, reducedMotion, initialize)
   }
   lab.addEventListener("pointerdown", event => {
     if (!event.target.closest(".wall-field, [data-backend=web] canvas")) return;
+    initialize();
     pointers.add(event.pointerId);
     sync();
   }, true);
@@ -129,6 +128,7 @@ export function wallMotion(lab, form, controls, edit, reducedMotion, initialize)
   lab.addEventListener("keydown", event => {
     if (!event.target.matches('input[type="range"], [data-backend=web] canvas')) return;
     if (!/^(Arrow(Up|Down|Left|Right)|Home|End|PageUp|PageDown)$/.test(event.key)) return;
+    initialize();
     keys.add(event.key);
     sync();
   }, true);
@@ -144,10 +144,14 @@ export function wallMotion(lab, form, controls, edit, reducedMotion, initialize)
 
   // A manual edit starts a new pass from exactly the displayed values.
   // A camera drag or explicit pause only freezes the current pass.
-  return function edited(name) {
-    index = order.indexOf(name);
-    elapsed = 0;
-    pass = undefined;
-    hold();
+  return {
+    sync,
+    edited(name) {
+      initialize();
+      index = order.indexOf(name);
+      elapsed = 0;
+      pass = undefined;
+      hold();
+    },
   };
 }

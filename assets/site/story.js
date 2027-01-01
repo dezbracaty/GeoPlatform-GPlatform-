@@ -8,6 +8,8 @@
     preference: "auto",
     wanted: false,
     blocked: false,
+    near: false,
+    warmed: false,
   }));
   if (!reels.length) return;
 
@@ -17,6 +19,8 @@
   const connection = navigator.connection;
   const dialog = document.querySelector(".home-dialog");
   const topbar = document.querySelector(".topbar");
+  const priority = reels.find(reel => reel.video.hasAttribute("data-priority-reel"));
+  let priorityReady = !priority;
   const firehorse = reels.filter(reel => reel.video.dataset.reelGroup === "firehorse");
   let lastManual;
   let scheduled = false;
@@ -27,12 +31,77 @@
     reel.button.setAttribute("aria-label", action + "：" + reel.button.dataset.reelLabel);
   }
 
+  function canAutoPlay() {
+    return !reduceMotion.matches && !reduceData.matches && !connection?.saveData;
+  }
+
+  function canWarm() {
+    return priorityReady && canAutoPlay() && !document.hidden && !dialog?.open &&
+      !["slow-2g", "2g", "3g"].includes(connection?.effectiveType);
+  }
+
+  function warmCandidate(reel) {
+    return reel.near && !reel.blocked && reel.preference !== "pause" && !reel.video.hasAttribute("src");
+  }
+
+  let warmPending = false;
+  function warmNearby() {
+    if (warmPending || !canWarm() || !reels.some(warmCandidate)) return;
+    warmPending = true;
+    const warm = () => {
+      warmPending = false;
+      if (!canWarm()) return;
+      for (const reel of reels) {
+        if (!warmCandidate(reel)) continue;
+        reel.warmed = true;
+        reel.video.preload = "metadata";
+        reel.video.src = reel.video.dataset.reelSource;
+      }
+    };
+    if (window.requestIdleCallback) window.requestIdleCallback(warm);
+    else setTimeout(warm, 80);
+  }
+
+  if (priority) {
+    const presented = () => {
+      priorityReady = true;
+      priority.video.dataset.reelPresented = "";
+      priority.video.dispatchEvent(new Event("reel-presented"));
+      schedule();
+    };
+    if (priority.video.requestVideoFrameCallback) priority.video.requestVideoFrameCallback(presented);
+    else priority.video.addEventListener("loadeddata", presented, { once: true });
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const reel = reels.find(item => (item.frame || item.video) === entry.target);
+        reel.near = entry.isIntersecting;
+      }
+      schedule();
+    }, { rootMargin: "0px 0px 240px 0px" });
+    for (const reel of reels) {
+      if (!reel.video.hasAttribute("data-reel-warm")) continue;
+      const target = reel.frame || reel.video;
+      observer.observe(target);
+    }
+  }
+
+  function showFallback(reel) {
+    reel.blocked = true;
+    request(reel, false, true);
+    label(reel);
+    if (reel === priority) reel.video.dispatchEvent(new Event("reel-unavailable"));
+    schedule();
+  }
+
   function request(reel, wanted, release = false) {
     const { video } = reel;
     if (!wanted) {
       if (reel.wanted) video.pause();
       reel.wanted = false;
-      if (release && video.hasAttribute("src") && (!video.hasAttribute("data-keep-position") || reel.blocked)) {
+      const keepWarm = reel.warmed && reel.near && reel.preference !== "pause" && !reel.blocked && canWarm();
+      if (release && !keepWarm && video.hasAttribute("src") && (!video.hasAttribute("data-keep-position") || reel.blocked)) {
+        reel.warmed = false;
+        video.preload = "none";
         video.removeAttribute("src");
         video.load();
       }
@@ -45,9 +114,7 @@
     video.muted = true;
     video.play().catch((error) => {
       if (!reel.wanted || error.name === "AbortError") return;
-      reel.blocked = true;
-      request(reel, false, true);
-      label(reel);
+      showFallback(reel);
     });
   }
 
@@ -64,14 +131,17 @@
 
   function reconcile() {
     measure();
-    const canAutoPlay = !reduceMotion.matches && !reduceData.matches && !connection?.saveData;
+    const autoplay = canAutoPlay();
     const slowLink = ["slow-2g", "2g"].includes(connection?.effectiveType);
     let visible = document.hidden || dialog?.open ? [] : reels.filter((reel) => {
       if (reel.blocked || reel.preference === "pause") return false;
       const manual = reel.preference === "play";
-      return manual ? reel.ratio >= .10 : canAutoPlay && reel.ratio >= .46 &&
+      return manual ? reel.ratio >= .10 : autoplay && reel.ratio >= .46 &&
         !(slowLink && reel.video.hasAttribute("data-save-bandwidth"));
     });
+    if (!priorityReady && visible.includes(priority) && !visible.some(reel => reel.preference === "play")) {
+      visible = [priority];
+    }
     if (firehorse.length === 2 && firehorse.every(reel => visible.includes(reel))) {
       const [hero, print] = firehorse;
       const active = firehorse.includes(lastManual) ? lastManual : hero.area >= print.area ? hero : print;
@@ -85,10 +155,11 @@
     for (const reel of reels) {
       if (visible.includes(reel)) continue;
       const otherFirehorse = firehorse.includes(reel) && firehorse.some(other => visible.includes(other));
-      const release = reel.ratio < .10 || reel.blocked || otherFirehorse || (reel.preference === "auto" && !canAutoPlay);
+      const release = reel.ratio < .10 || reel.blocked || dialog?.open || otherFirehorse || (reel.preference === "auto" && !autoplay);
       request(reel, false, release);
     }
     for (const reel of visible) request(reel, true);
+    warmNearby();
   }
 
   for (const reel of reels) {
@@ -116,6 +187,9 @@
     label(reel);
     video.addEventListener("playing", () => label(reel));
     video.addEventListener("pause", () => label(reel));
+    video.addEventListener("error", () => {
+      if (video.hasAttribute("src")) showFallback(reel);
+    });
     if (video.dataset.reelStart) {
       const start = Number(video.dataset.reelStart);
       const end = Number(video.dataset.reelEnd);

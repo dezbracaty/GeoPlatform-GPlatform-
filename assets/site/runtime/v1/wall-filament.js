@@ -3,6 +3,14 @@ import { wallMesh, materials, sceneSize, wallStudio } from "./wall-geometry.js";
 let initialization;
 function filamentRuntime() {
   initialization ??= new Promise((resolve, reject) => {
+    const wasm = document.createElement("link");
+    wasm.rel = "preload";
+    wasm.as = "fetch";
+    wasm.type = "application/wasm";
+    wasm.crossOrigin = "anonymous";
+    wasm.href = new URL("./vendor/filament.wasm", import.meta.url).href;
+    document.head.append(wasm);
+
     const script = document.createElement("script");
     script.src = new URL("./vendor/filament.js", import.meta.url).href;
     script.onload = () => window.Filament.init([], () => resolve(window.Filament));
